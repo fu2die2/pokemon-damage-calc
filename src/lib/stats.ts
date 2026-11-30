@@ -167,10 +167,10 @@ export function sortedNatures() {
 
 /** その側で上げる能力に関係する性格。補正なしはまじめだけ残す。 */
 export function naturesForSide(stats: StatKey[]) {
-  const relevant = new Set(stats.filter((stat) => stat !== "hp"));
+  const relevant = new Set(stats.filter((stat): stat is Exclude<StatKey, "hp"> => stat !== "hp"));
   return sortedNatures().filter((name) => {
     const plus = natureSpec(name).plus;
-    if (!plus) return name === "まじめ";
+    if (!plus || plus === "hp") return name === "まじめ";
     return relevant.has(plus);
   });
 }

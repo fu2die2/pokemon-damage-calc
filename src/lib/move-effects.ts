@@ -97,7 +97,29 @@ export function getMoveEffect(nameJa: string): MoveEffect {
   return TABLE[nameJa] ?? EMPTY;
 }
 
-export function overlayMoveEffects(rows: Array<{ nameJa: string } & Partial<MoveEffect> & { powerRule?: string | null; offensiveStat?: string | null; defensiveStat?: string | null; offensivePokemon?: string | null; hitsMin?: number | null; hitsMax?: number | null }>) {
+type MoveEffectSource = {
+  nameJa: string;
+  contact?: boolean | null;
+  punch?: boolean | null;
+  pulse?: boolean | null;
+  sound?: boolean | null;
+  bite?: boolean | null;
+  slicing?: boolean | null;
+  wind?: boolean | null;
+  bullet?: boolean | null;
+  recoil?: boolean | null;
+  offensiveStat?: string | null;
+  defensiveStat?: string | null;
+  offensivePokemon?: string | null;
+  hitsMin?: number | null;
+  hitsMax?: number | null;
+  powerRule?: string | null;
+  category?: string | null;
+  type?: string | null;
+  power?: number | null;
+};
+
+export function overlayMoveEffects(rows: MoveEffectSource[]) {
   const next = { ...TABLE };
   for (const row of rows) {
     const prev = next[row.nameJa] ?? { ...EMPTY, type: "ノーマル", category: "physical", power: 0 };
@@ -117,7 +139,7 @@ export function overlayMoveEffects(rows: Array<{ nameJa: string } & Partial<Move
       offensivePokemon: (row.offensivePokemon || prev.offensivePokemon) as MoveEffect["offensivePokemon"],
       hitsMin: row.hitsMin || prev.hitsMin,
       hitsMax: row.hitsMax || prev.hitsMax,
-      powerRule: row.powerRule || prev.powerRule,
+      powerRule: (row.powerRule || prev.powerRule) as MoveEffect["powerRule"],
       category: row.category ?? prev.category,
       type: row.type ?? prev.type,
       power: row.power ?? prev.power,

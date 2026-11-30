@@ -153,7 +153,10 @@ export function buildPreview(
       const attacker = toAttacker(member);
       const moves = member.moves
         .map((name) => moveIndex.get(name))
-        .filter((m): m is Move => Boolean(m) && m.category !== "status" && (m.power > 0 || Boolean(getMoveEffect(m.nameJa).powerRule)));
+        .filter((m): m is Move => {
+          if (!m || m.category === "status") return false;
+          return m.power > 0 || Boolean(getMoveEffect(m.nameJa).powerRule);
+        });
       return {
         ...face(member.pokemon),
         item: member.item,

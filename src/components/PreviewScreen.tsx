@@ -22,6 +22,11 @@ type PartyMember = {
 const SPREADS = ["無振り", "H振り", "HB特化", "HD特化"] as const;
 const ATTACKER_PEEK = 72;
 
+function legacyLines(move: MoveSpreadRow): MoveSpreadRow["lines"] {
+  const legacy = move as unknown as { bySpread?: MoveSpreadRow["lines"][number]["bySpread"] };
+  return legacy.bySpread ? [{ bySpread: legacy.bySpread }] : [];
+}
+
 function asPreview(results: unknown): DefenderBlock[] {
   if (!Array.isArray(results)) return [];
   return results.flatMap((raw) => {
@@ -42,12 +47,7 @@ function asPreview(results: unknown): DefenderBlock[] {
           types: atk?.types ?? [],
           moves: (atk?.moves ?? []).map((mv) => ({
             ...mv,
-            lines:
-              mv.lines?.length ?
-                mv.lines
-              : (mv as { bySpread?: MoveSpreadRow["lines"][number]["bySpread"] }).bySpread
-                ? [{ bySpread: (mv as { bySpread: MoveSpreadRow["lines"][number]["bySpread"] }).bySpread }]
-                : [],
+            lines: mv.lines?.length ? mv.lines : legacyLines(mv),
           })),
           item: atk?.item ?? "",
           ability: atk?.ability ?? "",
