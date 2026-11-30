@@ -12,7 +12,7 @@
 ## 起動
 
 ```bash
-createdb pokemon_damage   # ローカル PostgreSQL。Docker を使う場合は docker compose up -d
+createdb pokemon_damage   # ローカル PostgreSQL
 cp .env.example .env      # 必要なら GEMINI_API_KEY を入れる
 npm install
 npx prisma db push
@@ -20,6 +20,6 @@ npm run db:seed
 npm run dev
 ```
 
-既定の DB は `postgresql://johndoe@localhost:5432/pokemon_damage` です。Docker 利用時は `docker-compose.yml` の 5433 番に合わせて `.env` を書き換えてください。
+既定の DB は `postgresql://johndoe@localhost:5432/pokemon_damage` です。
 
 選出スクショの自動認識には `GEMINI_API_KEY` が必要です。未設定でも名前入力・音声でプレ計算できます。
