@@ -1,0 +1,4639 @@
+[
+  {
+    "slug": "triple-arrows",
+    "nameJa": "3ぼんのや",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "armor-cannon",
+    "nameJa": "アーマーキャノン",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "hammer-arm",
+    "nameJa": "アームハンマー",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 90
+  },
+  {
+    "slug": "iron-tail",
+    "nameJa": "アイアンテール",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 75
+  },
+  {
+    "slug": "iron-head",
+    "nameJa": "アイアンヘッド",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "steel-roller",
+    "nameJa": "アイアンローラー",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 130,
+    "accuracy": 100
+  },
+  {
+    "slug": "ice-spinner",
+    "nameJa": "アイススピナー",
+    "aliases": [],
+    "type": "こおり",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "ice-hammer",
+    "nameJa": "アイスハンマー",
+    "aliases": [],
+    "type": "こおり",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 90
+  },
+  {
+    "slug": "aqua-cutter",
+    "nameJa": "アクアカッター",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "aqua-jet",
+    "nameJa": "アクアジェット",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "aqua-step",
+    "nameJa": "アクアステップ",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "aqua-tail",
+    "nameJa": "アクアテール",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 90
+  },
+  {
+    "slug": "liquidation",
+    "nameJa": "アクアブレイク",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 100
+  },
+  {
+    "slug": "aqua-ring",
+    "nameJa": "アクアリング",
+    "aliases": [],
+    "type": "みず",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "accelerock",
+    "nameJa": "アクセルロック",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "dark-pulse",
+    "nameJa": "あくのはどう",
+    "aliases": [],
+    "type": "あく",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "yawn",
+    "nameJa": "あくび",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "acrobatics",
+    "nameJa": "アクロバット",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 55,
+    "accuracy": 100
+  },
+  {
+    "slug": "morning-sun",
+    "nameJa": "あさのひざし",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "stored-power",
+    "nameJa": "アシストパワー",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 20,
+    "accuracy": 100
+  },
+  {
+    "slug": "acid-spray",
+    "nameJa": "アシッドボム",
+    "aliases": [],
+    "type": "どく",
+    "category": "special",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "dig",
+    "nameJa": "あなをほる",
+    "aliases": [],
+    "type": "じめん",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "thrash",
+    "nameJa": "あばれる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "sweet-scent",
+    "nameJa": "あまいかおり",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "charm",
+    "nameJa": "あまえる",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "rain-dance",
+    "nameJa": "あまごい",
+    "aliases": [],
+    "type": "みず",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "confuse-ray",
+    "nameJa": "あやしいひかり",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "aromatic-mist",
+    "nameJa": "アロマミスト",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "encore",
+    "nameJa": "アンコール",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "gastro-acid",
+    "nameJa": "いえき",
+    "aliases": [],
+    "type": "どく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "foul-play",
+    "nameJa": "イカサマ",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 95,
+    "accuracy": 100
+  },
+  {
+    "slug": "rage-powder",
+    "nameJa": "いかりのこな",
+    "aliases": [],
+    "type": "むし",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "super-fang",
+    "nameJa": "いかりのまえば",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 90
+  },
+  {
+    "slug": "pain-split",
+    "nameJa": "いたみわけ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "torment",
+    "nameJa": "いちゃもん",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "string-shot",
+    "nameJa": "いとをはく",
+    "aliases": [],
+    "type": "むし",
+    "category": "status",
+    "power": 0,
+    "accuracy": 95
+  },
+  {
+    "slug": "final-gambit",
+    "nameJa": "いのちがけ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "special",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "life-dew",
+    "nameJa": "いのちのしずく",
+    "aliases": [],
+    "type": "みず",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "swagger",
+    "nameJa": "いばる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 85
+  },
+  {
+    "slug": "snore",
+    "nameJa": "いびき",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "heal-bell",
+    "nameJa": "いやしのすず",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "healing-wish",
+    "nameJa": "いやしのねがい",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "heal-pulse",
+    "nameJa": "いやしのはどう",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "screech",
+    "nameJa": "いやなおと",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 85
+  },
+  {
+    "slug": "rock-slide",
+    "nameJa": "いわなだれ",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 90
+  },
+  {
+    "slug": "close-combat",
+    "nameJa": "インファイト",
+    "aliases": [
+      "インファ"
+    ],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "wave-crash",
+    "nameJa": "ウェーブタックル",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "weather-ball",
+    "nameJa": "ウェザーボール",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "whirlpool",
+    "nameJa": "うずしお",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 35,
+    "accuracy": 85
+  },
+  {
+    "slug": "fake-tears",
+    "nameJa": "うそなき",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "sing",
+    "nameJa": "うたう",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 55
+  },
+  {
+    "slug": "sparkling-aria",
+    "nameJa": "うたかたのアリア",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "smack-down",
+    "nameJa": "うちおとす",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "wood-hammer",
+    "nameJa": "ウッドハンマー",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "horn-leech",
+    "nameJa": "ウッドホーン",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "lash-out",
+    "nameJa": "うっぷんばらし",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "spite",
+    "nameJa": "うらみ",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "bitter-malice",
+    "nameJa": "うらみつらみ",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "special",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "air-cutter",
+    "nameJa": "エアカッター",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "special",
+    "power": 60,
+    "accuracy": 95
+  },
+  {
+    "slug": "air-slash",
+    "nameJa": "エアスラッシュ",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "special",
+    "power": 75,
+    "accuracy": 95
+  },
+  {
+    "slug": "energy-ball",
+    "nameJa": "エナジーボール",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "electroweb",
+    "nameJa": "エレキネット",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 55,
+    "accuracy": 95
+  },
+  {
+    "slug": "electric-terrain",
+    "nameJa": "エレキフィールド",
+    "aliases": [],
+    "type": "でんき",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "electro-ball",
+    "nameJa": "エレキボール",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "electro-shot",
+    "nameJa": "エレクトロビーム",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 130,
+    "accuracy": 100
+  },
+  {
+    "slug": "overdrive",
+    "nameJa": "オーバードライブ",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "overheat",
+    "nameJa": "オーバーヒート",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 130,
+    "accuracy": 90
+  },
+  {
+    "slug": "aura-wheel",
+    "nameJa": "オーラぐるま",
+    "aliases": [],
+    "type": "でんき",
+    "category": "physical",
+    "power": 110,
+    "accuracy": 100
+  },
+  {
+    "slug": "aurora-veil",
+    "nameJa": "オーロラベール",
+    "aliases": [],
+    "type": "こおり",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "tailwind",
+    "nameJa": "おいかぜ",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "tidy-up",
+    "nameJa": "おかたづけ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "memento",
+    "nameJa": "おきみやげ",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "after-you",
+    "nameJa": "おさきにどうぞ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "noble-roar",
+    "nameJa": "おたけび",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "flatter",
+    "nameJa": "おだてる",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "teatime",
+    "nameJa": "おちゃかい",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "will-o-wisp",
+    "nameJa": "おにび",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "status",
+    "power": 0,
+    "accuracy": 85
+  },
+  {
+    "slug": "last-respects",
+    "nameJa": "おはかまいり",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "eerie-impulse",
+    "nameJa": "かいでんぱ",
+    "aliases": [],
+    "type": "でんき",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "counter",
+    "nameJa": "カウンター",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "flamethrower",
+    "nameJa": "かえんほうしゃ",
+    "aliases": [
+      "火炎放射"
+    ],
+    "type": "ほのお",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "pyro-ball",
+    "nameJa": "かえんボール",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 90
+  },
+  {
+    "slug": "axe-kick",
+    "nameJa": "かかとおとし",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 90
+  },
+  {
+    "slug": "shadow-sneak",
+    "nameJa": "かげうち",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "spirit-shackle",
+    "nameJa": "かげぬい",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "double-team",
+    "nameJa": "かげぶんしん",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "disable",
+    "nameJa": "かなしばり",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "pollen-puff",
+    "nameJa": "かふんだんご",
+    "aliases": [],
+    "type": "むし",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "crunch",
+    "nameJa": "かみくだく",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "bite",
+    "nameJa": "かみつく",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "thunder",
+    "nameJa": "かみなり",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 110,
+    "accuracy": 70
+  },
+  {
+    "slug": "thunder-fang",
+    "nameJa": "かみなりのキバ",
+    "aliases": [],
+    "type": "でんき",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 95
+  },
+  {
+    "slug": "thunder-punch",
+    "nameJa": "かみなりパンチ",
+    "aliases": [],
+    "type": "でんき",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "facade",
+    "nameJa": "からげんき",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "shell-smash",
+    "nameJa": "からをやぶる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "brick-break",
+    "nameJa": "かわらわり",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "guard-split",
+    "nameJa": "ガードシェア",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "guard-swap",
+    "nameJa": "ガードスワップ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "endeavor",
+    "nameJa": "がむしゃら",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "stone-axe",
+    "nameJa": "がんせきアックス",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 90
+  },
+  {
+    "slug": "rock-tomb",
+    "nameJa": "がんせきふうじ",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 95
+  },
+  {
+    "slug": "rock-wrecker",
+    "nameJa": "がんせきほう",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 150,
+    "accuracy": 90
+  },
+  {
+    "slug": "focus-blast",
+    "nameJa": "きあいだま",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "special",
+    "power": 120,
+    "accuracy": 70
+  },
+  {
+    "slug": "focus-energy",
+    "nameJa": "きあいだめ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "focus-punch",
+    "nameJa": "きあいパンチ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 150,
+    "accuracy": 100
+  },
+  {
+    "slug": "reversal",
+    "nameJa": "きしかいせい",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "fickle-beam",
+    "nameJa": "きまぐレーザー",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "leech-life",
+    "nameJa": "きゅうけつ",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "glaive-rush",
+    "nameJa": "きょけんとつげき",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "mortal-spin",
+    "nameJa": "キラースピン",
+    "aliases": [],
+    "type": "どく",
+    "category": "physical",
+    "power": 30,
+    "accuracy": 100
+  },
+  {
+    "slug": "slash",
+    "nameJa": "きりさく",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "defog",
+    "nameJa": "きりばらい",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "kings-shield",
+    "nameJa": "キングシールド",
+    "aliases": [],
+    "type": "はがね",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "metal-sound",
+    "nameJa": "きんぞくおん",
+    "aliases": [],
+    "type": "はがね",
+    "category": "status",
+    "power": 0,
+    "accuracy": 85
+  },
+  {
+    "slug": "shift-gear",
+    "nameJa": "ギアチェンジ",
+    "aliases": [],
+    "type": "はがね",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "giga-impact",
+    "nameJa": "ギガインパクト",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 150,
+    "accuracy": 90
+  },
+  {
+    "slug": "giga-drain",
+    "nameJa": "ギガドレイン",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "flip-turn",
+    "nameJa": "クイックターン",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "grass-knot",
+    "nameJa": "くさむすび",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "trailblaze",
+    "nameJa": "くさわけ",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "tickle",
+    "nameJa": "くすぐる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "beak-blast",
+    "nameJa": "くちばしキャノン",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "jaw-lock",
+    "nameJa": "くらいつく",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "crabhammer",
+    "nameJa": "クラブハンマー",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 95
+  },
+  {
+    "slug": "clear-smog",
+    "nameJa": "クリアスモッグ",
+    "aliases": [],
+    "type": "どく",
+    "category": "special",
+    "power": 50,
+    "accuracy": 0
+  },
+  {
+    "slug": "haze",
+    "nameJa": "くろいきり",
+    "aliases": [],
+    "type": "こおり",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "mean-look",
+    "nameJa": "くろいまなざし",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "cross-chop",
+    "nameJa": "クロスチョップ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 80
+  },
+  {
+    "slug": "cross-poison",
+    "nameJa": "クロスポイズン",
+    "aliases": [],
+    "type": "どく",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "grassy-glide",
+    "nameJa": "グラススライダー",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 55,
+    "accuracy": 100
+  },
+  {
+    "slug": "grassy-terrain",
+    "nameJa": "グラスフィールド",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "low-kick",
+    "nameJa": "けたぐり",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "outrage",
+    "nameJa": "げきりん",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "belch",
+    "nameJa": "ゲップ",
+    "aliases": [],
+    "type": "どく",
+    "category": "special",
+    "power": 120,
+    "accuracy": 90
+  },
+  {
+    "slug": "ancient-power",
+    "nameJa": "げんしのちから",
+    "aliases": [],
+    "type": "いわ",
+    "category": "special",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "coaching",
+    "nameJa": "コーチング",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "court-change",
+    "nameJa": "コートチェンジ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "synthesis",
+    "nameJa": "こうごうせい",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "agility",
+    "nameJa": "こうそくいどう",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "rapid-spin",
+    "nameJa": "こうそくスピン",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "frost-breath",
+    "nameJa": "こおりのいぶき",
+    "aliases": [],
+    "type": "こおり",
+    "category": "special",
+    "power": 60,
+    "accuracy": 90
+  },
+  {
+    "slug": "ice-fang",
+    "nameJa": "こおりのキバ",
+    "aliases": [],
+    "type": "こおり",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 95
+  },
+  {
+    "slug": "ice-shard",
+    "nameJa": "こおりのつぶて",
+    "aliases": [],
+    "type": "こおり",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "icy-wind",
+    "nameJa": "こごえるかぜ",
+    "aliases": [],
+    "type": "こおり",
+    "category": "special",
+    "power": 55,
+    "accuracy": 95
+  },
+  {
+    "slug": "cosmic-power",
+    "nameJa": "コスモパワー",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "cotton-guard",
+    "nameJa": "コットンガード",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "follow-me",
+    "nameJa": "このゆびとまれ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "meteor-mash",
+    "nameJa": "コメットパンチ",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 90
+  },
+  {
+    "slug": "endure",
+    "nameJa": "こらえる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "scary-face",
+    "nameJa": "こわいかお",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "phantom-force",
+    "nameJa": "ゴーストダイブ",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "make-it-rain",
+    "nameJa": "ゴールドラッシュ",
+    "aliases": [],
+    "type": "はがね",
+    "category": "special",
+    "power": 120,
+    "accuracy": 95
+  },
+  {
+    "slug": "sky-attack",
+    "nameJa": "ゴッドバード",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 140,
+    "accuracy": 90
+  },
+  {
+    "slug": "revival-blessing",
+    "nameJa": "さいきのいのり",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "psycho-cut",
+    "nameJa": "サイコカッター",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "psychic",
+    "nameJa": "サイコキネシス",
+    "aliases": [
+      "サイコ"
+    ],
+    "type": "エスパー",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "psyshock",
+    "nameJa": "サイコショック",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "psychic-noise",
+    "nameJa": "サイコノイズ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "psychic-fangs",
+    "nameJa": "サイコファング",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 100
+  },
+  {
+    "slug": "psychic-terrain",
+    "nameJa": "サイコフィールド",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "ally-switch",
+    "nameJa": "サイドチェンジ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "instruct",
+    "nameJa": "さいはい",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "hypnosis",
+    "nameJa": "さいみんじゅつ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 60
+  },
+  {
+    "slug": "quash",
+    "nameJa": "さきおくり",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "chilly-reception",
+    "nameJa": "さむいギャグ",
+    "aliases": [],
+    "type": "こおり",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "uproar",
+    "nameJa": "さわぐ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "supercell-slam",
+    "nameJa": "サンダーダイブ",
+    "aliases": [],
+    "type": "でんき",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 95
+  },
+  {
+    "slug": "shell-side-arm",
+    "nameJa": "シェルアームズ",
+    "aliases": [],
+    "type": "どく",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "razor-shell",
+    "nameJa": "シェルブレード",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 95
+  },
+  {
+    "slug": "salt-cure",
+    "nameJa": "しおづけ",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "water-spout",
+    "nameJa": "しおふき",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 150,
+    "accuracy": 100
+  },
+  {
+    "slug": "x-scissor",
+    "nameJa": "シザークロス",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "burning-jealousy",
+    "nameJa": "しっとのほのお",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "payback",
+    "nameJa": "しっぺがえし",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "shed-tail",
+    "nameJa": "しっぽきり",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "zen-headbutt",
+    "nameJa": "しねんのずつき",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 90
+  },
+  {
+    "slug": "stun-spore",
+    "nameJa": "しびれごな",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 75
+  },
+  {
+    "slug": "bind",
+    "nameJa": "しめつける",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 15,
+    "accuracy": 85
+  },
+  {
+    "slug": "matcha-gotcha",
+    "nameJa": "シャカシャカほう",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 80,
+    "accuracy": 90
+  },
+  {
+    "slug": "shadow-claw",
+    "nameJa": "シャドークロー",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "shadow-punch",
+    "nameJa": "シャドーパンチ",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 0
+  },
+  {
+    "slug": "shadow-ball",
+    "nameJa": "シャドーボール",
+    "aliases": [
+      "シャドボ"
+    ],
+    "type": "ゴースト",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "vacuum-wave",
+    "nameJa": "しんくうは",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "special",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "extreme-speed",
+    "nameJa": "しんそく",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "safeguard",
+    "nameJa": "しんぴのまもり",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "simple-beam",
+    "nameJa": "シンプルビーム",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "grav-apple",
+    "nameJa": "Gのちから",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "jet-punch",
+    "nameJa": "ジェットパンチ",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "psych-up",
+    "nameJa": "じこあんじ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "recover",
+    "nameJa": "じこさいせい",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "throat-chop",
+    "nameJa": "じごくづき",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "earthquake",
+    "nameJa": "じしん",
+    "aliases": [
+      "地震"
+    ],
+    "type": "じめん",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 100
+  },
+  {
+    "slug": "flail",
+    "nameJa": "じたばた",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "stomping-tantrum",
+    "nameJa": "じだんだ",
+    "aliases": [],
+    "type": "じめん",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "bulldoze",
+    "nameJa": "じならし",
+    "aliases": [],
+    "type": "じめん",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "self-destruct",
+    "nameJa": "じばく",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 200,
+    "accuracy": 100
+  },
+  {
+    "slug": "magnetic-flux",
+    "nameJa": "じばそうさ",
+    "aliases": [],
+    "type": "でんき",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "gyro-ball",
+    "nameJa": "ジャイロボール",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "play-rough",
+    "nameJa": "じゃれつく",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 90
+  },
+  {
+    "slug": "charge",
+    "nameJa": "じゅうでん",
+    "aliases": [],
+    "type": "でんき",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "high-horsepower",
+    "nameJa": "10まんばりき",
+    "aliases": [],
+    "type": "じめん",
+    "category": "physical",
+    "power": 95,
+    "accuracy": 95
+  },
+  {
+    "slug": "thunderbolt",
+    "nameJa": "10まんボルト",
+    "aliases": [
+      "十万ボルト",
+      "10万ボルト"
+    ],
+    "type": "でんき",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "gravity",
+    "nameJa": "じゅうりょく",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "fissure",
+    "nameJa": "じわれ",
+    "aliases": [],
+    "type": "じめん",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 30
+  },
+  {
+    "slug": "extrasensory",
+    "nameJa": "じんつうりき",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "tail-slap",
+    "nameJa": "スイープビンタ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 25,
+    "accuracy": 85
+  },
+  {
+    "slug": "skill-swap",
+    "nameJa": "スキルスワップ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "scale-shot",
+    "nameJa": "スケイルショット",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "physical",
+    "power": 25,
+    "accuracy": 90
+  },
+  {
+    "slug": "clanging-scales",
+    "nameJa": "スケイルノイズ",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "special",
+    "power": 110,
+    "accuracy": 100
+  },
+  {
+    "slug": "meteor-assault",
+    "nameJa": "スターアサルト",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 170,
+    "accuracy": 100
+  },
+  {
+    "slug": "parting-shot",
+    "nameJa": "すてゼリフ",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "double-edge",
+    "nameJa": "すてみタックル",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "stealth-rock",
+    "nameJa": "ステルスロック",
+    "aliases": [],
+    "type": "いわ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "stone-edge",
+    "nameJa": "ストーンエッジ",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 80
+  },
+  {
+    "slug": "sandstorm",
+    "nameJa": "すなあらし",
+    "aliases": [],
+    "type": "いわ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "sand-tomb",
+    "nameJa": "すなじごく",
+    "aliases": [],
+    "type": "じめん",
+    "category": "physical",
+    "power": 35,
+    "accuracy": 85
+  },
+  {
+    "slug": "speed-swap",
+    "nameJa": "スピードスワップ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "smart-strike",
+    "nameJa": "スマートホーン",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 0
+  },
+  {
+    "slug": "switcheroo",
+    "nameJa": "すりかえ",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "growth",
+    "nameJa": "せいちょう",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "sacred-sword",
+    "nameJa": "せいなるつるぎ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "sheer-cold",
+    "nameJa": "ぜったいれいど",
+    "aliases": [],
+    "type": "こおり",
+    "category": "special",
+    "power": 0,
+    "accuracy": 30
+  },
+  {
+    "slug": "solar-beam",
+    "nameJa": "ソーラービーム",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "solar-blade",
+    "nameJa": "ソーラーブレード",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 125,
+    "accuracy": 100
+  },
+  {
+    "slug": "electrify",
+    "nameJa": "そうでん",
+    "aliases": [],
+    "type": "でんき",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "spirit-break",
+    "nameJa": "ソウルクラッシュ",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "clangorous-soul",
+    "nameJa": "ソウルビート",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "fly",
+    "nameJa": "そらをとぶ",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 95
+  },
+  {
+    "slug": "waterfall",
+    "nameJa": "たきのぼり",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "stockpile",
+    "nameJa": "たくわえる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "octolock",
+    "nameJa": "たこがため",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "hex",
+    "nameJa": "たたりめ",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "special",
+    "power": 65,
+    "accuracy": 100
+  },
+  {
+    "slug": "shelter",
+    "nameJa": "たてこもる",
+    "aliases": [],
+    "type": "はがね",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "seed-bomb",
+    "nameJa": "タネばくだん",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "bullet-seed",
+    "nameJa": "タネマシンガン",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 25,
+    "accuracy": 100
+  },
+  {
+    "slug": "earth-power",
+    "nameJa": "だいちのちから",
+    "aliases": [],
+    "type": "じめん",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "terrain-pulse",
+    "nameJa": "だいちのはどう",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "explosion",
+    "nameJa": "だいばくはつ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 250,
+    "accuracy": 100
+  },
+  {
+    "slug": "dive",
+    "nameJa": "ダイビング",
+    "aliases": [],
+    "type": "みず",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "raging-fury",
+    "nameJa": "だいふんげき",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "fire-blast",
+    "nameJa": "だいもんじ",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 110,
+    "accuracy": 85
+  },
+  {
+    "slug": "muddy-water",
+    "nameJa": "だくりゅう",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 90,
+    "accuracy": 85
+  },
+  {
+    "slug": "gunk-shot",
+    "nameJa": "ダストシュート",
+    "aliases": [],
+    "type": "どく",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 80
+  },
+  {
+    "slug": "double-hit",
+    "nameJa": "ダブルアタック",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 35,
+    "accuracy": 90
+  },
+  {
+    "slug": "dual-wingbeat",
+    "nameJa": "ダブルウイング",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 90
+  },
+  {
+    "slug": "assurance",
+    "nameJa": "ダメおし",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "minimize",
+    "nameJa": "ちいさくなる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "strength-sap",
+    "nameJa": "ちからをすいとる",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "seismic-toss",
+    "nameJa": "ちきゅうなげ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "charge-beam",
+    "nameJa": "チャージビーム",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 50,
+    "accuracy": 90
+  },
+  {
+    "slug": "quiver-dance",
+    "nameJa": "ちょうのまい",
+    "aliases": [],
+    "type": "むし",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "taunt",
+    "nameJa": "ちょうはつ",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "pluck",
+    "nameJa": "ついばむ",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "twin-beam",
+    "nameJa": "ツインビーム",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "moonlight",
+    "nameJa": "つきのひかり",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "power-trip",
+    "nameJa": "つけあがる",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 20,
+    "accuracy": 100
+  },
+  {
+    "slug": "night-slash",
+    "nameJa": "つじぎり",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "horn-drill",
+    "nameJa": "つのドリル",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 30
+  },
+  {
+    "slug": "aerial-ace",
+    "nameJa": "つばめがえし",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 0
+  },
+  {
+    "slug": "baby-doll-eyes",
+    "nameJa": "つぶらなひとみ",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "acupressure",
+    "nameJa": "つぼをつく",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "icicle-crash",
+    "nameJa": "つららおとし",
+    "aliases": [
+      "つららばり"
+    ],
+    "type": "こおり",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 90
+  },
+  {
+    "slug": "icicle-spear",
+    "nameJa": "つららばり",
+    "aliases": [],
+    "type": "こおり",
+    "category": "physical",
+    "power": 25,
+    "accuracy": 100
+  },
+  {
+    "slug": "swords-dance",
+    "nameJa": "つるぎのまい",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "helping-hand",
+    "nameJa": "てだすけ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "steel-beam",
+    "nameJa": "てっていこうせん",
+    "aliases": [],
+    "type": "はがね",
+    "category": "special",
+    "power": 140,
+    "accuracy": 95
+  },
+  {
+    "slug": "iron-defense",
+    "nameJa": "てっぺき",
+    "aliases": [],
+    "type": "はがね",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "sweet-kiss",
+    "nameJa": "てんしのキッス",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 75
+  },
+  {
+    "slug": "first-impression",
+    "nameJa": "であいがしら",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 100
+  },
+  {
+    "slug": "darkest-lariat",
+    "nameJa": "DDラリアット",
+    "aliases": [
+      "ラリアット"
+    ],
+    "type": "あく",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 100
+  },
+  {
+    "slug": "gigaton-hammer",
+    "nameJa": "デカハンマー",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 160,
+    "accuracy": 100
+  },
+  {
+    "slug": "decorate",
+    "nameJa": "デコレーション",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "quick-attack",
+    "nameJa": "でんこうせっか",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "double-shock",
+    "nameJa": "でんこうそうげき",
+    "aliases": [],
+    "type": "でんき",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "thunder-wave",
+    "nameJa": "でんじは",
+    "aliases": [],
+    "type": "でんき",
+    "category": "status",
+    "power": 0,
+    "accuracy": 90
+  },
+  {
+    "slug": "magnet-rise",
+    "nameJa": "でんじふゆう",
+    "aliases": [],
+    "type": "でんき",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "zap-cannon",
+    "nameJa": "でんじほう",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 120,
+    "accuracy": 50
+  },
+  {
+    "slug": "baneful-bunker",
+    "nameJa": "トーチカ",
+    "aliases": [],
+    "type": "どく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "block",
+    "nameJa": "とおせんぼう",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "howl",
+    "nameJa": "とおぼえ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "coil",
+    "nameJa": "とぐろをまく",
+    "aliases": [],
+    "type": "どく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "acid-armor",
+    "nameJa": "とける",
+    "aliases": [],
+    "type": "どく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "last-resort",
+    "nameJa": "とっておき",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 140,
+    "accuracy": 100
+  },
+  {
+    "slug": "fell-stinger",
+    "nameJa": "とどめばり",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "lunge",
+    "nameJa": "とびかかる",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "pounce",
+    "nameJa": "とびつく",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "bounce",
+    "nameJa": "とびはねる",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 85
+  },
+  {
+    "slug": "high-jump-kick",
+    "nameJa": "とびひざげり",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 130,
+    "accuracy": 90
+  },
+  {
+    "slug": "circle-throw",
+    "nameJa": "ともえなげ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 90
+  },
+  {
+    "slug": "tri-attack",
+    "nameJa": "トライアタック",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "snap-trap",
+    "nameJa": "トラバサミ",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 35,
+    "accuracy": 100
+  },
+  {
+    "slug": "trick",
+    "nameJa": "トリック",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "flower-trick",
+    "nameJa": "トリックフラワー",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 0
+  },
+  {
+    "slug": "trick-room",
+    "nameJa": "トリックルーム",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "triple-axel",
+    "nameJa": "トリプルアクセル",
+    "aliases": [],
+    "type": "こおり",
+    "category": "physical",
+    "power": 20,
+    "accuracy": 90
+  },
+  {
+    "slug": "trop-kick",
+    "nameJa": "トロピカルキック",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 100
+  },
+  {
+    "slug": "u-turn",
+    "nameJa": "とんぼがえり",
+    "aliases": [
+      "とんぼ"
+    ],
+    "type": "むし",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "poison-jab",
+    "nameJa": "どくづき",
+    "aliases": [],
+    "type": "どく",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "toxic",
+    "nameJa": "どくどく",
+    "aliases": [],
+    "type": "どく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 90
+  },
+  {
+    "slug": "poison-fang",
+    "nameJa": "どくどくのキバ",
+    "aliases": [],
+    "type": "どく",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "toxic-thread",
+    "nameJa": "どくのいと",
+    "aliases": [],
+    "type": "どく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "poison-powder",
+    "nameJa": "どくのこな",
+    "aliases": [],
+    "type": "どく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 75
+  },
+  {
+    "slug": "barb-barrage",
+    "nameJa": "どくばりセンボン",
+    "aliases": [],
+    "type": "どく",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "toxic-spikes",
+    "nameJa": "どくびし",
+    "aliases": [],
+    "type": "どく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "kowtow-cleave",
+    "nameJa": "ドゲザン",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 0
+  },
+  {
+    "slug": "dragon-darts",
+    "nameJa": "ドラゴンアロー",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "dragon-cheer",
+    "nameJa": "ドラゴンエール",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "dragon-claw",
+    "nameJa": "ドラゴンクロー",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "dragon-rush",
+    "nameJa": "ドラゴンダイブ",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 75
+  },
+  {
+    "slug": "dragon-tail",
+    "nameJa": "ドラゴンテール",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 90
+  },
+  {
+    "slug": "drum-beating",
+    "nameJa": "ドラムアタック",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "drill-peck",
+    "nameJa": "ドリルくちばし",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "drill-run",
+    "nameJa": "ドリルライナー",
+    "aliases": [],
+    "type": "じめん",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 95
+  },
+  {
+    "slug": "draining-kiss",
+    "nameJa": "ドレインキッス",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "special",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "drain-punch",
+    "nameJa": "ドレインパンチ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "mud-slap",
+    "nameJa": "どろかけ",
+    "aliases": [],
+    "type": "じめん",
+    "category": "special",
+    "power": 20,
+    "accuracy": 100
+  },
+  {
+    "slug": "thief",
+    "nameJa": "どろぼう",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "amnesia",
+    "nameJa": "ドわすれ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "night-daze",
+    "nameJa": "ナイトバースト",
+    "aliases": [],
+    "type": "あく",
+    "category": "special",
+    "power": 90,
+    "accuracy": 95
+  },
+  {
+    "slug": "night-shade",
+    "nameJa": "ナイトヘッド",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "special",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "entrainment",
+    "nameJa": "なかまづくり",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "fling",
+    "nameJa": "なげつける",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "slack-off",
+    "nameJa": "なまける",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "tearful-look",
+    "nameJa": "なみだめ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "surf",
+    "nameJa": "なみのり",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "worry-seed",
+    "nameJa": "なやみのタネ",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "role-play",
+    "nameJa": "なりきり",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "spiky-shield",
+    "nameJa": "ニードルガード",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "flame-charge",
+    "nameJa": "ニトロチャージ",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "sunny-day",
+    "nameJa": "にほんばれ",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "wish",
+    "nameJa": "ねがいごと",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "fake-out",
+    "nameJa": "ねこだまし",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "sleep-talk",
+    "nameJa": "ねごと",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "population-bomb",
+    "nameJa": "ネズミざん",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 20,
+    "accuracy": 90
+  },
+  {
+    "slug": "scorching-sands",
+    "nameJa": "ねっさのだいち",
+    "aliases": [],
+    "type": "じめん",
+    "category": "special",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "scald",
+    "nameJa": "ねっとう",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "heat-wave",
+    "nameJa": "ねっぷう",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 95,
+    "accuracy": 90
+  },
+  {
+    "slug": "sticky-web",
+    "nameJa": "ねばねばネット",
+    "aliases": [],
+    "type": "むし",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "sleep-powder",
+    "nameJa": "ねむりごな",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 75
+  },
+  {
+    "slug": "rest",
+    "nameJa": "ねむる",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "snipe-shot",
+    "nameJa": "ねらいうち",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 85,
+    "accuracy": 100
+  },
+  {
+    "slug": "ingrain",
+    "nameJa": "ねをはる",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "body-slam",
+    "nameJa": "のしかかり",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 100
+  },
+  {
+    "slug": "swallow",
+    "nameJa": "のみこむ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "curse",
+    "nameJa": "のろい",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "frenzy-plant",
+    "nameJa": "ハードプラント",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 150,
+    "accuracy": 90
+  },
+  {
+    "slug": "hard-press",
+    "nameJa": "ハードプレス",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "no-retreat",
+    "nameJa": "はいすいのじん",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "hydro-cannon",
+    "nameJa": "ハイドロカノン",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 150,
+    "accuracy": 90
+  },
+  {
+    "slug": "hydro-pump",
+    "nameJa": "ハイドロポンプ",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 110,
+    "accuracy": 80
+  },
+  {
+    "slug": "hyper-voice",
+    "nameJa": "ハイパーボイス",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "skitter-smack",
+    "nameJa": "はいよるいちげき",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 90
+  },
+  {
+    "slug": "hyper-beam",
+    "nameJa": "はかいこうせん",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 150,
+    "accuracy": 90
+  },
+  {
+    "slug": "steel-wing",
+    "nameJa": "はがねのつばさ",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 90
+  },
+  {
+    "slug": "spit-up",
+    "nameJa": "はきだす",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "guillotine",
+    "nameJa": "ハサミギロチン",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 30
+  },
+  {
+    "slug": "knock-off",
+    "nameJa": "はたきおとす",
+    "aliases": [
+      "はたき"
+    ],
+    "type": "あく",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 100
+  },
+  {
+    "slug": "pound",
+    "nameJa": "はたく",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "aura-sphere",
+    "nameJa": "はどうだん",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "special",
+    "power": 80,
+    "accuracy": 0
+  },
+  {
+    "slug": "petal-dance",
+    "nameJa": "はなびらのまい",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "petal-blizzard",
+    "nameJa": "はなふぶき",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "roost",
+    "nameJa": "はねやすめ",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "spicy-extract",
+    "nameJa": "ハバネロエキス",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "light-of-ruin",
+    "nameJa": "はめつのひかり",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "special",
+    "power": 140,
+    "accuracy": 90
+  },
+  {
+    "slug": "upper-hand",
+    "nameJa": "はやてがえし",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 100
+  },
+  {
+    "slug": "belly-drum",
+    "nameJa": "はらだいこ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "trick-or-treat",
+    "nameJa": "ハロウィン",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "snarl",
+    "nameJa": "バークアウト",
+    "aliases": [],
+    "type": "あく",
+    "category": "special",
+    "power": 55,
+    "accuracy": 95
+  },
+  {
+    "slug": "superpower",
+    "nameJa": "ばかぢから",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "boomburst",
+    "nameJa": "ばくおんぱ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 140,
+    "accuracy": 100
+  },
+  {
+    "slug": "dynamic-punch",
+    "nameJa": "ばくれつパンチ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 50
+  },
+  {
+    "slug": "baton-pass",
+    "nameJa": "バトンタッチ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "psyshield-bash",
+    "nameJa": "バリアーラッシュ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 90
+  },
+  {
+    "slug": "bullet-punch",
+    "nameJa": "バレットパンチ",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "parabolic-charge",
+    "nameJa": "パラボラチャージ",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 65,
+    "accuracy": 100
+  },
+  {
+    "slug": "power-whip",
+    "nameJa": "パワーウィップ",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 85
+  },
+  {
+    "slug": "power-split",
+    "nameJa": "パワーシェア",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "power-gem",
+    "nameJa": "パワージェム",
+    "aliases": [],
+    "type": "いわ",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "power-swap",
+    "nameJa": "パワースワップ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "power-trick",
+    "nameJa": "パワートリック",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "heat-crash",
+    "nameJa": "ヒートスタンプ",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "light-screen",
+    "nameJa": "ひかりのかべ",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "ceaseless-edge",
+    "nameJa": "ひけん・ちえなみ",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 90
+  },
+  {
+    "slug": "topsy-turvy",
+    "nameJa": "ひっくりかえす",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "infernal-parade",
+    "nameJa": "ひゃっきやこう",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "special",
+    "power": 65,
+    "accuracy": 100
+  },
+  {
+    "slug": "chilling-water",
+    "nameJa": "ひやみず",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "mountain-gale",
+    "nameJa": "ひょうざんおろし",
+    "aliases": [],
+    "type": "こおり",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 85
+  },
+  {
+    "slug": "zing-zap",
+    "nameJa": "びりびりちくちく",
+    "aliases": [],
+    "type": "でんき",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "bulk-up",
+    "nameJa": "ビルドアップ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "quick-guard",
+    "nameJa": "ファストガード",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "sucker-punch",
+    "nameJa": "ふいうち",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "imprison",
+    "nameJa": "ふういん",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "fairy-lock",
+    "nameJa": "フェアリーロック",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "dire-claw",
+    "nameJa": "フェイタルクロー",
+    "aliases": [],
+    "type": "どく",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "feint",
+    "nameJa": "フェイント",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 30,
+    "accuracy": 100
+  },
+  {
+    "slug": "feather-dance",
+    "nameJa": "フェザーダンス",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "whirlwind",
+    "nameJa": "ふきとばし",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "beat-up",
+    "nameJa": "ふくろだたき",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "corrosive-gas",
+    "nameJa": "ふしょくガス",
+    "aliases": [],
+    "type": "どく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "blizzard",
+    "nameJa": "ふぶき",
+    "aliases": [],
+    "type": "こおり",
+    "category": "special",
+    "power": 110,
+    "accuracy": 70
+  },
+  {
+    "slug": "flying-press",
+    "nameJa": "フライングプレス",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 100,
+    "accuracy": 95
+  },
+  {
+    "slug": "teeter-dance",
+    "nameJa": "フラフラダンス",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "freeze-dry",
+    "nameJa": "フリーズドライ",
+    "aliases": [],
+    "type": "こおり",
+    "category": "special",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "torch-song",
+    "nameJa": "フレアソング",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "flare-blitz",
+    "nameJa": "フレアドライブ",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "lava-plume",
+    "nameJa": "ふんえん",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "eruption",
+    "nameJa": "ふんか",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 150,
+    "accuracy": 100
+  },
+  {
+    "slug": "rage-fist",
+    "nameJa": "ふんどのこぶし",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "eerie-spell",
+    "nameJa": "ぶきみなじゅもん",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "headlong-rush",
+    "nameJa": "ぶちかまし",
+    "aliases": [],
+    "type": "じめん",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "blast-burn",
+    "nameJa": "ブラストバーン",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 150,
+    "accuracy": 90
+  },
+  {
+    "slug": "crush-claw",
+    "nameJa": "ブレイククロー",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 95
+  },
+  {
+    "slug": "blaze-kick",
+    "nameJa": "ブレイズキック",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 85,
+    "accuracy": 90
+  },
+  {
+    "slug": "brave-bird",
+    "nameJa": "ブレイブバード",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "brutal-swing",
+    "nameJa": "ぶんまわす",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "sludge-wave",
+    "nameJa": "ヘドロウェーブ",
+    "aliases": [],
+    "type": "どく",
+    "category": "special",
+    "power": 95,
+    "accuracy": 100
+  },
+  {
+    "slug": "sludge-bomb",
+    "nameJa": "ヘドロばくだん",
+    "aliases": [
+      "ヘドバク"
+    ],
+    "type": "どく",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "heavy-slam",
+    "nameJa": "ヘビーボンバー",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "glare",
+    "nameJa": "へびにらみ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "transform",
+    "nameJa": "へんしん",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "venoshock",
+    "nameJa": "ベノムショック",
+    "aliases": [],
+    "type": "どく",
+    "category": "special",
+    "power": 65,
+    "accuracy": 100
+  },
+  {
+    "slug": "discharge",
+    "nameJa": "ほうでん",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "comeuppance",
+    "nameJa": "ほうふく",
+    "aliases": [],
+    "type": "あく",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "roar",
+    "nameJa": "ほえる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "stuff-cheeks",
+    "nameJa": "ほおばる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "covet",
+    "nameJa": "ほしがる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "nuzzle",
+    "nameJa": "ほっぺすりすり",
+    "aliases": [],
+    "type": "でんき",
+    "category": "physical",
+    "power": 20,
+    "accuracy": 100
+  },
+  {
+    "slug": "fire-spin",
+    "nameJa": "ほのおのうず",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 35,
+    "accuracy": 85
+  },
+  {
+    "slug": "fire-fang",
+    "nameJa": "ほのおのキバ",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 95
+  },
+  {
+    "slug": "fire-punch",
+    "nameJa": "ほのおのパンチ",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "fiery-dance",
+    "nameJa": "ほのおのまい",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "fire-lash",
+    "nameJa": "ほのおのムチ",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "perish-song",
+    "nameJa": "ほろびのうた",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "bone-rush",
+    "nameJa": "ボーンラッシュ",
+    "aliases": [],
+    "type": "じめん",
+    "category": "physical",
+    "power": 30,
+    "accuracy": 90
+  },
+  {
+    "slug": "hurricane",
+    "nameJa": "ぼうふう",
+    "aliases": [],
+    "type": "ひこう",
+    "category": "special",
+    "power": 110,
+    "accuracy": 70
+  },
+  {
+    "slug": "body-press",
+    "nameJa": "ボディプレス",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "volt-tackle",
+    "nameJa": "ボルテッカー",
+    "aliases": [],
+    "type": "でんき",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "volt-switch",
+    "nameJa": "ボルトチェンジ",
+    "aliases": [
+      "ボルチェン"
+    ],
+    "type": "でんき",
+    "category": "special",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "poltergeist",
+    "nameJa": "ポルターガイスト",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "physical",
+    "power": 110,
+    "accuracy": 90
+  },
+  {
+    "slug": "wrap",
+    "nameJa": "まきつく",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 15,
+    "accuracy": 90
+  },
+  {
+    "slug": "spikes",
+    "nameJa": "まきびし",
+    "aliases": [],
+    "type": "じめん",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "dazzling-gleam",
+    "nameJa": "マジカルシャイン",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "mystical-fire",
+    "nameJa": "マジカルフレイム",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "magic-room",
+    "nameJa": "マジックルーム",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "mud-shot",
+    "nameJa": "マッドショット",
+    "aliases": [],
+    "type": "じめん",
+    "category": "special",
+    "power": 55,
+    "accuracy": 95
+  },
+  {
+    "slug": "mach-punch",
+    "nameJa": "マッハパンチ",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 40,
+    "accuracy": 100
+  },
+  {
+    "slug": "infestation",
+    "nameJa": "まとわりつく",
+    "aliases": [],
+    "type": "むし",
+    "category": "special",
+    "power": 20,
+    "accuracy": 100
+  },
+  {
+    "slug": "copycat",
+    "nameJa": "まねっこ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "magic-powder",
+    "nameJa": "まほうのこな",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "protect",
+    "nameJa": "まもる",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "substitute",
+    "nameJa": "みがわり",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "detect",
+    "nameJa": "みきり",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "pin-missile",
+    "nameJa": "ミサイルばり",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 25,
+    "accuracy": 95
+  },
+  {
+    "slug": "misty-explosion",
+    "nameJa": "ミストバースト",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "special",
+    "power": 100,
+    "accuracy": 100
+  },
+  {
+    "slug": "misty-terrain",
+    "nameJa": "ミストフィールド",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "syrup-bomb",
+    "nameJa": "みずあめボム",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 60,
+    "accuracy": 90
+  },
+  {
+    "slug": "water-shuriken",
+    "nameJa": "みずしゅりけん",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 15,
+    "accuracy": 100
+  },
+  {
+    "slug": "water-pulse",
+    "nameJa": "みずのはどう",
+    "aliases": [],
+    "type": "みず",
+    "category": "special",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "soak",
+    "nameJa": "みずびたし",
+    "aliases": [],
+    "type": "みず",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "destiny-bond",
+    "nameJa": "みちづれ",
+    "aliases": [],
+    "type": "ゴースト",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "mirror-coat",
+    "nameJa": "ミラーコート",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "reflect-type",
+    "nameJa": "ミラータイプ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "future-sight",
+    "nameJa": "みらいよち",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 120,
+    "accuracy": 100
+  },
+  {
+    "slug": "milk-drink",
+    "nameJa": "ミルクのみ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "alluring-voice",
+    "nameJa": "みわくのボイス",
+    "aliases": [],
+    "type": "フェアリー",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "moonblast",
+    "nameJa": "ムーンフォース",
+    "aliases": [
+      "ムンフォ"
+    ],
+    "type": "フェアリー",
+    "category": "special",
+    "power": 95,
+    "accuracy": 100
+  },
+  {
+    "slug": "bug-bite",
+    "nameJa": "むしくい",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "bug-buzz",
+    "nameJa": "むしのさざめき",
+    "aliases": [],
+    "type": "むし",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "struggle-bug",
+    "nameJa": "むしのていこう",
+    "aliases": [],
+    "type": "むし",
+    "category": "special",
+    "power": 50,
+    "accuracy": 100
+  },
+  {
+    "slug": "bitter-blade",
+    "nameJa": "むねんのつるぎ",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "calm-mind",
+    "nameJa": "めいそう",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "mega-kick",
+    "nameJa": "メガトンキック",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 75
+  },
+  {
+    "slug": "megahorn",
+    "nameJa": "メガホーン",
+    "aliases": [],
+    "type": "むし",
+    "category": "physical",
+    "power": 120,
+    "accuracy": 85
+  },
+  {
+    "slug": "metal-burst",
+    "nameJa": "メタルバースト",
+    "aliases": [],
+    "type": "はがね",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "meteor-beam",
+    "nameJa": "メテオビーム",
+    "aliases": [],
+    "type": "いわ",
+    "category": "special",
+    "power": 120,
+    "accuracy": 90
+  },
+  {
+    "slug": "attract",
+    "nameJa": "メロメロ",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "burn-up",
+    "nameJa": "もえつきる",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 130,
+    "accuracy": 100
+  },
+  {
+    "slug": "forests-curse",
+    "nameJa": "もりののろい",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "head-smash",
+    "nameJa": "もろはのずつき",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 150,
+    "accuracy": 80
+  },
+  {
+    "slug": "temper-flare",
+    "nameJa": "やけっぱち",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "leech-seed",
+    "nameJa": "やどりぎのタネ",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 90
+  },
+  {
+    "slug": "storm-throw",
+    "nameJa": "やまあらし",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "snowscape",
+    "nameJa": "ゆきげしき",
+    "aliases": [],
+    "type": "こおり",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "avalanche",
+    "nameJa": "ゆきなだれ",
+    "aliases": [],
+    "type": "こおり",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "rising-voltage",
+    "nameJa": "ライジングボルト",
+    "aliases": [],
+    "type": "でんき",
+    "category": "special",
+    "power": 70,
+    "accuracy": 100
+  },
+  {
+    "slug": "flash-cannon",
+    "nameJa": "ラスターカノン",
+    "aliases": [],
+    "type": "はがね",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "leaf-storm",
+    "nameJa": "リーフストーム",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 130,
+    "accuracy": 90
+  },
+  {
+    "slug": "leaf-blade",
+    "nameJa": "リーフブレード",
+    "aliases": [],
+    "type": "くさ",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "recycle",
+    "nameJa": "リサイクル",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "reflect",
+    "nameJa": "リフレクター",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "draco-meteor",
+    "nameJa": "りゅうせいぐん",
+    "aliases": [
+      "流星群"
+    ],
+    "type": "ドラゴン",
+    "category": "special",
+    "power": 130,
+    "accuracy": 90
+  },
+  {
+    "slug": "dragon-pulse",
+    "nameJa": "りゅうのはどう",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "special",
+    "power": 85,
+    "accuracy": 100
+  },
+  {
+    "slug": "dragon-dance",
+    "nameJa": "りゅうのまい",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "apple-acid",
+    "nameJa": "りんごさん",
+    "aliases": [],
+    "type": "くさ",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "round",
+    "nameJa": "りんしょう",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "special",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "lumina-crash",
+    "nameJa": "ルミナコリジョン",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "raging-bull",
+    "nameJa": "レイジングブル",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "ice-punch",
+    "nameJa": "れいとうパンチ",
+    "aliases": [],
+    "type": "こおり",
+    "category": "physical",
+    "power": 75,
+    "accuracy": 100
+  },
+  {
+    "slug": "ice-beam",
+    "nameJa": "れいとうビーム",
+    "aliases": [],
+    "type": "こおり",
+    "category": "special",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "inferno",
+    "nameJa": "れんごく",
+    "aliases": [],
+    "type": "ほのお",
+    "category": "special",
+    "power": 100,
+    "accuracy": 50
+  },
+  {
+    "slug": "low-sweep",
+    "nameJa": "ローキック",
+    "aliases": [],
+    "type": "かくとう",
+    "category": "physical",
+    "power": 65,
+    "accuracy": 100
+  },
+  {
+    "slug": "lock-on",
+    "nameJa": "ロックオン",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "rock-polish",
+    "nameJa": "ロックカット",
+    "aliases": [],
+    "type": "いわ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "rock-blast",
+    "nameJa": "ロックブラスト",
+    "aliases": [],
+    "type": "いわ",
+    "category": "physical",
+    "power": 25,
+    "accuracy": 90
+  },
+  {
+    "slug": "wide-guard",
+    "nameJa": "ワイドガード",
+    "aliases": [],
+    "type": "いわ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "expanding-force",
+    "nameJa": "ワイドフォース",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "special",
+    "power": 80,
+    "accuracy": 100
+  },
+  {
+    "slug": "breaking-swipe",
+    "nameJa": "ワイドブレイカー",
+    "aliases": [],
+    "type": "ドラゴン",
+    "category": "physical",
+    "power": 60,
+    "accuracy": 100
+  },
+  {
+    "slug": "wild-charge",
+    "nameJa": "ワイルドボルト",
+    "aliases": [],
+    "type": "でんき",
+    "category": "physical",
+    "power": 90,
+    "accuracy": 100
+  },
+  {
+    "slug": "cotton-spore",
+    "nameJa": "わたほうし",
+    "aliases": [],
+    "type": "くさ",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100
+  },
+  {
+    "slug": "わるあがき",
+    "nameJa": "わるあがき",
+    "aliases": [],
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 50,
+    "accuracy": 0
+  },
+  {
+    "slug": "nasty-plot",
+    "nameJa": "わるだくみ",
+    "aliases": [],
+    "type": "あく",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  },
+  {
+    "slug": "wonder-room",
+    "nameJa": "ワンダールーム",
+    "aliases": [],
+    "type": "エスパー",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0
+  }
+]

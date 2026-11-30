@@ -1,0 +1,36 @@
+import { PartyScreen } from "@/components/PartyScreen";
+import { prisma } from "@/lib/prisma";
+import { toPublicPokemon } from "@/lib/sprite";
+
+export const dynamic = "force-dynamic";
+
+export default async function PartyPage() {
+  const [pokemon, moves, items, natures, party] = await Promise.all([
+    prisma.pokemon.findMany({ orderBy: { nameJa: "asc" } }),
+    prisma.move.findMany({ orderBy: { nameJa: "asc" } }),
+    prisma.item.findMany({ orderBy: { nameJa: "asc" } }),
+    prisma.nature.findMany({ orderBy: { nameJa: "asc" } }),
+    prisma.party.findFirst({
+      include: { members: { include: { pokemon: true }, orderBy: { slot: "asc" } } },
+      orderBy: { createdAt: "asc" },
+    }),
+  ]);
+
+  const catalogPokemon = pokemon.map(toPublicPokemon);
+  const partyJson = party
+    ? {
+        ...party,
+        members: party.members.map((m) => ({
+          ...m,
+          pokemon: m.pokemon ? toPublicPokemon(m.pokemon) : undefined,
+        })),
+      }
+    : null;
+
+  return (
+    <PartyScreen
+      catalog={JSON.parse(JSON.stringify({ pokemon: catalogPokemon, moves, items, natures }))}
+      party={JSON.parse(JSON.stringify(partyJson))}
+    />
+  );
+}

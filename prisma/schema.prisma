@@ -1,0 +1,168 @@
+// ポケモン図鑑・技・持ち物・用語・パーティ・選出プレ計算結果。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Pokemon {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  dexNo         Int      @default(0)
+  nameJa        String
+  nameEn        String
+  aliases       String[]
+  types         String[]
+  hp            Int
+  atk           Int
+  def           Int
+  spa           Int
+  spd           Int
+  spe           Int
+  abilities     String[]
+  learnset      String[] @default([])
+  imageUrl      String   @default("")
+  pokemonComUrl String   @default("")
+  createdAt     DateTime @default(now())
+  partyMembers  PartyMember[]
+
+  @@index([nameJa])
+  @@map("pokemon")
+}
+
+model Move {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  nameJa            String
+  aliases           String[]
+  type              String
+  category          String
+  power             Int
+  accuracy          Int
+  contact           Boolean  @default(false)
+  punch             Boolean  @default(false)
+  pulse             Boolean  @default(false)
+  sound             Boolean  @default(false)
+  bite              Boolean  @default(false)
+  slicing           Boolean  @default(false)
+  wind              Boolean  @default(false)
+  bullet            Boolean  @default(false)
+  recoil            Boolean  @default(false)
+  offensiveStat     String   @default("")
+  defensiveStat     String   @default("")
+  offensivePokemon  String   @default("")
+  hitsMin           Int      @default(1)
+  hitsMax           Int      @default(1)
+  powerRule         String   @default("")
+  effectJa          String   @default("")
+  createdAt         DateTime @default(now())
+
+  @@index([nameJa])
+  @@map("moves")
+}
+
+model Ability {
+  id        String   @id @default(cuid())
+  nameJa    String   @unique
+  effectJa  String   @default("")
+  rule      String   @default("")
+  createdAt DateTime @default(now())
+
+  @@map("abilities")
+}
+
+model Item {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  nameJa    String
+  aliases   String[]
+  effect    String
+  createdAt DateTime @default(now())
+
+  @@map("items")
+}
+
+model Nature {
+  id     String @id @default(cuid())
+  nameJa String @unique
+  plus   String
+  minus  String
+
+  @@map("natures")
+}
+
+model EvSpread {
+  id          String @id @default(cuid())
+  nameJa      String @unique
+  aliases     String[]
+  description String
+  hp          Int
+  atk         Int
+  def         Int
+  spa         Int
+  spd         Int
+  spe         Int
+  natureHint  String @default("")
+
+  @@map("ev_spreads")
+}
+
+model Term {
+  id         String   @id @default(cuid())
+  term       String   @unique
+  aliases    String[]
+  meaning    String
+  category   String
+  createdAt  DateTime @default(now())
+
+  @@map("terms")
+}
+
+model Party {
+  id        String        @id @default(cuid())
+  name      String        @default("メインパーティ")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  members   PartyMember[]
+
+  @@map("parties")
+}
+
+model PartyMember {
+  id        String  @id @default(cuid())
+  partyId   String
+  slot      Int
+  pokemonId String
+  nickname  String  @default("")
+  item      String  @default("")
+  ability   String  @default("")
+  nature    String  @default("まじめ")
+  teraType  String  @default("")
+  hpEv      Int     @default(0)
+  atkEv     Int     @default(0)
+  defEv     Int     @default(0)
+  spaEv     Int     @default(0)
+  spdEv     Int     @default(0)
+  speEv     Int     @default(0)
+  ivs       Int     @default(31)
+  moves     String[]
+  party     Party   @relation(fields: [partyId], references: [id], onDelete: Cascade)
+  pokemon   Pokemon @relation(fields: [pokemonId], references: [id])
+
+  @@unique([partyId, slot])
+  @@map("party_members")
+}
+
+model PreviewJob {
+  id          String   @id @default(cuid())
+  imageNote   String   @default("")
+  opponents   Json
+  results     Json
+  createdAt   DateTime @default(now())
+
+  @@map("preview_jobs")
+}
