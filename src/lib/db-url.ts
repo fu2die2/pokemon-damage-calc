@@ -41,3 +41,18 @@ export function resolveDatabaseUrl() {
     firstPostgresUrl(["DATABASE_URL_POOLED", "DATABASE_URL", "POSTGRES_URL", "PRISMA_DATABASE_URL"]),
   );
 }
+
+/** マイグレーション用。プールを経由しない接続を優先する。 */
+export function resolveDirectDatabaseUrl() {
+  return withServerlessPool(
+    firstPostgresUrl([
+      "POSTGRES_URL_NON_POOLING",
+      "DATABASE_URL_UNPOOLED",
+      "DIRECT_URL",
+      "DATABASE_URL",
+      "POSTGRES_URL",
+      "POSTGRES_PRISMA_URL",
+      "PRISMA_DATABASE_URL",
+    ]),
+  );
+}
