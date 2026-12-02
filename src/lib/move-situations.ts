@@ -22,7 +22,20 @@ const CLEAR: Record<string, Partial<FieldState>> = {
   boost: { boostStages: 0 },
   reflect: { reflect: false },
   lightScreen: { lightScreen: false },
+  order: { movesLast: false },
+  flash: { flashFire: false },
+  switch: { foeSwitched: false },
+  rivalry: { rivalry: "none" },
 };
+
+const PINCH_TYPE: Record<string, string> = {
+  もうか: "ほのお",
+  げきりゅう: "みず",
+  しんりょく: "くさ",
+  むしのしらせ: "むし",
+};
+
+const SAND_FORCE = new Set(["いわ", "じめん", "はがね"]);
 
 const SCREEN_BREAK = new Set(["かわらわり", "サイコファング", "レイジングブル"]);
 
@@ -84,6 +97,7 @@ export function moveSituations(input: {
     });
   }
   addPowerRule(out, input.name, rule);
+  addAbilityPower(out, input);
   if ((input.hitsMax ?? 1) > 1) {
     out.push({ id: "hits:min", label: "最少", title: "連続技を最少回数で計算", group: "hits", apply: { hitsMode: "min" } });
     out.push({ id: "hits:max", label: "最大", title: "連続技を最大回数で計算", group: "hits", apply: { hitsMode: "max" } });
@@ -213,6 +227,86 @@ function addPowerRule(out: MoveSituation[], name: string, rule: string | null) {
   }
   if (name === "ハイドロスチーム" && !out.some((item) => item.id === "weather:sun")) {
     out.push({ id: "weather:sun", label: "晴れ", title: "威力1.5倍", group: "weather", apply: { weather: "sun" } });
+  }
+}
+
+function addAbilityPower(
+  out: MoveSituation[],
+  input: { name: string; type: string; ability?: string },
+) {
+  const ability = input.ability ?? "";
+  const pinch = PINCH_TYPE[ability];
+  if (pinch && input.type === pinch && !out.some((item) => item.id === "hp:33")) {
+    out.push({
+      id: "hp:33",
+      label: "HP1/3",
+      title: `${ability}でこうげき・とくこうが1.5倍`,
+      group: "hp",
+      apply: { hpPercent: 33 },
+    });
+  }
+  if (ability === "もらいび" && input.type === "ほのお") {
+    out.push({
+      id: "flash:on",
+      label: "もらいび",
+      title: "ほのお技を受けたあと、ほのおの威力が1.5倍",
+      group: "flash",
+      apply: { flashFire: true },
+    });
+  }
+  if (ability === "すなのちから" && SAND_FORCE.has(input.type) && !out.some((item) => item.id === "weather:sand")) {
+    out.push({
+      id: "weather:sand",
+      label: "すな",
+      title: "すなのちからで威力1.3倍",
+      group: "weather",
+      apply: { weather: "sand" },
+    });
+  }
+  if (ability === "そうだいしょう" && !out.some((item) => item.group === "fainted")) {
+    for (let n = 1; n <= 5; n += 1) {
+      out.push({
+        id: `fainted:${n}`,
+        label: `瀕死${n}`,
+        title: `そうだいしょうで威力${(1 + 0.1 * n).toFixed(1)}倍`,
+        group: "fainted",
+        apply: { faintedAllies: n },
+      });
+    }
+  }
+  if (ability === "はりこみ") {
+    out.push({
+      id: "switch:in",
+      label: "交代",
+      title: "はりこみでダメージ2倍",
+      group: "switch",
+      apply: { foeSwitched: true },
+    });
+  }
+  if (ability === "とうそうしん") {
+    out.push({
+      id: "rivalry:same",
+      label: "同性",
+      title: "とうそうしんでこうげき・とくこうが1.25倍",
+      group: "rivalry",
+      apply: { rivalry: "same" },
+    });
+    out.push({
+      id: "rivalry:opposite",
+      label: "異性",
+      title: "とうそうしんでこうげき・とくこうが0.75倍",
+      group: "rivalry",
+      apply: { rivalry: "opposite" },
+    });
+  }
+  if (ability === "アナライズ" && !out.some((item) => item.id === "order:last")) {
+    out.push({
+      id: "order:last",
+      label: "後攻",
+      title: "アナライズで威力1.3倍",
+      group: "order",
+      apply: { movesLast: true },
+    });
   }
 }
 

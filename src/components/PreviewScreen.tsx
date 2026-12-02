@@ -129,11 +129,19 @@ export function PreviewScreen() {
 
   const requestId = useRef(0);
 
+  function previewAttackerIds() {
+    if (selectedIds.length > 0) return selectedIds;
+    const shown = new Set(summary.flatMap((block) => block.attackers.map((atk) => atk.nameJa)));
+    return party.filter((member) => shown.has(member.pokemon.nameJa)).map((member) => member.id);
+  }
+
   async function runPreview(next?: { moveFields?: Record<string, Partial<FieldState>>; defenderAbilities?: Record<string, string> }) {
-    if (selectedIds.length === 0) {
+    const attackerIds = previewAttackerIds();
+    if (attackerIds.length === 0) {
       setWarning("計算する自分のポケモンを選んでください");
       return;
     }
+    if (selectedIds.length === 0) setSelectedIds(attackerIds);
     const id = ++requestId.current;
     const fields = next?.moveFields ?? moveFieldsRef.current;
     const abilities = next?.defenderAbilities ?? defenderAbilitiesRef.current;
@@ -148,7 +156,7 @@ export function PreviewScreen() {
           text,
           names: text.split(/[、,\s]+/).filter(Boolean),
           field: DEFAULT_FIELD,
-          attackerIds: selectedIds,
+          attackerIds,
           moveFields: fields,
           defenderAbilities: abilities,
         }),
@@ -336,7 +344,7 @@ export function PreviewScreen() {
       ) : null}
 
       {activeBlock ? (
-        <section key={activeBlock.nameJa} className="min-w-[860px] overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <section key={activeBlock.nameJa} className="max-w-[1024px] overflow-hidden rounded-2xl border border-slate-200 bg-white">
           <div>
             <div>
               <header className="flex items-start gap-4 border-b border-slate-100 bg-slate-50 px-4 py-3">
@@ -403,15 +411,15 @@ export function PreviewScreen() {
                           className="border-t border-slate-100 align-top"
                         >
                           {mi === 0 && li === 0 ? (
-                            <td className="px-3 py-3" rowSpan={attackerRows}>
+                            <td className="px-2 py-3" rowSpan={attackerRows}>
                               <AttackerCell poke={atk} item={atk.item} ability={atk.ability} />
                             </td>
                           ) : null}
                           {li === 0 ? (
-                            <td className="px-3 py-3" rowSpan={lines.length}>
-                              <div className="flex items-center gap-2">
+                            <td className="px-1.5 py-3" rowSpan={lines.length}>
+                              <div className="flex items-center gap-1">
                                 <TypeIcon type={mv.type} className="h-[18px]" />
-                                <span className="font-medium">{mv.name}</span>
+                                <span className="whitespace-nowrap font-medium">{mv.name}</span>
                               </div>
                               <TypeMultHint mult={mv.typeMult} />
                               <MoveSituationBar
@@ -424,7 +432,7 @@ export function PreviewScreen() {
                             </td>
                           ) : null}
                           {SPREADS.map((s) => (
-                            <td key={s} className="px-2 py-2">
+                            <td key={s} className="px-1 py-2">
                               <DamageCell result={line.bySpread?.[s]} typeMult={mv.typeMult} label={line.label} />
                             </td>
                           ))}
@@ -446,11 +454,11 @@ function PreviewCols() {
   return (
     <colgroup>
       <col className="w-[20%]" />
-      <col className="w-[24%]" />
-      <col className="w-[14%]" />
-      <col className="w-[14%]" />
-      <col className="w-[14%]" />
-      <col className="w-[14%]" />
+      <col className="w-[20%]" />
+      <col className="w-[15%]" />
+      <col className="w-[15%]" />
+      <col className="w-[15%]" />
+      <col className="w-[15%]" />
     </colgroup>
   );
 }
@@ -458,9 +466,9 @@ function PreviewCols() {
 function AttackerCell({ poke, item, ability }: { poke: PokeFace; item: string; ability?: string }) {
   return (
     <div className="flex items-center gap-2">
-      <PokemonSprite src={poke.imageUrl} fallbackSrc={poke.pokemonComUrl} dexNo={poke.dexNo} name={poke.nameJa} size={48} />
+      <PokemonSprite src={poke.imageUrl} fallbackSrc={poke.pokemonComUrl} dexNo={poke.dexNo} name={poke.nameJa} size={40} />
       <div>
-        <div className="font-medium">{poke.nameJa}</div>
+        <div className="whitespace-nowrap font-medium">{poke.nameJa}</div>
         <div className="mt-0.5 flex gap-0.5">
           {(poke.types ?? []).map((t) => (
             <TypeIcon key={t} type={t} className="h-3.5" />
@@ -605,13 +613,13 @@ function DamageCell({ result, typeMult, label }: { result?: CompactResult; typeM
   const pct = Math.min(100, result.minPercent);
   const tone = koTone(result.ko, typeMult);
   return (
-    <div className={`rounded-xl px-2 py-2 ${tone.box}`}>
-      {label ? <p className="mb-0.5 text-[10px] font-medium text-slate-500">{label}</p> : null}
-      <div className="flex items-baseline justify-between gap-1">
-        <span className={`text-sm font-semibold tabular-nums ${tone.text}`}>
+    <div className={`rounded-xl px-1 py-1.5 ${tone.box}`}>
+      {label ? <p className="mb-0.5 whitespace-nowrap text-[10px] font-medium text-slate-500">{label}</p> : null}
+      <div className="flex items-baseline justify-between gap-0.5">
+        <span className={`whitespace-nowrap text-xs font-semibold tabular-nums ${tone.text}`}>
           {result.minPercent}〜{result.maxPercent}%
         </span>
-        <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium ${tone.badge}`}>{result.ko}</span>
+        <span className={`shrink-0 whitespace-nowrap rounded-full px-1 py-0.5 text-[10px] font-medium ${tone.badge}`}>{result.ko}</span>
       </div>
       <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/70">
         <div className={`h-full rounded-full ${tone.bar}`} style={{ width: `${Math.max(typeMult === 0 ? 0 : 4, pct)}%` }} />

@@ -1,15 +1,19 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FieldOptions } from "@/components/FieldOptions";
 import { MoveSelect } from "@/components/MoveSelect";
 import { PokemonSprite } from "@/components/PokemonSprite";
+import { SearchSelect } from "@/components/SearchSelect";
+import { useMoveUsage } from "@/components/use-move-usage";
 import { DEFAULT_FIELD, type FieldState } from "@/lib/field";
 import { damageItemNames } from "@/lib/item-effects";
+import { sortByMoveUsage } from "@/lib/sort-moves";
 import { applyStatStage, calcStat, convertSpreadToAp, MAX_AP, natureForStat, natureLabel, natureSpec, naturesForSide, STAT_JA, STAT_SHORT } from "@/lib/stats";
 import type { StatKey, Stats } from "@/lib/types";
 
 type PokemonOption = {
+  slug?: string;
   nameJa: string;
   dexNo?: number;
   learnset?: string[];
@@ -138,8 +142,13 @@ export function CalcScreen({
 
   const attackerPoke = pokemon.find((p) => p.nameJa === attacker);
   const defenderPoke = pokemon.find((p) => p.nameJa === defender);
+  const moveUsage = useMoveUsage([attackerPoke?.slug ?? ""]);
+  const attackerUsage = attackerPoke?.slug ? (moveUsage[attackerPoke.slug] ?? {}) : {};
   const attackerLearnset = attackerPoke?.learnset ?? [];
-  const attackerMoves = (attackerLearnset.length ? moves.filter((mv) => attackerLearnset.includes(mv.nameJa)) : moves).slice();
+  const attackerMoves = sortByMoveUsage(
+    attackerLearnset.length ? moves.filter((mv) => attackerLearnset.includes(mv.nameJa)) : moves,
+    attackerUsage,
+  ).map((mv) => ({ ...mv, usage: attackerUsage[mv.nameJa] }));
   const selectedMove = attackerMoves.some((m) => m.nameJa === move) ? move : (attackerMoves[0]?.nameJa ?? "");
   const moveInfo = moves.find((m) => m.nameJa === selectedMove);
   const usesDefense = moveInfo?.offensiveStat === "def";
@@ -607,37 +616,42 @@ function SideCard({
       ) : null}
       <div className="mt-3 flex items-center gap-3">
         <PokemonSprite src={poke?.imageUrl} fallbackSrc={poke?.pokemonComUrl} dexNo={poke?.dexNo} name={name} size={64} />
-        <PokemonSuggest pokemon={pokemon} value={name} onChange={onName} />
+        <SearchSelect
+          value={name}
+          placeholder="ポケモン名"
+          options={pokemon.map((entry) => ({ value: entry.nameJa, label: entry.nameJa, keywords: entry.aliases }))}
+          onChange={onName}
+        />
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <Field label="特性">
-          <select
-            value={abilities.includes(ability) ? ability : abilities[0] ?? ""}
+          <SearchSelect
+            value={abilities.includes(ability) ? ability : (abilities[0] ?? "")}
+            placeholder="特性"
             disabled={abilities.length === 0}
-            onChange={(e) => onAbility(e.target.value)}
-            className="w-full rounded-lg border border-slate-200 px-2 py-2 text-sm disabled:bg-slate-50"
-          >
-            {abilities.map((nameJa) => (
-              <option key={nameJa}>{nameJa}</option>
-            ))}
-          </select>
+            options={abilities.map((nameJa) => ({ value: nameJa, label: nameJa }))}
+            onChange={onAbility}
+          />
         </Field>
         <Field label="持ち物">
-          <select value={item} onChange={(e) => onItem(e.target.value)} className="w-full rounded-lg border border-slate-200 px-2 py-2 text-sm">
-            <option value="">なし</option>
-            {items.map((entry) => (
-              <option key={entry.nameJa}>{entry.nameJa}</option>
-            ))}
-          </select>
+          <SearchSelect
+            value={item}
+            placeholder="持ち物"
+            options={[{ value: "", label: "なし" }, ...items.map((entry) => ({ value: entry.nameJa, label: entry.nameJa }))]}
+            onChange={onItem}
+          />
         </Field>
         <Field label="性格">
-          <select value={nature} onChange={(e) => onNature(e.target.value)} className="w-full rounded-lg border border-slate-200 px-2 py-2 text-sm">
-            {(natures.includes(nature) ? natures : [nature, ...natures]).map((nameJa) => (
-              <option key={nameJa} value={nameJa}>
-                {natureLabel(nameJa)}
-              </option>
-            ))}
-          </select>
+          <SearchSelect
+            value={nature}
+            placeholder="性格"
+            options={(natures.includes(nature) ? natures : [nature, ...natures]).map((nameJa) => ({
+              value: nameJa,
+              label: natureLabel(nameJa),
+              keywords: [nameJa],
+            }))}
+            onChange={onNature}
+          />
         </Field>
         {children}
       </div>
@@ -833,96 +847,6 @@ function natureClass(on: boolean, mode: "plus" | "minus") {
     : "h-6 shrink-0 rounded border border-sky-700 bg-sky-700 px-1.5 text-[11px] leading-none text-white";
 }
 
-function PokemonSuggest({
-  pokemon,
-  value,
-  onChange,
-}: {
-  pokemon: PokemonOption[];
-  value: string;
-  onChange: (name: string) => void;
-}) {
-  const [text, setText] = useState(value);
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const listId = useId();
-  useEffect(() => setText(value), [value]);
-  const matches = useMemo(() => filterPokemon(pokemon, text), [pokemon, text]);
-
-  function commit(name: string) {
-    setText(name);
-    setOpen(false);
-    if (name !== value) onChange(name);
-  }
-
-  return (
-    <div ref={rootRef} className="relative min-w-0 flex-1">
-      <input
-        role="combobox"
-        aria-expanded={open}
-        aria-controls={listId}
-        aria-autocomplete="list"
-        value={text}
-        placeholder="ポケモン名"
-        onFocus={(e) => {
-          setOpen(true);
-          setActive(0);
-          e.currentTarget.select();
-        }}
-        onBlur={() => {
-          window.setTimeout(() => {
-            const exact = findPokemon(pokemon, text);
-            if (exact) commit(exact.nameJa);
-            else setText(value);
-            setOpen(false);
-          }, 100);
-        }}
-        onChange={(e) => {
-          setText(e.target.value);
-          setOpen(true);
-          setActive(0);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown") {
-            e.preventDefault();
-            setOpen(true);
-            setActive((index) => Math.min(index + 1, Math.max(matches.length - 1, 0)));
-          } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            setActive((index) => Math.max(index - 1, 0));
-          } else if (e.key === "Enter" && open && matches[active]) {
-            e.preventDefault();
-            commit(matches[active].nameJa);
-          } else if (e.key === "Escape") {
-            setText(value);
-            setOpen(false);
-          }
-        }}
-        className="w-full rounded-lg border border-slate-200 px-2 py-2 text-sm outline-none focus:border-slate-400"
-      />
-      {open && text.trim() && matches.length > 0 ? (
-        <ul id={listId} role="listbox" className="absolute z-30 mt-1 max-h-56 w-full overflow-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
-          {matches.map((entry, index) => (
-            <li key={entry.nameJa}>
-              <button
-                type="button"
-                role="option"
-                aria-selected={index === active}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => commit(entry.nameJa)}
-                className={`block w-full px-2 py-1.5 text-left text-sm ${index === active ? "bg-slate-100" : ""}`}
-              >
-                {entry.nameJa}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  );
-}
-
 function itemsForSide(items: ItemOption[], side: "attack" | "defense", selected: string) {
   const names = damageItemNames(side);
   return items.filter((item) => names.has(item.nameJa) || item.nameJa === selected);
@@ -952,24 +876,6 @@ function slidePoint(current: Stats, key: StatKey, raw: number) {
 function pointLabel(points: Stats) {
   const parts = STATS.filter((key) => points[key] > 0).map((key) => `${STAT_SHORT[key]}${points[key]}`);
   return parts.length ? parts.join(" ") : "ポイント0";
-}
-
-function hira(text: string) {
-  return text.replace(/\s+/g, "").replace(/[ァ-ン]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60)).toLowerCase();
-}
-
-function filterPokemon(pokemon: PokemonOption[], text: string) {
-  const query = hira(text);
-  if (!query) return [];
-  return pokemon.filter((entry) => hira(entry.nameJa).includes(query) || (entry.aliases ?? []).some((alias) => hira(alias).includes(query))).slice(0, 8);
-}
-
-function findPokemon(pokemon: PokemonOption[], text: string) {
-  const query = hira(text);
-  if (!query) return undefined;
-  const exact = pokemon.find((entry) => hira(entry.nameJa) === query);
-  if (exact) return exact;
-  return pokemon.find((entry) => (entry.aliases ?? []).some((alias) => hira(alias) === query));
 }
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {

@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { MoveSelect } from "@/components/MoveSelect";
 import { PokemonSprite } from "@/components/PokemonSprite";
+import { SearchSelect } from "@/components/SearchSelect";
+import { useMoveUsage } from "@/components/use-move-usage";
+import { sortByMoveUsage } from "@/lib/sort-moves";
 import {
   MAX_AP,
   MAX_IVS,
@@ -19,6 +22,8 @@ import type { StatKey } from "@/lib/types";
 
 type Poke = {
   id: string;
+  slug?: string;
+  aliases?: string[];
   nameJa: string;
   types: string[];
   abilities: string[];
@@ -158,6 +163,8 @@ export function PartyScreen({
     }
   }
 
+  const usageBySlug = useMoveUsage(members.map((member) => pokemon.find((entry) => entry.id === member.pokemonId)?.slug ?? ""));
+
   return (
     <div className="mx-auto max-w-5xl space-y-4">
       <div className="flex items-center justify-between">
@@ -181,10 +188,11 @@ export function PartyScreen({
             learnset.size > 0
               ? moves.filter((mv) => learnset.has(mv.nameJa) || m.moves.includes(mv.nameJa))
               : moves;
-          const listedMoves = [...(moveOptions.length > 0 ? moveOptions : moves)].sort((a, b) => {
-            const rank = (mv: Move) => (mv.category === "status" || (mv.power ?? 0) <= 0 ? 1 : 0);
-            return rank(a) - rank(b) || a.nameJa.localeCompare(b.nameJa, "ja");
-          });
+          const rates = poke?.slug ? (usageBySlug[poke.slug] ?? {}) : {};
+          const listedMoves = sortByMoveUsage(moveOptions.length > 0 ? moveOptions : moves, rates).map((mv) => ({
+            ...mv,
+            usage: rates[mv.nameJa],
+          }));
           const spec = natureSpec(m.nature);
           const used = apTotal(m);
           const remaining = TOTAL_AP - used;
@@ -217,47 +225,40 @@ export function PartyScreen({
                 <div className="text-xs tracking-widest text-slate-400">SLOT {m.slot + 1}</div>
               </div>
               <div className="grid gap-3 md:grid-cols-4">
-                <select
+                <SearchSelect
                   value={m.pokemonId}
-                  onChange={(e) => {
-                    const next = pokemon.find((p) => p.id === e.target.value);
+                  placeholder="ポケモン"
+                  options={[{ value: "", label: "ポケモン" }, ...pokemon.map((p) => ({ value: p.id, label: p.nameJa, keywords: p.aliases }))]}
+                  onChange={(pokemonId) => {
+                    const next = pokemon.find((p) => p.id === pokemonId);
                     update(m.slot, {
-                      pokemonId: e.target.value,
+                      pokemonId,
                       ability: next?.abilities[0] ?? "",
                       moves: ["", "", "", ""],
                     });
                   }}
-                  className="rounded-lg border border-slate-200 px-2 py-2 text-sm"
-                >
-                  <option value="">ポケモン</option>
-                  {pokemon.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.nameJa}
-                    </option>
-                  ))}
-                </select>
-                <select value={m.item} onChange={(e) => update(m.slot, { item: e.target.value })} className="rounded-lg border border-slate-200 px-2 py-2 text-sm">
-                  <option value="">持ち物</option>
-                  {items.map((i) => (
-                    <option key={i.nameJa} value={i.nameJa}>
-                      {i.nameJa}
-                    </option>
-                  ))}
-                </select>
-                <select value={m.nature} onChange={(e) => update(m.slot, { nature: e.target.value })} className="rounded-lg border border-slate-200 px-2 py-2 text-sm">
-                  {natures.map((n) => (
-                    <option key={n} value={n}>
-                      {natureLabel(n)}
-                    </option>
-                  ))}
-                </select>
-                <select value={m.ability} onChange={(e) => update(m.slot, { ability: e.target.value })} className="rounded-lg border border-slate-200 px-2 py-2 text-sm">
-                  {(poke?.abilities ?? ["特性"]).map((a) => (
-                    <option key={a} value={a}>
-                      {a}
-                    </option>
-                  ))}
-                </select>
+                />
+                <SearchSelect
+                  value={m.item}
+                  placeholder="持ち物"
+                  options={[{ value: "", label: "持ち物なし" }, ...items.map((item) => ({ value: item.nameJa, label: item.nameJa }))]}
+                  onChange={(item) => update(m.slot, { item })}
+                />
+                <SearchSelect
+                  value={m.nature}
+                  placeholder="性格"
+                  options={natures.map((nature) => ({ value: nature, label: natureLabel(nature), keywords: [nature] }))}
+                  onChange={(nature) => update(m.slot, { nature })}
+                />
+                <SearchSelect
+                  value={m.ability}
+                  placeholder="特性"
+                  options={(poke?.abilities?.length ? poke.abilities : [m.ability].filter(Boolean)).map((ability) => ({
+                    value: ability,
+                    label: ability,
+                  }))}
+                  onChange={(ability) => update(m.slot, { ability })}
+                />
               </div>
 
               <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">

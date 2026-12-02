@@ -10,6 +10,9 @@ export type StatusCond = (typeof STATUSES)[number];
 export const HITS_MODES = ["typical", "min", "max", "range"] as const;
 export type HitsMode = (typeof HITS_MODES)[number];
 
+export const RIVALRY = ["none", "same", "opposite"] as const;
+export type Rivalry = (typeof RIVALRY)[number];
+
 export type FieldState = {
   weather: Weather;
   terrain: Terrain;
@@ -26,6 +29,9 @@ export type FieldState = {
   tookDamage: boolean;
   reflect: boolean;
   lightScreen: boolean;
+  flashFire: boolean;
+  foeSwitched: boolean;
+  rivalry: Rivalry;
 };
 
 export const DEFAULT_FIELD: FieldState = {
@@ -44,6 +50,9 @@ export const DEFAULT_FIELD: FieldState = {
   tookDamage: false,
   reflect: false,
   lightScreen: false,
+  flashFire: false,
+  foeSwitched: false,
+  rivalry: "none",
 };
 
 export const WEATHER_LABEL: Record<Weather, string> = {
@@ -86,6 +95,7 @@ export function parseField(raw: unknown): FieldState {
   const foeStatus = STATUSES.includes(o.foeStatus as StatusCond) ? (o.foeStatus as StatusCond) : "none";
   const status = STATUSES.includes(o.status as StatusCond) ? (o.status as StatusCond) : "none";
   const hitsMode = HITS_MODES.includes(o.hitsMode as HitsMode) ? (o.hitsMode as HitsMode) : "typical";
+  const rivalry = RIVALRY.includes(o.rivalry as Rivalry) ? (o.rivalry as Rivalry) : "none";
   return {
     weather,
     terrain,
@@ -102,6 +112,9 @@ export function parseField(raw: unknown): FieldState {
     tookDamage: o.tookDamage === true,
     reflect: o.reflect === true,
     lightScreen: o.lightScreen === true,
+    flashFire: o.flashFire === true,
+    foeSwitched: o.foeSwitched === true,
+    rivalry,
   };
 }
 
@@ -121,6 +134,9 @@ const FIELD_KEYS = [
   "tookDamage",
   "reflect",
   "lightScreen",
+  "flashFire",
+  "foeSwitched",
+  "rivalry",
 ] as const satisfies readonly (keyof FieldState)[];
 
 export function parseFieldPatch(raw: unknown): Partial<FieldState> {

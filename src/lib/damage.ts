@@ -6,7 +6,7 @@ import { applyStatStage, calcAllStats } from "@/lib/stats";
 import { applyTypeChart, typeEffectiveness, typeLabel } from "@/lib/type-chart";
 import type { BattleMove, BattlePokemon, DamageResult, StatKey, Stats } from "@/lib/types";
 
-export type StabMode = "auto" | "on" | "off";
+export type StabMode = "auto" | "on" | "off" | "none";
 
 export type CalcOptions = {
   stab?: StabMode;
@@ -36,15 +36,45 @@ function qApply(value: number, mods: number[]) {
 const Q = {
   x2: 8192,
   x15: 6144,
+  aura: 5461,
   x13: 5325,
   lifeorb: 5324,
   x12: 4915,
   x11: 4505,
   gem: 5325,
   punchglove: 4505,
+  x125: 5120,
   x075: 3072,
   x05: 2048,
 } as const;
+
+/** そうだいしょう。瀕死1体につき威力10%、最大50%。 */
+const OVERLORD = [4096, 4506, 4915, 5325, 5734, 6144] as const;
+
+const PINCH_TYPE: Record<string, string> = {
+  もうか: "ほのお",
+  げきりゅう: "みず",
+  しんりょく: "くさ",
+  むしのしらせ: "むし",
+};
+
+const SKIN_TYPE: Record<string, string> = {
+  スカイスキン: "ひこう",
+  フェアリースキン: "フェアリー",
+  フリーズスキン: "こおり",
+  ドラゴンスキン: "ドラゴン",
+};
+
+const SKIN_EXEMPT = new Set([
+  "わるあがき",
+  "ウェザーボール",
+  "めざめるパワー",
+  "さばきのつぶて",
+  "テクノバスター",
+  "マルチアタック",
+  "テラバースト",
+  "だいちのはどう",
+]);
 
 const SCREEN_BREAK = new Set(["かわらわり", "サイコファング", "レイジングブル"]);
 
@@ -98,20 +128,30 @@ function terrainType(terrain: FieldState["terrain"]): string | null {
   return null;
 }
 
+function attackingWeather(attacker: BattlePokemon, field: FieldState): Weather {
+  if (attacker.ability === "メガソーラー") return "sun";
+  return field.weather;
+}
+
 export function resolveMoveType(move: BattleMove, attacker: BattlePokemon, field: FieldState) {
-  const rule = getMoveEffect(move.name).powerRule;
+  const fx = getMoveEffect(move.name);
+  const rule = fx.powerRule;
   if (rule === "weatherball") {
-    return weatherType(field.weather) ?? move.type;
+    return weatherType(attackingWeather(attacker, field)) ?? move.type;
   }
   if (rule === "terrainpulse" && isGrounded(attacker, field) && field.terrain !== "none") {
     return terrainType(field.terrain) ?? move.type;
   }
   if (rule === "revelationdance") return attacker.types[0] ?? move.type;
+  if (attacker.ability === "うるおいボイス" && fx.sound) return "みず";
+  const skin = SKIN_TYPE[attacker.ability ?? ""];
+  if (skin && move.type === "ノーマル" && !SKIN_EXEMPT.has(move.name)) return skin;
   return move.type;
 }
 
 function hasStab(attacker: BattlePokemon, moveType: string, mode: StabMode) {
   const originalStab = attacker.types.includes(moveType);
+  if (mode === "none") return false;
   if (mode === "on") return true;
   if (mode === "off") return originalStab;
   if (isTypeChangeAbility(attacker.ability)) return true;
@@ -211,7 +251,7 @@ function basePower(
     case "acrobatics":
       return raw * (attacker.item ? 1 : 2);
     case "weatherball":
-      return raw * (field.weather !== "none" ? 2 : 1);
+      return raw * (attackingWeather(attacker, field) !== "none" ? 2 : 1);
     case "terrainpulse":
       return raw * (field.terrain !== "none" && isGrounded(attacker, field) ? 2 : 1);
     case "risingvoltage":
@@ -262,7 +302,8 @@ function bpMods(
   if (rule === "hex" && field.foeStatus !== "none") mods.push(Q.x2);
   if (rule === "expandingforce" && field.terrain === "psychic" && isGrounded(attacker, field)) mods.push(Q.x15);
   if (rule === "mistyexplosion" && field.terrain === "misty" && isGrounded(attacker, field)) mods.push(Q.x15);
-  if (rule === "solarhalf" && field.weather !== "none" && field.weather !== "sun") mods.push(Q.x05);
+  const attackWeather = attackingWeather(attacker, field);
+  if (rule === "solarhalf" && attackWeather !== "none" && attackWeather !== "sun") mods.push(Q.x05);
   if (rule === "collision" && typeMult > 1) mods.push(5461);
   if (rule === "steelroller" && field.terrain === "none") return 0;
   if (rule === "facade" && facadeBoost(field)) mods.push(Q.x2);
@@ -282,6 +323,16 @@ function bpMods(
   if (attacker.ability === "すてみ" && fx.recoil) mods.push(Q.x12);
   if (getAbilityEffect(attacker.ability).rule === "waterbubble" && moveType === "みず") mods.push(Q.x2);
   if (getAbilityEffect(attacker.ability).rule === "punkrock" && fx.sound) mods.push(Q.x13);
+  if (attacker.ability === "すなのちから" && field.weather === "sand" && (moveType === "いわ" || moveType === "じめん" || moveType === "はがね")) {
+    mods.push(Q.x13);
+  }
+  if (attacker.ability === "はがねのせいしん" && moveType === "はがね") mods.push(Q.x15);
+  if (attacker.ability === "アナライズ" && field.movesLast) mods.push(Q.x13);
+  if (attacker.ability === "そうだいしょう" && field.faintedAllies > 0) mods.push(OVERLORD[Math.min(5, field.faintedAllies)] ?? 4096);
+  if (attacker.ability === "ほのおのたてがみ" && moveType === "ほのお") mods.push(Q.x15);
+  if (attacker.ability === "もらいび" && field.flashFire && moveType === "ほのお") mods.push(Q.x15);
+  if (moveType === "フェアリー" && (attacker.ability === "フェアリーオーラ" || defender.ability === "フェアリーオーラ")) mods.push(Q.aura);
+  if (SKIN_TYPE[attacker.ability ?? ""] && move.type === "ノーマル" && !SKIN_EXEMPT.has(move.name)) mods.push(Q.x12);
   const itemType = attacker.item ? TYPE_BOOST_ITEMS[attacker.item] : undefined;
   if (itemType && itemType === moveType) mods.push(Q.x12);
   if (isGrounded(attacker, field) && field.terrain !== "none" && moveType === terrainType(field.terrain) && field.terrain !== "misty") {
@@ -296,13 +347,14 @@ function bpMods(
   return p;
 }
 
-function weatherQ(moveType: string, moveName: string, field: FieldState) {
-  if (field.weather === "sun") {
+function weatherQ(moveType: string, moveName: string, attacker: BattlePokemon, field: FieldState) {
+  const weather = attackingWeather(attacker, field);
+  if (weather === "sun") {
     if (moveName === "ハイドロスチーム") return Q.x15;
     if (moveType === "ほのお") return Q.x15;
     if (moveType === "みず") return Q.x05;
   }
-  if (field.weather === "rain") {
+  if (weather === "rain") {
     if (moveType === "みず") return Q.x15;
     if (moveType === "ほのお") return Q.x05;
   }
@@ -391,17 +443,30 @@ function facadeBoost(field: FieldState) {
   return field.status === "brn" || field.status === "par" || field.status === "psn" || field.status === "tox";
 }
 
+function userOffenseBoost(attacker: BattlePokemon, moveType: string, field: FieldState) {
+  const pinch = PINCH_TYPE[attacker.ability ?? ""];
+  return Boolean(pinch && pinch === moveType && field.hpPercent <= 33);
+}
+
 function attackValue(
   raw: number,
   attacker: BattlePokemon,
   move: BattleMove,
   moveType: string,
   field: FieldState,
+  offKey: StatKey,
+  fromUser: boolean,
 ) {
   const mods: number[] = [];
   if (attacker.ability === "はりきり" && move.category === "physical") mods.push(Q.x15);
-  if (attacker.ability === "サンパワー" && move.category === "special" && field.weather === "sun") mods.push(Q.x15);
+  if (attacker.ability === "サンパワー" && move.category === "special" && attackingWeather(attacker, field) === "sun") mods.push(Q.x15);
   if (attacker.ability === "こんじょう" && field.status !== "none" && usesUserAttack(move)) mods.push(Q.x15);
+  if (fromUser && (offKey === "atk" || offKey === "spa") && userOffenseBoost(attacker, moveType, field)) mods.push(Q.x15);
+  if (fromUser && (offKey === "atk" || offKey === "spa") && attacker.ability === "とうそうしん") {
+    if (field.rivalry === "same") mods.push(Q.x125);
+    if (field.rivalry === "opposite") mods.push(Q.x075);
+  }
+  if (offKey === "atk" && (attacker.ability === "ちからもち" || attacker.ability === "ヨガパワー")) mods.push(Q.x2);
   if (attacker.item === "こだわりハチマキ" && usesUserAttack(move)) mods.push(Q.x15);
   if (attacker.item === "こだわりメガネ" && usesUserSpa(move)) mods.push(Q.x15);
   if (attacker.item === "でんきだま" && attacker.name === "ピカチュウ" && (usesUserAttack(move) || usesUserSpa(move))) mods.push(Q.x2);
@@ -469,7 +534,7 @@ export function calcDamage(attacker: BattlePokemon, defender: BattlePokemon, mov
     defVal = qApply(defVal, [Q.x15]);
   }
 
-  let atkVal = attackValue(atkStat, attacker, move, moveType, field);
+  let atkVal = attackValue(atkStat, attacker, move, moveType, field, offKey, fx.offensivePokemon !== "target");
   const defenderRule = getAbilityEffect(defender.ability).rule;
   if (defenderRule === "thickfat" && (moveType === "ほのお" || moveType === "こおり")) {
     atkVal = qApply(atkVal, [Q.x05]);
@@ -483,7 +548,7 @@ export function calcDamage(attacker: BattlePokemon, defender: BattlePokemon, mov
   const stab = stabMod(attacker, moveType, options.stab ?? "auto");
   const contact = isContact(move, attacker);
   const immuneAbil = immunityMod(defender, move, moveType, typeMult) === 0;
-  const weather = weatherQ(moveType, move.name, field);
+  const weather = weatherQ(moveType, move.name, attacker, field);
   const burned =
     field.status === "brn" && usesUserAttack(move) && attacker.ability !== "こんじょう" && rule !== "facade" ? Q.x05 : 4096;
 
@@ -507,6 +572,7 @@ export function calcDamage(attacker: BattlePokemon, defender: BattlePokemon, mov
     if (field.reflect && move.category === "physical") finalMods.push(Q.x05);
     if (field.lightScreen && move.category === "special") finalMods.push(Q.x05);
   }
+  if (attacker.ability === "はりこみ" && field.foeSwitched) finalMods.push(Q.x2);
 
   if (rule === "steelroller" && field.terrain === "none") {
     return resultFromRolls(Array.from({ length: 16 }, () => 0), hp, true);
@@ -574,11 +640,10 @@ function hitLabel(move: BattleMove, attacker: BattlePokemon, field: FieldState) 
   return `${range.min}〜${range.max}ヒット`;
 }
 
-function stabCases(attacker: BattlePokemon, moveType: string): Array<{ mode: StabMode; prefix?: string }> {
+function stabCases(attacker: BattlePokemon): Array<{ mode: StabMode; prefix?: string }> {
   if (!isTypeChangeAbility(attacker.ability)) return [{ mode: "auto" }];
-  if (attacker.types.includes(moveType)) return [{ mode: "auto", prefix: "一致" }];
   return [
-    { mode: "off", prefix: "不一致" },
+    { mode: "none", prefix: "不一致" },
     { mode: "on", prefix: "一致" },
   ];
 }
@@ -591,8 +656,7 @@ export function calcDamageLines(attacker: BattlePokemon, defender: BattlePokemon
   const hit = hitLabel(move, attacker, field);
   if (hit) extra.push(hit);
 
-  const moveType = resolveMoveType(move, attacker, field);
-  const stabs = stabCases(attacker, moveType);
+  const stabs = stabCases(attacker);
 
   const conds: Array<{ patch: Partial<FieldState>; prefix?: string }> =
     fx.powerRule === "payback"

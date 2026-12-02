@@ -111,6 +111,35 @@ export function FieldOptions({ value, onChange }: { value: FieldState; onChange:
           </select>
         </label>
         <label className="text-xs text-slate-500">
+          行動順（アナライズ）
+          <select className={`${selectClass} mt-1`} value={value.movesLast ? "last" : "first"} onChange={(e) => patch({ movesLast: e.target.value === "last" })}>
+            <option value="first">先攻</option>
+            <option value="last">後攻（威力1.3倍）</option>
+          </select>
+        </label>
+        <label className="text-xs text-slate-500">
+          もらいび
+          <select className={`${selectClass} mt-1`} value={value.flashFire ? "on" : "off"} onChange={(e) => patch({ flashFire: e.target.value === "on" })}>
+            <option value="off">未発動</option>
+            <option value="on">発動（ほのおの威力1.5倍）</option>
+          </select>
+        </label>
+        <label className="text-xs text-slate-500">
+          交代（はりこみ）
+          <select className={`${selectClass} mt-1`} value={value.foeSwitched ? "yes" : "no"} onChange={(e) => patch({ foeSwitched: e.target.value === "yes" })}>
+            <option value="no">通常</option>
+            <option value="yes">交代直後（ダメージ2倍）</option>
+          </select>
+        </label>
+        <label className="text-xs text-slate-500">
+          性別（とうそうしん）
+          <select className={`${selectClass} mt-1`} value={value.rivalry} onChange={(e) => patch({ rivalry: e.target.value as FieldState["rivalry"] })}>
+            <option value="none">不明・性別なし</option>
+            <option value="same">同性（1.25倍）</option>
+            <option value="opposite">異性（0.75倍）</option>
+          </select>
+        </label>
+        <label className="text-xs text-slate-500">
           連続技
           <select className={`${selectClass} mt-1`} value={value.hitsMode} onChange={(e) => patch({ hitsMode: e.target.value as FieldState["hitsMode"] })}>
             {HITS_MODES.map((m) => (
