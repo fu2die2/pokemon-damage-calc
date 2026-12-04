@@ -5,11 +5,12 @@ import { FieldOptions } from "@/components/FieldOptions";
 import { MoveSelect } from "@/components/MoveSelect";
 import { PokemonSprite } from "@/components/PokemonSprite";
 import { SearchSelect } from "@/components/SearchSelect";
-import { useMoveUsage } from "@/components/use-move-usage";
+import { useSpeciesUsage } from "@/components/use-move-usage";
 import { DEFAULT_FIELD, type FieldState } from "@/lib/field";
 import { damageItemNames } from "@/lib/item-effects";
+import { ATTACK_SHORTCUTS, BODY_PRESS_SHORTCUTS, DEFENSE_SHORTCUTS, natureAfterShortcut, pointsAfterShortcut, type PointShortcut } from "@/lib/point-shortcuts";
 import { sortByMoveUsage } from "@/lib/sort-moves";
-import { applyStatStage, calcStat, convertSpreadToAp, MAX_AP, natureForStat, natureLabel, natureSpec, naturesForSide, STAT_JA, STAT_SHORT } from "@/lib/stats";
+import { applyStatStage, calcStat, MAX_AP, natureForStat, natureLabel, natureSpec, naturesForSide, STAT_JA, STAT_SHORT } from "@/lib/stats";
 import type { StatKey, Stats } from "@/lib/types";
 
 type PokemonOption = {
@@ -56,33 +57,29 @@ type SpreadOption = {
   spe: number;
 };
 
-type ItemOption = { nameJa: string };
+type ItemOption = { nameJa: string; usage?: number };
 
 const STATS: StatKey[] = ["hp", "atk", "def", "spa", "spd", "spe"];
 const EMPTY_POINTS: Stats = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
-type PointShortcut = { label: string; stats: StatKey[]; specialize: boolean; zero?: StatKey[] };
-const ZERO_ALL: StatKey[] = ["hp", "atk", "def", "spa", "spd", "spe"];
 const ZERO_STAGES: Stats = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
-const ATTACK_SHORTCUTS: PointShortcut[] = [
-  { label: "A特化", stats: ["atk"], specialize: true, zero: ["spa"] },
-  { label: "C特化", stats: ["spa"], specialize: true, zero: ["atk"] },
-  { label: "A32", stats: ["atk"], specialize: false, zero: ["spa"] },
-  { label: "C32", stats: ["spa"], specialize: false, zero: ["atk"] },
-  { label: "無振り", stats: [], specialize: false, zero: ZERO_ALL },
-];
-const BODY_PRESS_SHORTCUTS: PointShortcut[] = [
-  { label: "B特化", stats: ["def"], specialize: true, zero: ["atk", "spa"] },
-  { label: "B32", stats: ["def"], specialize: false, zero: ["atk", "spa"] },
-  { label: "無振り", stats: [], specialize: false, zero: ZERO_ALL },
-];
-const DEFENSE_SHORTCUTS: PointShortcut[] = [
-  { label: "H振り", stats: ["hp"], specialize: false, zero: ["def", "spd"] },
-  { label: "B特化", stats: ["def"], specialize: true, zero: ["spd"] },
-  { label: "D特化", stats: ["spd"], specialize: true, zero: ["def"] },
-  { label: "HB32", stats: ["hp", "def"], specialize: false, zero: ["spd"] },
-  { label: "HD32", stats: ["hp", "spd"], specialize: false, zero: ["def"] },
-  { label: "無振り", stats: [], specialize: false, zero: ZERO_ALL },
-];
+const CALC_FILL_KEY = "calc-fill";
+
+export type CalcFill = {
+  attacker?: string;
+  defender?: string;
+  move?: string;
+  attackerPoints: Stats;
+  defenderPoints: Stats;
+  attackerNature: string;
+  defenderNature: string;
+  attackerItem: string;
+  defenderItem: string;
+  attackerAbility?: string;
+  defenderAbility?: string;
+  attackerStages?: Stats;
+  defenderStages?: Stats;
+  field?: FieldState;
+};
 
 type Line = {
   label?: string;
@@ -117,39 +114,41 @@ export function CalcScreen({
   catalog: { pokemon: PokemonOption[]; moves: MoveOption[]; spreads: SpreadOption[]; items: ItemOption[] };
   party: PartyPick[];
 }) {
-  const { pokemon, moves, spreads, items } = catalog;
+  const { pokemon, moves, items } = catalog;
   const defenderNatures = naturesForSide(["def", "spd"]);
-  const [attacker, setAttacker] = useState("カイリュー");
-  const [defender, setDefender] = useState("ドヒドイデ");
-  const [move, setMove] = useState("げきりん");
-  const [attackerPoints, setAttackerPoints] = useState<Stats>(() => pointsFromSpread(spreads, "ASぶっぱ"));
-  const [defenderPoints, setDefenderPoints] = useState<Stats>(() => pointsFromSpread(spreads, "HB特化"));
-  const [attackerNature, setAttackerNature] = useState(spreads.find((s) => s.nameJa === "ASぶっぱ")?.natureHint || "いじっぱり");
-  const [defenderNature, setDefenderNature] = useState(spreads.find((s) => s.nameJa === "HB特化")?.natureHint || "わんぱく");
-  const [attackerAbility, setAttackerAbility] = useState(pokemon.find((p) => p.nameJa === "カイリュー")?.abilities?.[0] ?? "");
-  const [defenderAbility, setDefenderAbility] = useState(pokemon.find((p) => p.nameJa === "ドヒドイデ")?.abilities?.[0] ?? "");
+  const [attacker, setAttacker] = useState("");
+  const [defender, setDefender] = useState("");
+  const [move, setMove] = useState("");
+  const [attackerPoints, setAttackerPoints] = useState<Stats>({ ...EMPTY_POINTS });
+  const [defenderPoints, setDefenderPoints] = useState<Stats>({ ...EMPTY_POINTS });
+  const [attackerNature, setAttackerNature] = useState("");
+  const [defenderNature, setDefenderNature] = useState("");
+  const [attackerAbility, setAttackerAbility] = useState("");
+  const [defenderAbility, setDefenderAbility] = useState("");
   const [attackerItem, setAttackerItem] = useState("");
   const [defenderItem, setDefenderItem] = useState("");
   const [attackerStages, setAttackerStages] = useState<Stats>({ ...ZERO_STAGES });
   const [defenderStages, setDefenderStages] = useState<Stats>({ ...ZERO_STAGES });
-  const attackerItems = itemsForSide(items, "attack", attackerItem);
-  const defenderItems = itemsForSide(items, "defense", defenderItem);
+  const attackerPoke = pokemon.find((p) => p.nameJa === attacker);
+  const defenderPoke = pokemon.find((p) => p.nameJa === defender);
+  const speciesUsage = useSpeciesUsage([attackerPoke?.slug ?? "", defenderPoke?.slug ?? ""]);
+  const attackerUsage = attackerPoke?.slug ? (speciesUsage[attackerPoke.slug]?.moves ?? {}) : {};
+  const attackerItemUsage = attackerPoke?.slug ? (speciesUsage[attackerPoke.slug]?.items ?? {}) : {};
+  const defenderItemUsage = defenderPoke?.slug ? (speciesUsage[defenderPoke.slug]?.items ?? {}) : {};
+  const attackerItems = withItemUsage(itemsForSide(items, "attack", attackerItem), attackerItemUsage);
+  const defenderItems = withItemUsage(itemsForSide(items, "defense", defenderItem), defenderItemUsage);
   const [field, setField] = useState<FieldState>(DEFAULT_FIELD);
   const [payload, setPayload] = useState<CalcPayload | null>(null);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const requestId = useRef(0);
 
-  const attackerPoke = pokemon.find((p) => p.nameJa === attacker);
-  const defenderPoke = pokemon.find((p) => p.nameJa === defender);
-  const moveUsage = useMoveUsage([attackerPoke?.slug ?? ""]);
-  const attackerUsage = attackerPoke?.slug ? (moveUsage[attackerPoke.slug] ?? {}) : {};
   const attackerLearnset = attackerPoke?.learnset ?? [];
   const attackerMoves = sortByMoveUsage(
-    attackerLearnset.length ? moves.filter((mv) => attackerLearnset.includes(mv.nameJa)) : moves,
+    attackingMoves(attackerLearnset.length ? moves.filter((mv) => attackerLearnset.includes(mv.nameJa)) : moves),
     attackerUsage,
   ).map((mv) => ({ ...mv, usage: attackerUsage[mv.nameJa] }));
-  const selectedMove = attackerMoves.some((m) => m.nameJa === move) ? move : (attackerMoves[0]?.nameJa ?? "");
+  const selectedMove = attackerMoves.some((m) => m.nameJa === move) ? move : "";
   const moveInfo = moves.find((m) => m.nameJa === selectedMove);
   const usesDefense = moveInfo?.offensiveStat === "def";
   const attackerStats: StatKey[] = usesDefense ? ["def"] : ["atk", "spa"];
@@ -158,7 +157,12 @@ export function CalcScreen({
   const attackerShownStat: StatKey = usesDefense ? "def" : moveInfo?.category === "special" ? "spa" : "atk";
 
   useEffect(() => {
-    if (!selectedMove || !attacker || !defender) return;
+    if (!selectedMove || !attacker || !defender) {
+      setPayload(null);
+      setError("");
+      setLoading(false);
+      return;
+    }
     const id = ++requestId.current;
     const timer = window.setTimeout(() => {
       setLoading(true);
@@ -217,14 +221,59 @@ export function CalcScreen({
     field,
   ]);
 
+  const applyFillRef = useRef<(fill: CalcFill) => void>(() => {});
+  applyFillRef.current = (fill) => {
+    const atk = fill.attacker ? pokemon.find((p) => p.nameJa === fill.attacker) : undefined;
+    const def = fill.defender ? pokemon.find((p) => p.nameJa === fill.defender) : undefined;
+    const atkAbilities = atk?.abilities ?? [];
+    const defAbilities = def?.abilities ?? [];
+    setAttacker(fill.attacker ?? "");
+    setDefender(fill.defender ?? "");
+    setMove(fill.move ?? "");
+    setAttackerAbility(fill.attackerAbility && atkAbilities.includes(fill.attackerAbility) ? fill.attackerAbility : (atkAbilities[0] ?? ""));
+    setDefenderAbility(fill.defenderAbility && defAbilities.includes(fill.defenderAbility) ? fill.defenderAbility : (defAbilities[0] ?? ""));
+    setAttackerPoints(fill.attackerPoints ?? { ...EMPTY_POINTS });
+    setDefenderPoints(fill.defenderPoints ?? { ...EMPTY_POINTS });
+    setAttackerNature(fill.attackerNature || "まじめ");
+    setDefenderNature(fill.defenderNature || "まじめ");
+    setAttackerItem(fill.attackerItem ?? "");
+    setDefenderItem(fill.defenderItem ?? "");
+    setAttackerStages(fill.attackerStages ?? { ...ZERO_STAGES });
+    setDefenderStages(fill.defenderStages ?? { ...ZERO_STAGES });
+    setField(fill.field ?? { ...DEFAULT_FIELD });
+    setPayload(null);
+    setError("");
+  };
+
+  useEffect(() => {
+    function take(fill: CalcFill | null) {
+      if (fill) applyFillRef.current(fill);
+    }
+    function onFill(event: Event) {
+      sessionStorage.removeItem(CALC_FILL_KEY);
+      take((event as CustomEvent<CalcFill>).detail ?? null);
+    }
+    window.addEventListener("calc-fill", onFill);
+    const saved = sessionStorage.getItem(CALC_FILL_KEY);
+    if (saved) {
+      sessionStorage.removeItem(CALC_FILL_KEY);
+      try {
+        take(JSON.parse(saved) as CalcFill);
+      } catch {
+        /* 壊れた下書きは捨てる */
+      }
+    }
+    return () => window.removeEventListener("calc-fill", onFill);
+  }, []);
+
   function chooseAttacker(name: string) {
     setAttacker(name);
     const next = pokemon.find((p) => p.nameJa === name);
     setAttackerAbility(next?.abilities?.[0] ?? "");
     setAttackerStages({ ...ZERO_STAGES });
     const learn = next?.learnset ?? [];
-    const nextMoves = learn.length ? moves.filter((mv) => learn.includes(mv.nameJa)) : moves;
-    if (!nextMoves.some((m) => m.nameJa === move)) setMove(nextMoves[0]?.nameJa ?? "");
+    const pool = attackingMoves(learn.length ? moves.filter((mv) => learn.includes(mv.nameJa)) : moves);
+    if (move && !pool.some((m) => m.nameJa === move)) setMove("");
   }
 
   function chooseDefender(name: string) {
@@ -254,12 +303,13 @@ export function CalcScreen({
     setAttackerPoints(points);
     setAttackerStages({ ...ZERO_STAGES });
     const learn = next?.learnset ?? [];
-    const pool = learn.length ? moves.filter((mv) => learn.includes(mv.nameJa)) : moves;
-    const registered = member.moves
-      .map((name) => pool.find((mv) => mv.nameJa === name))
-      .find((mv) => mv && mv.category !== "status");
+    const pool = attackingMoves(learn.length ? moves.filter((mv) => learn.includes(mv.nameJa)) : moves);
+    const registered = member.moves.map((name) => pool.find((mv) => mv.nameJa === name)).find((mv) => mv);
     if (registered) setMove(registered.nameJa);
-    else if (!pool.some((mv) => mv.nameJa === move)) setMove(pool.find((mv) => mv.category !== "status")?.nameJa ?? pool[0]?.nameJa ?? "");
+    else if (!pool.some((mv) => mv.nameJa === move)) {
+      const usage = next?.slug ? (speciesUsage[next.slug]?.moves ?? {}) : {};
+      setMove(sortByMoveUsage(pool, usage)[0]?.nameJa ?? "");
+    }
   }
 
   const lines = payload?.lines?.length ? payload.lines : payload?.result ? [{ result: payload.result }] : [];
@@ -267,8 +317,8 @@ export function CalcScreen({
   return (
     <div className="mx-auto max-w-5xl space-y-4">
       <header>
-        <h1 className="text-xl font-semibold text-slate-900">単発計算</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-950">単発計算</h1>
+        <p className="mt-1 text-sm text-slate-600">
           パーティのポケモンはボタンですぐ選べます。名前の入力でも選べて、能力ポイントはバーか上下ボタンで1ずつ調整します。
         </p>
       </header>
@@ -590,7 +640,9 @@ function SideCard({
   onNature: (name: string) => void;
   children?: React.ReactNode;
 }) {
-  const total = stats.reduce((sum, key) => sum + points[key], 0);
+  const shown = [...stats, ...STATS.filter((key) => points[key] > 0 && !stats.includes(key))];
+  const stageKeys = STATS.filter((key) => key !== "hp" && (shown.includes(key) || stages[key] !== 0));
+  const total = shown.reduce((sum, key) => sum + points[key], 0);
   const spec = natureSpec(nature);
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-4">
@@ -605,7 +657,7 @@ function SideCard({
                 type="button"
                 aria-pressed={on}
                 onClick={() => onParty(member)}
-                className={`inline-flex items-center gap-1 rounded-full border py-0.5 pl-0.5 pr-2 text-[11px] ${on ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-700"}`}
+                className={`inline-flex items-center gap-1 rounded-full border py-0.5 pl-0.5 pr-2 text-[11px] ${on ? "border-violet-600 bg-violet-600 text-white" : "border-slate-200 bg-white text-slate-700"}`}
               >
                 <PokemonSprite src={member.imageUrl} fallbackSrc={member.pokemonComUrl} dexNo={member.dexNo} name={member.nameJa} size={22} />
                 {member.nameJa}
@@ -637,7 +689,15 @@ function SideCard({
           <SearchSelect
             value={item}
             placeholder="持ち物"
-            options={[{ value: "", label: "なし" }, ...items.map((entry) => ({ value: entry.nameJa, label: entry.nameJa }))]}
+            options={[
+              { value: "", label: "なし" },
+              ...items.map((entry) => ({
+                value: entry.nameJa,
+                label: entry.nameJa,
+                usage: entry.usage,
+                hint: entry.usage != null ? `${entry.usage.toFixed(1)}%` : undefined,
+              })),
+            ]}
             onChange={onItem}
           />
         </Field>
@@ -645,7 +705,7 @@ function SideCard({
           <SearchSelect
             value={nature}
             placeholder="性格"
-            options={(natures.includes(nature) ? natures : [nature, ...natures]).map((nameJa) => ({
+            options={(nature && !natures.includes(nature) ? [nature, ...natures] : natures).map((nameJa) => ({
               value: nameJa,
               label: natureLabel(nameJa),
               keywords: [nameJa],
@@ -665,18 +725,20 @@ function SideCard({
             const neutral = !spec.plus && !spec.minus;
             const filled = shortcut.stats.every((key) => points[key] === MAX_AP);
             const zerosOk = (shortcut.zero ?? []).every((key) => points[key] === 0);
-            const on = filled && zerosOk && (shortcut.specialize ? spec.plus === shortcut.stats[0] : neutral);
+            const on = Boolean(nature) && filled && zerosOk && (shortcut.specialize ? spec.plus === shortcut.stats[0] : neutral);
             return (
               <button
                 key={shortcut.label}
                 type="button"
                 aria-pressed={on}
                 onClick={() => {
-                  for (const key of shortcut.stats) onPoint(key, MAX_AP);
-                  for (const key of shortcut.zero ?? []) onPoint(key, 0);
-                  onNature(natureForStat(shortcut.stats[0], shortcut.specialize ? "plus" : "none"));
+                  const next = pointsAfterShortcut(points, shortcut);
+                  for (const key of STATS) {
+                    if (next[key] !== points[key]) onPoint(key, next[key]);
+                  }
+                  onNature(natureAfterShortcut(shortcut));
                 }}
-                className={`rounded-full border px-2 py-0.5 text-[11px] ${on ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-600"}`}
+                className={`rounded-full border px-2 py-0.5 text-[11px] ${on ? "border-violet-600 bg-violet-600 text-white" : "border-slate-200 bg-white text-slate-600"}`}
               >
                 {shortcut.label}
               </button>
@@ -684,7 +746,7 @@ function SideCard({
           })}
         </div>
         <div className="mt-3 space-y-2">
-          {stats.map((key) => (
+          {shown.map((key) => (
             <PointSlider
               key={key}
               stat={key}
@@ -700,9 +762,7 @@ function SideCard({
           <div className="mt-4">
             <span className="text-xs text-slate-500">能力上昇</span>
             <div className="mt-2 space-y-2">
-              {stats
-                .filter((key) => key !== "hp")
-                .map((key) => (
+              {stageKeys.map((key) => (
                   <StageRow
                     key={key}
                     stat={key}
@@ -756,7 +816,7 @@ function StageRow({
         value={stage}
         aria-label={`${STAT_JA[stat]}のランク ${label}`}
         onChange={(e) => onStage(stat, Number(e.target.value))}
-        className="h-2 w-full min-w-0 cursor-pointer accent-slate-800"
+        className="h-2 w-full min-w-0 cursor-pointer accent-violet-600"
       />
       <button type="button" aria-label={`${STAT_JA[stat]}のランクを1上げる`} disabled={stage >= 6} onClick={() => onStage(stat, stage + 1)} className={stepClass}>
         +
@@ -803,7 +863,7 @@ function PointSlider({
         value={value}
         aria-label={`${STAT_JA[stat]} ${value} 実数値 ${actual ?? "なし"}`}
         onChange={(e) => onPoint(stat, Number(e.target.value))}
-        className="h-2 w-full min-w-0 cursor-pointer accent-slate-800"
+        className="h-2 w-full min-w-0 cursor-pointer accent-violet-600"
       />
       <button type="button" aria-label={`${STAT_JA[stat]}を1上げる`} disabled={value >= MAX_AP} onClick={() => onPoint(stat, value + 1)} className={stepClass}>
         +
@@ -814,7 +874,7 @@ function PointSlider({
             <button type="button" aria-label={`${STAT_JA[stat]}を性格で上げる`} aria-pressed={spec.plus === stat} onClick={() => onNature(natureForStat(stat, "plus"))} className={natureClass(spec.plus === stat, "plus")}>
               ↑
             </button>
-            <button type="button" aria-label={`${STAT_JA[stat]}の性格補正をなくす`} aria-pressed={spec.plus !== stat && spec.minus !== stat} onClick={() => onNature(natureForStat(stat, "none"))} className={chipClass(spec.plus !== stat && spec.minus !== stat)}>
+            <button type="button" aria-label={`${STAT_JA[stat]}の性格補正をなくす`} aria-pressed={Boolean(nature) && spec.plus !== stat && spec.minus !== stat} onClick={() => onNature(natureForStat(stat, "none"))} className={chipClass(Boolean(nature) && spec.plus !== stat && spec.minus !== stat)}>
               無
             </button>
             <button type="button" aria-label={`${STAT_JA[stat]}を性格で下げる`} aria-pressed={spec.minus === stat} onClick={() => onNature(natureForStat(stat, "minus"))} className={natureClass(spec.minus === stat, "minus")}>
@@ -837,7 +897,7 @@ function PointSlider({
 const stepClass = "h-6 w-6 shrink-0 rounded border border-slate-200 text-sm leading-none text-slate-700 disabled:opacity-30";
 
 function chipClass(on: boolean) {
-  return `h-6 shrink-0 rounded border px-1.5 text-[11px] leading-none ${on ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-600"}`;
+  return `h-6 shrink-0 rounded border px-1.5 text-[11px] leading-none ${on ? "border-violet-600 bg-violet-600 text-white" : "border-slate-200 bg-white text-slate-600"}`;
 }
 
 function natureClass(on: boolean, mode: "plus" | "minus") {
@@ -847,14 +907,17 @@ function natureClass(on: boolean, mode: "plus" | "minus") {
     : "h-6 shrink-0 rounded border border-sky-700 bg-sky-700 px-1.5 text-[11px] leading-none text-white";
 }
 
+function attackingMoves(list: MoveOption[]) {
+  return list.filter((move) => move.category === "physical" || move.category === "special");
+}
+
 function itemsForSide(items: ItemOption[], side: "attack" | "defense", selected: string) {
   const names = damageItemNames(side);
   return items.filter((item) => names.has(item.nameJa) || item.nameJa === selected);
 }
 
-function pointsFromSpread(spreads: SpreadOption[], name: string): Stats {
-  const found = spreads.find((entry) => entry.nameJa === name);
-  return found ? convertSpreadToAp(found) : { ...EMPTY_POINTS };
+function withItemUsage(items: ItemOption[], usage: Record<string, number>) {
+  return sortByMoveUsage(items, usage).map((item) => ({ ...item, usage: usage[item.nameJa] }));
 }
 
 function formatStaged(stat: number, stage: number) {

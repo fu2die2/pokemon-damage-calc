@@ -393,7 +393,7 @@
     "type": "ノーマル",
     "category": "status",
     "power": 0,
-    "accuracy": 85
+    "accuracy": 100
   },
   {
     "slug": "rock-slide",
@@ -402,7 +402,7 @@
     "type": "いわ",
     "category": "physical",
     "power": 75,
-    "accuracy": 90
+    "accuracy": 95
   },
   {
     "slug": "close-combat",
@@ -1027,7 +1027,7 @@
     "type": "はがね",
     "category": "status",
     "power": 0,
-    "accuracy": 85
+    "accuracy": 100
   },
   {
     "slug": "shift-gear",
@@ -1270,7 +1270,7 @@
     "type": "こおり",
     "category": "special",
     "power": 60,
-    "accuracy": 90
+    "accuracy": 100
   },
   {
     "slug": "ice-fang",
@@ -3202,7 +3202,7 @@
     "type": "はがね",
     "category": "physical",
     "power": 70,
-    "accuracy": 90
+    "accuracy": 100
   },
   {
     "slug": "spit-up",
@@ -4635,5 +4635,95 @@
     "category": "status",
     "power": 0,
     "accuracy": 0
+  },
+  {
+    "slug": "crush-grip",
+    "nameJa": "にぎりつぶす",
+    "type": "ノーマル",
+    "category": "physical",
+    "power": 0,
+    "accuracy": 100,
+    "aliases": []
+  },
+  {
+    "slug": "thunder-cage",
+    "nameJa": "サンダープリズン",
+    "type": "でんき",
+    "category": "special",
+    "power": 80,
+    "accuracy": 90,
+    "aliases": []
+  },
+  {
+    "slug": "doodle",
+    "nameJa": "うつしえ",
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 100,
+    "aliases": []
+  },
+  {
+    "slug": "conversion",
+    "nameJa": "テクスチャー",
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0,
+    "aliases": []
+  },
+  {
+    "slug": "conversion-2",
+    "nameJa": "テクスチャー2",
+    "type": "ノーマル",
+    "category": "status",
+    "power": 0,
+    "accuracy": 0,
+    "aliases": []
+  },
+  {
+    "slug": "dragon-energy",
+    "nameJa": "ドラゴンエナジー",
+    "type": "ドラゴン",
+    "category": "special",
+    "power": 150,
+    "accuracy": 100,
+    "aliases": []
+  },
+  {
+    "slug": "mist-ball",
+    "nameJa": "ミストボール",
+    "type": "エスパー",
+    "category": "special",
+    "power": 95,
+    "accuracy": 100,
+    "aliases": []
+  },
+  {
+    "slug": "luster-purge",
+    "nameJa": "ラスターパージ",
+    "type": "エスパー",
+    "category": "special",
+    "power": 95,
+    "accuracy": 100,
+    "aliases": []
+  },
+  {
+    "slug": "magma-storm",
+    "nameJa": "マグマストーム",
+    "type": "ほのお",
+    "category": "special",
+    "power": 100,
+    "accuracy": 75,
+    "aliases": []
+  },
+  {
+    "slug": "order-up",
+    "nameJa": "いっちょうあがり",
+    "type": "ドラゴン",
+    "category": "physical",
+    "power": 80,
+    "accuracy": 100,
+    "aliases": []
   }
 ]

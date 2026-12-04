@@ -4,7 +4,7 @@ import { useState } from "react";
 import { MoveSelect } from "@/components/MoveSelect";
 import { PokemonSprite } from "@/components/PokemonSprite";
 import { SearchSelect } from "@/components/SearchSelect";
-import { useMoveUsage } from "@/components/use-move-usage";
+import { useSpeciesUsage } from "@/components/use-move-usage";
 import { sortByMoveUsage } from "@/lib/sort-moves";
 import {
   MAX_AP,
@@ -39,7 +39,7 @@ type Poke = {
   spe?: number;
 };
 type Move = { nameJa: string; type?: string; category?: string; power?: number };
-type Item = { nameJa: string };
+type Item = { nameJa: string; aliases?: string[] };
 type Nature = { nameJa: string };
 
 type Member = {
@@ -85,8 +85,10 @@ const emptyMember = (slot: number): Member => ({
 });
 
 function membersFromParty(party: { members: Member[] } | null): Member[] {
-  return Array.from({ length: 6 }, (_, i) => {
-    const m = party?.members.find((x) => x.slot === i);
+  const saved = [...(party?.members ?? [])].sort((a, b) => a.slot - b.slot);
+  const count = Math.max(6, saved.length);
+  return Array.from({ length: count }, (_, i) => {
+    const m = saved[i];
     if (!m) return emptyMember(i);
     const ap = convertSpreadToAp({
       hp: m.hpEv,
@@ -99,6 +101,7 @@ function membersFromParty(party: { members: Member[] } | null): Member[] {
     return {
       ...emptyMember(i),
       ...m,
+      slot: i,
       hpEv: ap.hp,
       atkEv: ap.atk,
       defEv: ap.def,
@@ -108,6 +111,20 @@ function membersFromParty(party: { members: Member[] } | null): Member[] {
       moves: [...(m.moves ?? []), "", "", "", ""].slice(0, 4),
     };
   });
+}
+
+const MEGA_SUFFIX = /-mega(?:-[xyz])?$/;
+
+function megaCounterparts(current: Poke | undefined, roster: Poke[]) {
+  const slug = current?.slug;
+  if (!slug) return [];
+  if (MEGA_SUFFIX.test(slug)) {
+    const base = roster.find((poke) => poke.slug === slug.replace(MEGA_SUFFIX, ""));
+    return base ? [base] : [];
+  }
+  return roster
+    .filter((poke) => poke.slug && poke.slug.replace(MEGA_SUFFIX, "") === slug && MEGA_SUFFIX.test(poke.slug))
+    .sort((a, b) => (a.slug ?? "").localeCompare(b.slug ?? ""));
 }
 
 function apTotal(m: Member) {
@@ -128,6 +145,26 @@ export function PartyScreen({
 
   function update(slot: number, patch: Partial<Member>) {
     setMembers((prev) => prev.map((m) => (m.slot === slot ? { ...m, ...patch } : m)));
+  }
+
+  function addFormBelow(slot: number, other: Poke) {
+    setMembers((prev) => {
+      const index = prev.findIndex((member) => member.slot === slot);
+      const source = prev[index];
+      if (!source || !other.id) return prev;
+      const learn = new Set(other.learnset ?? []);
+      const inserted: Member = {
+        ...source,
+        pokemonId: other.id,
+        ability: other.abilities.includes(source.ability) ? source.ability : (other.abilities[0] ?? ""),
+        moves: source.moves.map((name) => (name && (learn.size === 0 || learn.has(name)) ? name : "")),
+        pokemon: other,
+      };
+      const next = [...prev];
+      next.splice(index + 1, 0, inserted);
+      while (next.length > 6 && !next[next.length - 1]?.pokemonId) next.pop();
+      return next.map((member, i) => ({ ...member, slot: i }));
+    });
   }
 
   async function save() {
@@ -163,18 +200,18 @@ export function PartyScreen({
     }
   }
 
-  const usageBySlug = useMoveUsage(members.map((member) => pokemon.find((entry) => entry.id === member.pokemonId)?.slug ?? ""));
+  const usageBySlug = useSpeciesUsage(members.map((member) => pokemon.find((entry) => entry.id === member.pokemonId)?.slug ?? ""));
 
   return (
     <div className="mx-auto max-w-5xl space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-semibold">自分のパーティ</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            チャンピオンズの能力ポイントは1項目32・合計66。Lv.50・個体値31固定で実数値を出します。
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-950">自分のパーティ</h1>
+          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-slate-600">
+            チャンピオンズの能力ポイントは1項目32・合計66。Lv.50・個体値31固定で実数値を出します。メガシンカできるポケモンは、同じ能力のままシンカ前か後を下に追加できます。
           </p>
         </div>
-        <button type="button" onClick={() => void save()} className="rounded-lg bg-slate-900 px-4 py-2 text-sm text-white">
+        <button type="button" onClick={() => void save()} className="shrink-0 whitespace-nowrap rounded-full bg-violet-600 px-5 py-2 text-sm font-medium text-white">
           保存
         </button>
       </div>
@@ -188,14 +225,17 @@ export function PartyScreen({
             learnset.size > 0
               ? moves.filter((mv) => learnset.has(mv.nameJa) || m.moves.includes(mv.nameJa))
               : moves;
-          const rates = poke?.slug ? (usageBySlug[poke.slug] ?? {}) : {};
+          const rates = poke?.slug ? (usageBySlug[poke.slug]?.moves ?? {}) : {};
+          const itemRates = poke?.slug ? (usageBySlug[poke.slug]?.items ?? {}) : {};
           const listedMoves = sortByMoveUsage(moveOptions.length > 0 ? moveOptions : moves, rates).map((mv) => ({
             ...mv,
             usage: rates[mv.nameJa],
           }));
+          const listedItems = sortByMoveUsage(items, itemRates);
           const spec = natureSpec(m.nature);
           const used = apTotal(m);
           const remaining = TOTAL_AP - used;
+          const forms = megaCounterparts(poke, pokemon);
           const stats =
             poke && poke.hp != null && poke.atk != null
               ? calcAllStats(
@@ -214,7 +254,7 @@ export function PartyScreen({
               : null;
           return (
             <div key={m.slot} className="rounded-2xl border border-slate-200 bg-white p-4">
-              <div className="mb-3 flex items-center gap-3">
+              <div className="mb-3 flex flex-wrap items-center gap-3">
                 <PokemonSprite
                   src={poke?.imageUrl}
                   fallbackSrc={poke?.pokemonComUrl}
@@ -223,6 +263,20 @@ export function PartyScreen({
                   size={56}
                 />
                 <div className="text-xs tracking-widest text-slate-400">SLOT {m.slot + 1}</div>
+                {forms.length > 0 ? (
+                  <div className="ml-auto flex flex-wrap justify-end gap-2">
+                    {forms.map((form) => (
+                      <button
+                        key={form.id}
+                        type="button"
+                        onClick={() => addFormBelow(m.slot, form)}
+                        className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-700"
+                      >
+                        {form.nameJa}を下に追加
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
               </div>
               <div className="grid gap-3 md:grid-cols-4">
                 <SearchSelect
@@ -241,7 +295,16 @@ export function PartyScreen({
                 <SearchSelect
                   value={m.item}
                   placeholder="持ち物"
-                  options={[{ value: "", label: "持ち物なし" }, ...items.map((item) => ({ value: item.nameJa, label: item.nameJa }))]}
+                  options={[
+                    { value: "", label: "持ち物なし" },
+                    ...listedItems.map((item) => ({
+                      value: item.nameJa,
+                      label: item.nameJa,
+                      keywords: item.aliases,
+                      usage: itemRates[item.nameJa],
+                      hint: itemRates[item.nameJa] != null ? `${itemRates[item.nameJa].toFixed(1)}%` : undefined,
+                    })),
+                  ]}
                   onChange={(item) => update(m.slot, { item })}
                 />
                 <SearchSelect

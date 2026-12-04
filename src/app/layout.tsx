@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,8 +15,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ポケモンダメージ計算",
-  description: "パーティ登録・選出スクショ・音声入力に対応したダメージ計算",
+  title: {
+    default: `${SITE_NAME}のダメージ計算`,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  themeColor: "#0c0a12",
+  openGraph: {
+    title: `${SITE_NAME}のダメージ計算`,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_NAME,
+    locale: "ja_JP",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -25,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full bg-[#f4f7fb] font-sans text-slate-800">
+      <body className="min-h-full font-sans text-slate-900">
         <AppShell>{children}</AppShell>
       </body>
     </html>

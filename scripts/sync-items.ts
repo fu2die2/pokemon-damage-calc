@@ -1,18 +1,15 @@
 import { PrismaClient } from "@prisma/client";
+import { resolveDatabaseUrl } from "../src/lib/db-url";
+import { HELD_ITEMS } from "../src/lib/held-items";
 import { DAMAGE_ITEMS } from "../src/lib/item-effects";
 
-const prisma = new PrismaClient();
-
-const kept = [
-  { slug: "focus-sash", nameJa: "きあいのタスキ", aliases: ["襷", "たすき"], effect: "持たせると、HPが最大の時、ひんしになるダメージを受けても必ず1残る。1度使うとなくなる。" },
-  { slug: "sitrus", nameJa: "オボンのみ", aliases: ["オボン"], effect: "持たせると、HPが半分以下になった時に最大HPの1/4回復する。" },
-  { slug: "leftovers", nameJa: "たべのこし", aliases: ["食べ残し"], effect: "持たせると、毎ターンHPが最大HPの1/16ずつ回復する。" },
-  { slug: "clear-amulet", nameJa: "クリアチャーム", aliases: [], effect: "持たせると、自分の能力ランクが下がらなくなる。" },
-  { slug: "mega-stone", nameJa: "メガストーン", aliases: ["メガ"], effect: "対応するポケモンをメガシンカさせる。" },
-];
+const prisma = new PrismaClient({ datasources: { db: { url: resolveDatabaseUrl() } } });
 
 async function main() {
-  const rows = [...DAMAGE_ITEMS.map(({ slug, nameJa, aliases, effect }) => ({ slug, nameJa, aliases, effect })), ...kept];
+  const rows = [
+    ...DAMAGE_ITEMS.map(({ slug, nameJa, aliases, effect }) => ({ slug, nameJa, aliases, effect })),
+    ...HELD_ITEMS,
+  ];
   for (const row of rows) {
     await prisma.item.upsert({
       where: { slug: row.slug },

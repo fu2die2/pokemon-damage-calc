@@ -33,10 +33,12 @@ export function MoveSelect({
   const visible = useMemo(() => {
     const withBlank: MoveOption[] = [{ nameJa: "" }, ...options];
     if (!dirty) {
-      const head = withBlank.slice(0, 41);
+      // 覚える技はそのまま全部出す。技カタログ全体のときだけ先頭に絞る。
+      const limit = options.length <= 120 ? withBlank.length : 41;
+      const head = withBlank.slice(0, limit);
       if (value && !head.some((move) => move.nameJa === value)) {
         const current = options.find((move) => move.nameJa === value);
-        if (current) return [current, ...head.slice(0, 40)];
+        if (current) return [current, ...head.slice(0, limit - 1)];
       }
       return head;
     }

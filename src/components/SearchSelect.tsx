@@ -8,6 +8,7 @@ export type SearchOption = {
   label: string;
   keywords?: string[];
   hint?: string;
+  usage?: number;
 };
 
 export function SearchSelect({
@@ -37,17 +38,24 @@ export function SearchSelect({
   }, [selected?.label, value]);
 
   const visible = useMemo(() => {
+    const limit = options.length <= 120 ? options.length : 40;
     if (!dirty) {
-      const head = options.slice(0, 40);
-      if (selected && !head.some((option) => option.value === value)) return [selected, ...head.slice(0, 39)];
+      const head = options.slice(0, limit);
+      if (selected && !head.some((option) => option.value === value)) return [selected, ...head.slice(0, limit - 1)];
       return head;
     }
     const query = hira(text);
-    if (!query) return options.slice(0, 40);
+    if (!query) return options.slice(0, limit);
     return options
       .map((option) => ({ option, rank: matchRank(option, query) }))
       .filter((entry) => entry.rank < 3)
-      .sort((a, b) => a.rank - b.rank || a.option.label.length - b.option.label.length || a.option.label.localeCompare(b.option.label, "ja"))
+      .sort(
+        (a, b) =>
+          a.rank - b.rank ||
+          (b.option.usage ?? -1) - (a.option.usage ?? -1) ||
+          a.option.label.length - b.option.label.length ||
+          a.option.label.localeCompare(b.option.label, "ja"),
+      )
       .slice(0, 40)
       .map((entry) => entry.option);
   }, [dirty, options, selected, text, value]);

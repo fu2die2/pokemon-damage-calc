@@ -1,14 +1,51 @@
+import type { Metadata } from "next";
 import { DexScreen } from "@/components/DexScreen";
+import descriptions from "@/data/move-descriptions.json";
+import { getAbilityEffect } from "@/lib/ability-effects";
 import { prisma } from "@/lib/prisma";
 import { toPublicPokemon } from "@/lib/sprite";
 
+const MOVE_TEXT = descriptions as Record<string, string>;
+
 export const dynamic = "force-dynamic";
 
+export const metadata: Metadata = {
+  title: "種族値・技図鑑",
+  description: "ポケモンチャンピオンズ参戦ポケモンの種族値、特性、覚える技を調べられます。",
+};
+
 export default async function DexPage() {
-  const [pokemon, terms, moves] = await Promise.all([
-    prisma.pokemon.findMany({ orderBy: { nameJa: "asc" } }),
-    prisma.term.findMany({ orderBy: { term: "asc" } }),
-    prisma.move.findMany({ orderBy: { nameJa: "asc" } }),
+  const [pokemon, abilities, moves] = await Promise.all([
+    prisma.pokemon.findMany(),
+    prisma.ability.findMany(),
+    prisma.move.findMany({
+      select: {
+        nameJa: true,
+        type: true,
+        category: true,
+        power: true,
+        accuracy: true,
+        effectJa: true,
+        hitsMin: true,
+        hitsMax: true,
+      },
+    }),
   ]);
-  return <DexScreen catalog={JSON.parse(JSON.stringify({ pokemon: pokemon.map(toPublicPokemon), terms, moves }))} />;
+  const saved = new Map(abilities.map((ability) => [ability.nameJa, ability.effectJa]));
+  const names = new Set(pokemon.flatMap((poke) => poke.abilities));
+  return (
+    <DexScreen
+      catalog={{
+        pokemon: pokemon.map(toPublicPokemon),
+        abilities: [...names].map((nameJa) => ({
+          nameJa,
+          effectJa: saved.get(nameJa) || getAbilityEffect(nameJa).effectJa,
+        })),
+        moves: moves.map((move) => ({
+          ...move,
+          effectJa: MOVE_TEXT[move.nameJa] || move.effectJa,
+        })),
+      }}
+    />
+  );
 }

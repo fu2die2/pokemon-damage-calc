@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import { CalcScreen } from "@/components/CalcScreen";
 import { prisma } from "@/lib/prisma";
 import { toPublicPokemon } from "@/lib/sprite";
 import { convertSpreadToAp } from "@/lib/stats";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "ダメージ計算",
+  description: "ポケモンチャンピオンズの単発ダメージ計算。能力ポイント、持ち物、特性、天候から確定数を出します。",
+};
 
 export default async function CalcPage() {
   const [pokemon, moves, spreads, items, party] = await Promise.all([

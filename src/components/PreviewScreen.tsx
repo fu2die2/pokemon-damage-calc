@@ -236,8 +236,8 @@ export function PreviewScreen() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <header>
-        <h1 className="text-xl font-semibold text-slate-900">選出プレ計算</h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-950">選出プレ計算</h1>
+        <p className="mt-1 text-sm text-slate-600">
           自分のパーティから計算するポケモンを選び、相手をクリックするとその1体へのダメージだけ表示します。技の下のボタンで天候・やけど・壁などを、相手カードのボタンで防御特性を選ぶと再計算します。
         </p>
       </header>
@@ -266,7 +266,7 @@ export function PreviewScreen() {
             type="button"
             disabled={loading}
             onClick={() => void runPreview()}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-sm text-white disabled:opacity-50"
+            className="rounded-full bg-violet-600 px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
           >
             {loading ? "計算中…" : "プレ計算"}
           </button>
@@ -289,7 +289,7 @@ export function PreviewScreen() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggleMember(member.id)}
-                  className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left ${on ? "border-slate-900 bg-slate-900 text-white" : "border-slate-200 bg-white text-slate-800"}`}
+                  className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left ${on ? "border-violet-600 bg-violet-600 text-white" : "border-slate-200 bg-white text-slate-800"}`}
                 >
                   <PokemonSprite
                     src={member.pokemon.imageUrl}

@@ -1,7 +1,10 @@
 "use client";
 
+import type { CalcFill } from "@/components/CalcScreen";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+
+const CALC_FILL_KEY = "calc-fill";
 
 type SpeechRec = {
   lang: string;
@@ -55,27 +58,11 @@ export function VoiceBar() {
       return;
     }
 
-    if (intent.attacker && intent.defender && intent.move) {
-      const calc = await fetch("/api/calc", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          attacker: intent.attacker,
-          defender: intent.defender,
-          move: intent.move,
-          spread: intent.spread,
-          item: intent.item,
-        }),
-      });
-      const data = await calc.json();
-      if (!calc.ok) {
-        setStatus(data.error ?? "計算できませんでした");
-        return;
-      }
-      setStatus(
-        `${data.attacker}の${data.move} → ${data.defender}（${data.spread}） ${data.result.minPercent}〜${data.result.maxPercent}% ${data.result.ko}`,
-      );
-      router.push("/calc");
+    if (intent.attacker && intent.defender && intent.move && intent.fill) {
+      const fill = intent.fill as CalcFill;
+      sessionStorage.setItem(CALC_FILL_KEY, JSON.stringify(fill));
+      window.dispatchEvent(new CustomEvent<CalcFill>("calc-fill", { detail: fill }));
+      setStatus(`${fill.attacker}の${fill.move}を${fill.defender}に入れました`);
       return;
     }
 
@@ -102,7 +89,7 @@ export function VoiceBar() {
   }
 
   return (
-    <div className="border-b border-slate-200 bg-white px-6 py-3">
+    <div className="px-4 pb-3 sm:px-6">
       <div className="flex gap-2">
         <input
           value={text}
@@ -111,24 +98,24 @@ export function VoiceBar() {
             if (e.key === "Enter") void run(text);
           }}
           placeholder="音声または「カイリューのげきりんをドヒドイデに HB特化」"
-          className="flex-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm outline-none focus:border-sky-300"
+          className="flex-1 rounded-full border border-[#9a45c8]/50 bg-[#100d16] px-4 py-2 text-sm text-[#f6f2fb] outline-none focus:border-[#e24b9a]"
         />
         <button
           type="button"
           onClick={startVoice}
-          className={`rounded-lg px-3 py-2 text-sm ${listening ? "bg-rose-100 text-rose-800" : "bg-sky-50 text-sky-800 hover:bg-sky-100"}`}
+          className={`rounded-full border px-3.5 py-2 text-sm font-medium ${listening ? "border-[#e24b9a] bg-[#e24b9a]/20 text-[#ffd0e8]" : "border-[#9a45c8]/50 bg-[#1c1428] text-[#e7d7f5] hover:border-[#e24b9a]"}`}
         >
           {listening ? "録音中" : "音声入力"}
         </button>
         <button
           type="button"
           onClick={() => void run(text)}
-          className="rounded-lg bg-slate-900 px-3 py-2 text-sm text-white"
+          className="rounded-full bg-[#9a45c8] px-4 py-2 text-sm font-medium text-white shadow-[0_0_16px_rgba(226,75,154,0.45)]"
         >
           実行
         </button>
       </div>
-      {status ? <p className="mt-2 text-xs text-slate-500">{status}</p> : null}
+      {status ? <p className="mt-2 px-1 text-xs text-slate-500">{status}</p> : null}
     </div>
   );
 }

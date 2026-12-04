@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f7fb;
-  --foreground: #1e293b;
+  --background: #0c0a12;
+  --foreground: #f6f2fb;
+  --mb-purple: #9a45c8;
+  --mb-pink: #e24b9a;
+  --mb-panel: #16121f;
 }
 
 @theme inline {
@@ -18,8 +21,118 @@ body {
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  background-image:
+    linear-gradient(rgba(154, 69, 200, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 69, 200, 0.09) 1px, transparent 1px),
+    radial-gradient(880px 420px at 0% -8%, rgba(154, 69, 200, 0.32), transparent 58%),
+    radial-gradient(720px 360px at 100% 0%, rgba(226, 75, 154, 0.18), transparent 52%);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+  background-attachment: fixed;
   color: var(--foreground);
+}
+
+body .bg-white,
+body .bg-slate-50,
+body .bg-violet-50,
+body .bg-violet-100,
+body .hover\:bg-slate-50:hover,
+body .hover\:bg-violet-50:hover,
+body .hover\:bg-violet-100:hover,
+body .hover\:bg-white:hover,
+body .focus\:bg-white:focus {
+  background-color: var(--mb-panel);
+}
+
+body .bg-slate-100,
+body .bg-slate-200,
+body .hover\:bg-slate-200:hover,
+body .hover\:bg-violet-200:hover {
+  background-color: #2a2238;
+}
+
+body .text-slate-950,
+body .text-slate-900,
+body .text-slate-800,
+body .text-violet-950,
+body .text-violet-900,
+body .text-violet-900\/70 {
+  color: #f6f2fb;
+}
+
+body .text-slate-700,
+body .text-slate-600,
+body .text-slate-500,
+body .text-violet-800 {
+  color: #cbbad8;
+}
+
+body .text-slate-400 {
+  color: #9a88ad;
+}
+
+body .bg-rose-50,
+body .bg-rose-50 .text-slate-950,
+body .bg-rose-50 .text-slate-900,
+body .bg-rose-50 .text-slate-800,
+body .bg-rose-50 .text-slate-700,
+body .bg-rose-50 .text-slate-600,
+body .bg-amber-50,
+body .bg-amber-50 .text-slate-950,
+body .bg-amber-50 .text-slate-900,
+body .bg-amber-50 .text-slate-700,
+body .bg-amber-50 .text-slate-600,
+body .bg-sky-50,
+body .bg-sky-50 .text-slate-950,
+body .bg-sky-50 .text-slate-900,
+body .bg-sky-50 .text-slate-800,
+body .bg-sky-50 .text-slate-700,
+body .bg-sky-50 .text-slate-600,
+body .bg-emerald-50,
+body .bg-emerald-50 .text-slate-900,
+body .bg-emerald-50 .text-slate-800 {
+  color: #1c1228;
+}
+
+body .border-slate-200,
+body .border-slate-100,
+body .border-slate-300,
+body .border-white,
+body .border-violet-100,
+body .focus\:border-slate-300:focus,
+body .focus\:border-slate-400:focus {
+  border-color: rgba(154, 69, 200, 0.42);
+}
+
+body .rounded-2xl.border,
+body .rounded-3xl.border,
+body .rounded-xl.border {
+  box-shadow:
+    0 0 0 1px rgba(154, 69, 200, 0.16),
+    0 18px 40px -28px rgba(226, 75, 154, 0.55);
+}
+
+body .bg-violet-600 {
+  background-color: var(--mb-purple);
+  box-shadow: 0 0 18px rgba(226, 75, 154, 0.38);
+}
+
+body input:not([type="checkbox"]):not([type="range"]):not([type="file"]),
+body select,
+body textarea {
+  background-color: #100d16;
+  color: #f6f2fb;
+  border-color: rgba(154, 69, 200, 0.5);
+}
+
+body input::placeholder,
+body textarea::placeholder {
+  color: #9a88ad;
+}
+
+body option {
+  background-color: #16121f;
+  color: #f6f2fb;
 }
 
 * {

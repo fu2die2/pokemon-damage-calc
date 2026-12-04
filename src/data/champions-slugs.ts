@@ -155,4 +155,10 @@ export const CHAMPIONS_SLUGS = [
   "annihilape", "farigiraf", "kingambit",
   "baxcalibur", "baxcalibur-mega",
   "gholdengo", "sinistcha", "archaludon", "hydrapple",
+  "grumpig", "flygon", "zangoose", "seviper", "kecleon",
+  "regirock", "regice", "registeel",
+  "latias", "latias-mega", "latios", "latios-mega",
+  "porygon-z", "regigigas", "cryogonal",
+  "cobalion", "terrakion", "virizion",
+  "regieleki", "regidrago", "grafaiai", "flamigo",
 ] as const;

@@ -6,7 +6,6 @@ import { findItemByName, findMoveByName, findPokemonByName, findSpreadByName } f
 import { convertSpreadToAp, MAX_AP, MAX_IVS, ZERO_EVS } from "@/lib/stats";
 import { STAT_KEYS, type Stats } from "@/lib/types";
 import { typeEffectiveness } from "@/lib/type-chart";
-import { prisma } from "@/lib/prisma";
 import type { BattlePokemon } from "@/lib/types";
 import { NextResponse } from "next/server";
 
@@ -67,14 +66,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "技が見つかりません" }, { status: 400 });
   }
 
-  const party = await prisma.party.findFirst({
-    include: { members: { include: { pokemon: true } } },
-  });
-  const partyMember = body.attacker
-    ? party?.members.find((m) => m.pokemon.nameJa === body.attacker)
-    : null;
-
-  const attackerPoke = partyMember?.pokemon ?? (body.attacker ? await findPokemonByName(body.attacker) : null);
+  const attackerPoke = body.attacker ? await findPokemonByName(body.attacker) : null;
   const defenderPoke = body.defender ? await findPokemonByName(body.defender) : null;
   if (!attackerPoke || !defenderPoke) {
     return NextResponse.json({ error: "ポケモンが見つかりません" }, { status: 400 });
@@ -82,9 +74,8 @@ export async function POST(request: Request) {
 
   const attackerPoints = parsePoints(body.attackerPoints);
   const defenderPoints = parsePoints(body.defenderPoints);
-  const spread = defenderPoints ? null : body.spread ? await findSpreadByName(body.spread) : await findSpreadByName("無振り");
+  const spread = defenderPoints ? null : body.spread ? await findSpreadByName(body.spread) : null;
   const attackerSpread = attackerPoints ? null : body.attackerSpread ? await findSpreadByName(body.attackerSpread) : null;
-  const member = !attackerPoints && !body.attackerSpread && partyMember ? partyMember : null;
   const item = body.item ? await findItemByName(body.item) : null;
   const defenderHeld = body.defenderItem ? await findItemByName(body.defenderItem) : null;
   const base = {
@@ -95,37 +86,17 @@ export async function POST(request: Request) {
     spd: attackerPoke.spd,
     spe: attackerPoke.spe,
   };
-  const attacker: BattlePokemon = member
-    ? {
-        name: attackerPoke.nameJa,
-        types: attackerPoke.types,
-        base,
-        evs: {
-          hp: member.hpEv,
-          atk: member.atkEv,
-          def: member.defEv,
-          spa: member.spaEv,
-          spd: member.spdEv,
-          spe: member.speEv,
-        },
-        ivs: MAX_IVS,
-        nature: member.nature,
-        item: item?.nameJa ?? member.item,
-        ability: ownedAbility(body.attackerAbility, attackerPoke.abilities, member.ability || attackerPoke.abilities[0] || ""),
-        teraType: member.teraType || undefined,
-        stages: parseStages(body.attackerStages),
-      }
-    : {
-        name: attackerPoke.nameJa,
-        types: attackerPoke.types,
-        base,
-        evs: attackerPoints ?? (attackerSpread ? convertSpreadToAp(attackerSpread) : { ...ZERO_EVS }),
-        ivs: MAX_IVS,
-        nature: body.attackerNature || attackerSpread?.natureHint || "まじめ",
-        item: item?.nameJa,
-        ability: ownedAbility(body.attackerAbility, attackerPoke.abilities, attackerPoke.abilities[0] || ""),
-        stages: parseStages(body.attackerStages),
-      };
+  const attacker: BattlePokemon = {
+    name: attackerPoke.nameJa,
+    types: attackerPoke.types,
+    base,
+    evs: attackerPoints ?? (attackerSpread ? convertSpreadToAp(attackerSpread) : { ...ZERO_EVS }),
+    ivs: MAX_IVS,
+    nature: body.attackerNature || attackerSpread?.natureHint || "まじめ",
+    item: item?.nameJa,
+    ability: ownedAbility(body.attackerAbility, attackerPoke.abilities, attackerPoke.abilities[0] || ""),
+    stages: parseStages(body.attackerStages),
+  };
 
   const defender: BattlePokemon = {
     name: defenderPoke.nameJa,
@@ -163,7 +134,7 @@ export async function POST(request: Request) {
     defenderItem: defender.item ?? "",
     attackerNature: attacker.nature,
     defenderNature: defender.nature,
-    attackerSpread: body.attackerSpread || (member ? "パーティ" : "無振り"),
+    attackerSpread: body.attackerSpread || "無振り",
     typeMult: typeEffectiveness(resolvedType, defenderPoke.types),
     moveType: resolvedType,
     attackerStats: aStats,

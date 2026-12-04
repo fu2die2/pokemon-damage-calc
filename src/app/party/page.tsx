@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { PartyScreen } from "@/components/PartyScreen";
 import { prisma } from "@/lib/prisma";
 import { toPublicPokemon } from "@/lib/sprite";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "パーティ",
+  description: "ポケモンチャンピオンズのパーティを登録し、能力ポイントと実数値を管理します。",
+};
 
 export default async function PartyPage() {
   const [pokemon, moves, items, natures, party] = await Promise.all([
