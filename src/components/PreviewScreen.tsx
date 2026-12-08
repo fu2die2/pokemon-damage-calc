@@ -224,7 +224,8 @@ export function PreviewScreen() {
       const firstTop = starts[0].getBoundingClientRect().top;
       const spanned = starts[0].querySelector("td[rowspan]") ?? starts[0];
       const block = starts[1] ? starts[1].getBoundingClientRect().top - firstTop : spanned.getBoundingClientRect().height;
-      const next = Math.ceil(block + ATTACKER_PEEK);
+      const head = root.querySelector("thead")?.getBoundingClientRect().height ?? 0;
+      const next = Math.ceil(head + block + ATTACKER_PEEK);
       setBodyHeight((current) => (current === next ? current : next));
     };
     measure();
@@ -234,7 +235,7 @@ export function PreviewScreen() {
   }, [attackerKey, activeOpponent]);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="mx-auto max-w-7xl space-y-6">
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-950">選出プレ計算</h1>
         <p className="mt-1 text-sm text-slate-600">
@@ -344,10 +345,10 @@ export function PreviewScreen() {
       ) : null}
 
       {activeBlock ? (
-        <section key={activeBlock.nameJa} className="max-w-[1024px] overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        <section key={activeBlock.nameJa} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
           <div>
             <div>
-              <header className="flex items-start gap-4 border-b border-slate-100 bg-slate-50 px-4 py-3">
+              <header className="flex items-start gap-3 border-b border-slate-100 bg-slate-50 px-3 py-3 sm:gap-4 sm:px-4">
                 <PokemonSprite src={activeBlock.imageUrl} fallbackSrc={activeBlock.pokemonComUrl} dexNo={activeBlock.dexNo} name={activeBlock.nameJa} size={72} />
                 <div className="min-w-0 flex-1">
                   <p className="text-xs tracking-widest text-slate-400">VS</p>
@@ -365,84 +366,52 @@ export function PreviewScreen() {
                   />
                 </div>
               </header>
-              <table className="w-full table-fixed border-separate border-spacing-0 bg-white text-left text-sm">
-                <PreviewCols />
-                <thead className="text-xs text-slate-400">
-                  <tr>
-                    {["自分", "技", ...SPREADS].map((label, i) => (
-                      <th key={label} className={`border-b border-slate-100 bg-white px-3 py-2 font-medium ${i >= 2 ? "text-center" : ""}`}>
-                        {label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-              </table>
             </div>
           </div>
-          <div ref={bodyRef} className="overflow-y-auto bg-white" style={bodyHeight ? { maxHeight: bodyHeight } : undefined}>
-          <table className="w-full table-fixed border-separate border-spacing-0 text-left text-sm">
-            <PreviewCols />
-            <tbody>
-                {visibleAttackers.length === 0 ? (
-                  <tr>
-                    <td colSpan={6} className="px-3 py-6 text-sm text-slate-400">
-                      自分のポケモンを選んでプレ計算してください。
-                    </td>
-                  </tr>
-                ) : null}
-                {visibleAttackers.map((atk) =>
-                  (atk.moves ?? []).length === 0 ? (
-                    <tr key={atk.nameJa} data-attacker-start="" className="border-t border-slate-100">
-                      <td className="px-3 py-3">
-                        <AttackerCell poke={atk} item={atk.item} ability={atk.ability} />
-                      </td>
-                      <td colSpan={5} className="px-3 py-3 text-xs text-slate-400">
-                        攻撃技が登録されていません
-                      </td>
-                    </tr>
-                  ) : (
-                    (atk.moves ?? []).flatMap((mv, mi) => {
-                      const lines = mv.lines?.length ? mv.lines : [];
-                      const attackerRows = (atk.moves ?? []).reduce((n, m) => n + Math.max(1, m.lines?.length ?? 1), 0);
-                      return lines.map((line, li) => (
-                        <tr
-                          key={`${atk.nameJa}-${mv.name}-${line.label ?? li}`}
-                          data-attacker-start={mi === 0 && li === 0 ? "" : undefined}
-                          className="border-t border-slate-100 align-top"
-                        >
-                          {mi === 0 && li === 0 ? (
-                            <td className="px-2 py-3" rowSpan={attackerRows}>
-                              <AttackerCell poke={atk} item={atk.item} ability={atk.ability} />
-                            </td>
-                          ) : null}
-                          {li === 0 ? (
-                            <td className="px-1.5 py-3" rowSpan={lines.length}>
-                              <div className="flex items-center gap-1">
-                                <TypeIcon type={mv.type} className="h-[18px]" />
-                                <span className="whitespace-nowrap font-medium">{mv.name}</span>
+          <div ref={bodyRef} className="overflow-x-hidden overflow-y-auto bg-white" style={bodyHeight ? { maxHeight: bodyHeight } : undefined}>
+            {visibleAttackers.length === 0 ? (
+              <p className="px-3 py-6 text-sm text-slate-400">自分のポケモンを選んでプレ計算してください。</p>
+            ) : null}
+            {visibleAttackers.map((atk) => (
+              <article key={atk.nameJa} data-attacker-start="" className="border-t border-slate-100">
+                <div className="px-3 py-3">
+                  <AttackerCell poke={atk} item={atk.item} ability={atk.ability} />
+                </div>
+                {(atk.moves ?? []).length === 0 ? (
+                  <p className="px-3 pb-3 text-xs text-slate-400">攻撃技が登録されていません</p>
+                ) : (
+                  (atk.moves ?? []).map((mv) => {
+                    const lines = mv.lines?.length ? mv.lines : [];
+                    return (
+                      <div key={mv.name} className="border-t border-slate-100 px-3 py-3">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <TypeIcon type={mv.type} className="h-4" />
+                          <span className="font-medium">{mv.name}</span>
+                          <TypeMultHint mult={mv.typeMult} />
+                        </div>
+                        <MoveSituationBar
+                          move={mv}
+                          attacker={atk}
+                          field={{ ...DEFAULT_FIELD, ...moveFields[moveFieldKey(atk.nameJa, mv.name)] }}
+                          disabled={loading}
+                          onToggle={(choice) => toggleSituation(atk.nameJa, mv.name, choice)}
+                        />
+                        {lines.map((line, li) => (
+                          <div key={line.label ?? li} className="mt-3 grid grid-cols-2 gap-2 xl:grid-cols-4">
+                            {SPREADS.map((s) => (
+                              <div key={s} className="min-w-0">
+                                <p className="mb-1 text-[11px] font-medium text-slate-400">{s}</p>
+                                <DamageCell result={line.bySpread?.[s]} typeMult={mv.typeMult} label={line.label} />
                               </div>
-                              <TypeMultHint mult={mv.typeMult} />
-                              <MoveSituationBar
-                                move={mv}
-                                attacker={atk}
-                                field={{ ...DEFAULT_FIELD, ...moveFields[moveFieldKey(atk.nameJa, mv.name)] }}
-                                disabled={loading}
-                                onToggle={(choice) => toggleSituation(atk.nameJa, mv.name, choice)}
-                              />
-                            </td>
-                          ) : null}
-                          {SPREADS.map((s) => (
-                            <td key={s} className="px-1 py-2">
-                              <DamageCell result={line.bySpread?.[s]} typeMult={mv.typeMult} label={line.label} />
-                            </td>
-                          ))}
-                        </tr>
-                      ));
-                    })
-                  ),
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })
                 )}
-              </tbody>
-            </table>
+              </article>
+            ))}
           </div>
         </section>
       ) : null}
@@ -450,25 +419,12 @@ export function PreviewScreen() {
   );
 }
 
-function PreviewCols() {
-  return (
-    <colgroup>
-      <col className="w-[20%]" />
-      <col className="w-[20%]" />
-      <col className="w-[15%]" />
-      <col className="w-[15%]" />
-      <col className="w-[15%]" />
-      <col className="w-[15%]" />
-    </colgroup>
-  );
-}
-
 function AttackerCell({ poke, item, ability }: { poke: PokeFace; item: string; ability?: string }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex min-w-0 items-center gap-2">
       <PokemonSprite src={poke.imageUrl} fallbackSrc={poke.pokemonComUrl} dexNo={poke.dexNo} name={poke.nameJa} size={40} />
-      <div>
-        <div className="whitespace-nowrap font-medium">{poke.nameJa}</div>
+      <div className="min-w-0">
+        <div className="font-medium">{poke.nameJa}</div>
         <div className="mt-0.5 flex gap-0.5">
           {(poke.types ?? []).map((t) => (
             <TypeIcon key={t} type={t} className="h-3.5" />
@@ -613,18 +569,18 @@ function DamageCell({ result, typeMult, label }: { result?: CompactResult; typeM
   const pct = Math.min(100, result.minPercent);
   const tone = koTone(result.ko, typeMult);
   return (
-    <div className={`rounded-xl px-1 py-1.5 ${tone.box}`}>
-      {label ? <p className="mb-0.5 whitespace-nowrap text-[10px] font-medium text-slate-500">{label}</p> : null}
-      <div className="flex items-baseline justify-between gap-0.5">
-        <span className={`whitespace-nowrap text-xs font-semibold tabular-nums ${tone.text}`}>
+    <div className={`min-w-0 rounded-xl px-2.5 py-2.5 sm:px-3 sm:py-3 ${tone.box}`}>
+      {label ? <p className={`mb-1.5 text-[10px] font-semibold ${tone.sub}`}>{label}</p> : null}
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <span className={`text-[12px] font-bold leading-none tabular-nums sm:text-[13px] ${tone.text}`}>
           {result.minPercent}〜{result.maxPercent}%
         </span>
-        <span className={`shrink-0 whitespace-nowrap rounded-full px-1 py-0.5 text-[10px] font-medium ${tone.badge}`}>{result.ko}</span>
+        <span className={`rounded-full px-2 py-1 text-[11px] font-bold leading-none ${tone.badge}`}>{result.ko}</span>
       </div>
-      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/70">
-        <div className={`h-full rounded-full ${tone.bar}`} style={{ width: `${Math.max(typeMult === 0 ? 0 : 4, pct)}%` }} />
+      <div className={`mt-2.5 h-2 overflow-hidden rounded-full ${tone.track}`}>
+        <div className={`h-full rounded-full ${tone.bar}`} style={{ width: `${Math.max(typeMult === 0 ? 0 : 6, pct)}%` }} />
       </div>
-      <p className="mt-1 text-[10px] tabular-nums text-slate-500">
+      <p className={`mt-1.5 text-xs font-semibold tabular-nums ${tone.sub}`}>
         {result.min}〜{result.max}
       </p>
     </div>
@@ -633,21 +589,24 @@ function DamageCell({ result, typeMult, label }: { result?: CompactResult; typeM
 
 function koTone(ko: string, typeMult: number) {
   if (typeMult === 0 || ko === "無効") {
-    return { box: "bg-slate-50", text: "text-slate-400", badge: "bg-slate-200 text-slate-500", bar: "bg-slate-300" };
+    return { box: "bg-[#1a1524]", text: "text-[#d7c6e8]", badge: "bg-[#3a2a52] text-[#f6f2fb]", bar: "bg-[#8b74a8]", track: "bg-black/40", sub: "text-[#d7c6e8]" };
   }
   if (ko === "確定1発") {
-    return { box: "bg-rose-50", text: "text-rose-800", badge: "bg-rose-600 text-white", bar: "bg-rose-500" };
+    return { box: "bg-[#9a45c8]", text: "text-white", badge: "bg-[#f6f2fb] text-[#5c1d78]", bar: "bg-[#f6f2fb]", track: "bg-black/25", sub: "text-white" };
   }
   if (ko.startsWith("乱数1")) {
-    return { box: "bg-orange-50", text: "text-orange-800", badge: "bg-orange-500 text-white", bar: "bg-orange-400" };
+    return { box: "bg-[#c43b86]", text: "text-white", badge: "bg-[#f6f2fb] text-[#7a2048]", bar: "bg-[#f6f2fb]", track: "bg-black/25", sub: "text-white" };
   }
   if (ko.startsWith("確定2")) {
-    return { box: "bg-amber-50", text: "text-amber-900", badge: "bg-amber-200 text-amber-900", bar: "bg-amber-400" };
+    return { box: "bg-[#f3e8ff]", text: "text-[#1a1028]", badge: "bg-[#9a45c8] text-white", bar: "bg-[#9a45c8]", track: "bg-[#d8c4ef]", sub: "text-[#3b2758]" };
   }
   if (ko.startsWith("乱数2")) {
-    return { box: "bg-yellow-50", text: "text-yellow-900", badge: "bg-yellow-100 text-yellow-800", bar: "bg-yellow-400" };
+    return { box: "bg-[#f3e8ff]", text: "text-[#1a1028]", badge: "bg-[#c43b86] text-white", bar: "bg-[#c43b86]", track: "bg-[#e4d4f5]", sub: "text-[#3b2758]" };
   }
-  return { box: "bg-slate-50", text: "text-slate-700", badge: "bg-slate-200 text-slate-600", bar: "bg-slate-400" };
+  if (ko.startsWith("確定3") || ko.startsWith("乱数3")) {
+    return { box: "bg-[#efe6fb]", text: "text-[#1a1028]", badge: "bg-[#5b3a86] text-white", bar: "bg-[#7c5caf]", track: "bg-[#dccfee]", sub: "text-[#3b2758]" };
+  }
+  return { box: "bg-[#f7f3fc]", text: "text-[#1a1028]", badge: "bg-[#2a1844] text-white", bar: "bg-[#9a45c8]", track: "bg-[#e4d8f2]", sub: "text-[#3b2758]" };
 }
 
 function fileToDataUrl(file: File) {

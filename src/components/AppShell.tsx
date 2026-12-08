@@ -22,15 +22,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-6">
           <Link
             href="/"
-            className="flex items-center gap-3 rounded-2xl border border-[#e24b9a]/70 bg-[#120e18] py-1.5 pl-1.5 pr-4 text-white shadow-[0_0_24px_rgba(154,69,200,0.35)]"
+            className="flex max-w-full items-center gap-2 rounded-2xl border border-[#e24b9a]/70 bg-[#120e18] py-1.5 pl-1.5 pr-3 text-white shadow-[0_0_24px_rgba(154,69,200,0.35)] sm:gap-3 sm:pr-4"
           >
-            <MasterBall className="size-11 shrink-0" />
-            <span className="leading-tight">
-              <span className="block text-[15px] font-semibold tracking-tight">{SITE_NAME}</span>
-              <span className="block text-xs tracking-wide text-[#e24b9a]">{SITE_TAGLINE}</span>
+            <MasterBall className="size-9 shrink-0 sm:size-11" />
+            <span className="min-w-0 leading-tight">
+              <span className="block text-xs font-semibold leading-snug tracking-tight sm:text-sm">{SITE_NAME}</span>
+              <span className="block text-[9px] leading-snug tracking-wide text-[#f6d5ea] sm:text-[11px] sm:tracking-[0.08em]">{SITE_TAGLINE}</span>
             </span>
           </Link>
-          <nav className="flex w-full gap-1 overflow-x-auto rounded-full border border-[#9a45c8]/40 bg-[#120e18] p-1 sm:ml-auto sm:w-auto">
+          <nav className="flex w-full flex-wrap gap-1 rounded-full border border-[#9a45c8]/40 bg-[#120e18] p-1 sm:ml-auto sm:w-auto">
             {NAV.map((item) => {
               const active = pathname === item.href;
               return (
@@ -51,7 +51,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
         {pathname === "/calc" ? <VoiceBar /> : null}
       </header>
-      <main className="min-h-0 flex-1 overflow-auto px-4 py-6 sm:px-6">
+      <main className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-4 sm:px-6 sm:py-6">
         <AdSlot />
         {children}
       </main>

@@ -1,5 +1,5 @@
-export const SITE_NAME = "ポケモンチャンピオンズ";
-export const SITE_TAGLINE = "ダメージ計算";
+export const SITE_NAME = "ポケモンチャンピオンズバトルプラットフォーム";
+export const SITE_TAGLINE = "POKÉMON CHAMPIONS / BATTLE PLATFORM";
 
 export const SITE_DESCRIPTION =
-  "ポケモンチャンピオンズのダメージ計算。能力ポイントから確定数、種族値、覚える技まで調べられます。";
+  "ポケモンチャンピオンズバトルプラットフォーム。ダメージ計算、確定数、種族値、パーティを調べられます。";

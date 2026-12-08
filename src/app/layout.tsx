@@ -16,14 +16,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_NAME}のダメージ計算`,
+    default: SITE_NAME,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   themeColor: "#0c0a12",
+  other: {
+    "google-adsense-account": "ca-pub-4799879207665400",
+  },
   openGraph: {
-    title: `${SITE_NAME}のダメージ計算`,
+    title: SITE_NAME,
     description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
     locale: "ja_JP",

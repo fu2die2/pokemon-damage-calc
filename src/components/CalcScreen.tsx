@@ -446,7 +446,7 @@ function ResultCard({
             （{payload.defenderAbility || "特性なし"}
             {payload.defenderItem ? `／${payload.defenderItem}` : ""}・{defenderSpreadLabel}）
           </p>
-          <div className={`grid gap-4 ${lines.length > 1 ? "lg:grid-cols-2" : ""}`}>
+          <div className={`grid gap-3 ${lines.length > 1 ? "max-w-3xl sm:grid-cols-2" : "max-w-md"}`}>
             {lines.map((line, index) => (
               <DamageMeter key={`${line.label ?? "line"}-${index}`} line={line} hp={hp} />
             ))}
@@ -471,20 +471,20 @@ function DamageMeter({ line, hp }: { line: Line; hp: number }) {
   const summary = chance == null ? result.ko : `${result.ko}（${chance}%）`;
   return (
     <div className={`rounded-xl px-4 py-3 ${tone.panel}`}>
-      {line.label ? <div className="mb-1 text-xs font-medium text-slate-500">{line.label}</div> : null}
+      {line.label ? <div className={`mb-1 text-xs font-semibold ${tone.sub}`}>{line.label}</div> : null}
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <div className="text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
+          <div className={`text-3xl font-semibold tracking-tight tabular-nums ${tone.text}`}>
             {result.min}〜{result.max}
           </div>
-          <div className={`mt-0.5 text-sm font-medium tabular-nums ${tone.text}`}>
+          <div className={`mt-0.5 text-sm font-bold tabular-nums ${tone.sub}`}>
             {result.minPercent}%〜{result.maxPercent}%
           </div>
         </div>
         <div className="text-right">
           <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${tone.badge}`}>{result.ko}</span>
           {chance != null ? (
-            <p className="mt-1 text-sm font-semibold tabular-nums text-orange-700">1発で倒せる確率 {chance}%</p>
+            <p className="mt-1 text-sm font-semibold tabular-nums text-[#f6d5ea]">1発で倒せる確率 {chance}%</p>
           ) : null}
         </div>
       </div>
@@ -515,11 +515,11 @@ function DamageBar({
   const maxW = shown ? Math.min(100, Math.max(0, maxPercent)) : 0;
   return (
     <div className="mt-3">
-      <div className="mb-1 flex items-center justify-between text-[11px] text-slate-500">
+      <div className={`mb-1 flex items-center justify-between text-[11px] font-medium ${tone.sub}`}>
         <span>ダメージ</span>
         <span className="tabular-nums">HP {hp || "—"}</span>
       </div>
-      <div role="img" aria-label={label} className="relative h-7 overflow-hidden rounded-full bg-emerald-200 shadow-inner">
+      <div role="img" aria-label={label} className={`relative h-7 overflow-hidden rounded-full shadow-inner ${tone.track}`}>
         <div
           className={`absolute inset-y-0 left-0 ${tone.range} motion-safe:transition-[width] motion-safe:duration-500 motion-safe:ease-out`}
           style={{ width: `${maxW}%` }}
@@ -531,7 +531,7 @@ function DamageBar({
           style={{ width: `${minW}%` }}
         />
       </div>
-      <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500">
+      <div className={`mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-medium ${tone.sub}`}>
         <span className="inline-flex items-center gap-1">
           <span className={`size-2.5 rounded-sm ${tone.solid}`} />
           確定
@@ -541,7 +541,7 @@ function DamageBar({
           乱数の幅
         </span>
         <span className="inline-flex items-center gap-1">
-          <span className="size-2.5 rounded-sm bg-emerald-200" />
+          <span className={`size-2.5 rounded-sm ring-1 ring-[#9a45c8]/40 ${tone.track}`} />
           残りHP
         </span>
       </div>
@@ -549,28 +549,28 @@ function DamageBar({
   );
 }
 
-type KoTone = { panel: string; solid: string; range: string; text: string; badge: string };
+type KoTone = { panel: string; solid: string; range: string; track: string; text: string; sub: string; badge: string };
 
 function koTone(ko: string): KoTone {
   if (ko === "無効") {
-    return { panel: "bg-slate-50", solid: "bg-slate-300", range: "bg-slate-200", text: "text-slate-500", badge: "bg-slate-200 text-slate-600" };
+    return { panel: "bg-[#1a1524]", solid: "bg-[#8b74a8]", range: "bg-[#4a3d5c]", track: "bg-[#2a2238]", text: "text-[#f6f2fb]", sub: "text-[#d7c6e8]", badge: "bg-[#3a2a52] text-[#f6f2fb]" };
   }
   if (ko === "確定1発") {
-    return { panel: "bg-rose-50", solid: "bg-rose-500", range: "bg-rose-300", text: "text-rose-700", badge: "bg-rose-600 text-white" };
+    return { panel: "bg-[#9a45c8]", solid: "bg-[#f6f2fb]", range: "bg-[#f6f2fb]/55", track: "bg-[#6b2f8c]", text: "text-white", sub: "text-white", badge: "bg-[#f6f2fb] text-[#5c1d78]" };
   }
   if (ko.startsWith("乱数1")) {
-    return { panel: "bg-orange-50", solid: "bg-orange-500", range: "bg-orange-300", text: "text-orange-700", badge: "bg-orange-500 text-white" };
+    return { panel: "bg-[#c43b86]", solid: "bg-[#f6f2fb]", range: "bg-[#f6f2fb]/55", track: "bg-[#8a2458]", text: "text-white", sub: "text-white", badge: "bg-[#f6f2fb] text-[#7a2048]" };
   }
   if (ko.startsWith("確定2")) {
-    return { panel: "bg-amber-50", solid: "bg-amber-500", range: "bg-amber-300", text: "text-amber-800", badge: "bg-amber-500 text-white" };
+    return { panel: "bg-[#f3e8ff]", solid: "bg-[#9a45c8]", range: "bg-[#d8b4fe]", track: "bg-[#e4d4f5]", text: "text-[#1a1028]", sub: "text-[#3b2758]", badge: "bg-[#9a45c8] text-white" };
   }
   if (ko.startsWith("乱数2")) {
-    return { panel: "bg-yellow-50", solid: "bg-yellow-400", range: "bg-yellow-200", text: "text-yellow-800", badge: "bg-yellow-400 text-yellow-950" };
+    return { panel: "bg-[#f3e8ff]", solid: "bg-[#c43b86]", range: "bg-[#f0a8cc]", track: "bg-[#e4d4f5]", text: "text-[#1a1028]", sub: "text-[#3b2758]", badge: "bg-[#c43b86] text-white" };
   }
   if (ko.startsWith("確定3") || ko.startsWith("乱数3")) {
-    return { panel: "bg-emerald-50", solid: "bg-emerald-500", range: "bg-emerald-300", text: "text-emerald-800", badge: "bg-emerald-600 text-white" };
+    return { panel: "bg-[#efe6fb]", solid: "bg-[#7c3aed]", range: "bg-[#c4b5fd]", track: "bg-[#e4d8f2]", text: "text-[#1a1028]", sub: "text-[#3b2758]", badge: "bg-[#5b3a86] text-white" };
   }
-  return { panel: "bg-sky-50", solid: "bg-sky-500", range: "bg-sky-300", text: "text-sky-800", badge: "bg-sky-100 text-sky-800" };
+  return { panel: "bg-[#f7f3fc]", solid: "bg-[#9a45c8]", range: "bg-[#d8b4fe]", track: "bg-[#e4d8f2]", text: "text-[#1a1028]", sub: "text-[#3b2758]", badge: "bg-[#2a1844] text-white" };
 }
 
 function ohkoChance(rolls: number[], hp: number, ko: string) {
