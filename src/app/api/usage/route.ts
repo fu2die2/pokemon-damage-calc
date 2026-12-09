@@ -1,7 +1,7 @@
-import { itemUsageFromRows } from "@/lib/item-usage";
-import { moveUsageFromRows, type UsageRow } from "@/lib/move-usage";
-import { prisma } from "@/lib/prisma";
-import { showdownId } from "@/lib/showdown-id";
+import { itemUsageFromRows } from "@/lib/usage/items";
+import { moveUsageFromRows, type UsageRow } from "@/lib/usage/moves";
+import { prisma } from "@/lib/db/client";
+import { showdownId } from "@/lib/usage/showdown-id";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";

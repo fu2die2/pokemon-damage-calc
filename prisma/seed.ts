@@ -1,8 +1,8 @@
 import { PrismaClient } from "@prisma/client";
 import champions from "../src/data/champions-pokemon.json";
 import championsMoves from "../src/data/champions-moves.json";
-import { DAMAGE_ITEMS } from "../src/lib/item-effects";
-import { moveEffectFields } from "../src/lib/move-record";
+import { DAMAGE_ITEMS } from "../src/lib/effects/items";
+import { moveEffectFields } from "../src/lib/effects/record";
 
 const prisma = new PrismaClient();
 

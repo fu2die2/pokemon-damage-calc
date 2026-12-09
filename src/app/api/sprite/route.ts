@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { officialArtworkUrl, pokemonComArtworkUrl } from "@/lib/sprite";
+import { officialArtworkUrl, pokemonComArtworkUrl } from "@/lib/pokemon/sprite";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

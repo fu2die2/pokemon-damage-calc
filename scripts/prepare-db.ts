@@ -1,7 +1,7 @@
 import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
-import { isPreviewDeploy, resolveDirectDatabaseUrl } from "../src/lib/db-url";
+import { isPreviewDeploy, resolveDirectDatabaseUrl } from "../src/lib/db/url";
 
 function loadDotEnv() {
   if (!existsSync(".env")) return;

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { DexScreen } from "@/components/DexScreen";
+import { DexScreen } from "@/components/dex/DexScreen";
 import descriptions from "@/data/move-descriptions.json";
-import { getAbilityEffect } from "@/lib/ability-effects";
-import { prisma } from "@/lib/prisma";
-import { toPublicPokemon } from "@/lib/sprite";
+import { getAbilityEffect } from "@/lib/effects/abilities";
+import { prisma } from "@/lib/db/client";
+import { toPublicPokemon } from "@/lib/pokemon/sprite";
 
 const MOVE_TEXT = descriptions as Record<string, string>;
 

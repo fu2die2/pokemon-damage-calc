@@ -1,7 +1,7 @@
 import { PrismaClient } from "@prisma/client";
-import { resolveDatabaseUrl } from "../src/lib/db-url";
-import { HELD_ITEMS } from "../src/lib/held-items";
-import { DAMAGE_ITEMS } from "../src/lib/item-effects";
+import { resolveDatabaseUrl } from "../src/lib/db/url";
+import { HELD_ITEMS } from "../src/lib/pokemon/held-items";
+import { DAMAGE_ITEMS } from "../src/lib/effects/items";
 
 const prisma = new PrismaClient({ datasources: { db: { url: resolveDatabaseUrl() } } });
 

@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { moveEffectFields } from "../src/lib/move-record";
+import { moveEffectFields } from "../src/lib/effects/record";
 
 const prisma = new PrismaClient();
 

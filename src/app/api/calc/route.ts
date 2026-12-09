@@ -1,12 +1,12 @@
 import { calcDamageLines, resolveMoveType } from "@/lib/damage";
-import { hydrateAbilitiesFromDb, hydrateMoveEffectsFromDb } from "@/lib/hydrate-moves";
-import { calcAllStats } from "@/lib/stats";
-import { parseField } from "@/lib/field";
-import { findItemByName, findMoveByName, findPokemonByName, findSpreadByName } from "@/lib/lookup";
-import { convertSpreadToAp, MAX_AP, MAX_IVS, ZERO_EVS } from "@/lib/stats";
-import { STAT_KEYS, type Stats } from "@/lib/types";
-import { typeEffectiveness } from "@/lib/type-chart";
-import type { BattlePokemon } from "@/lib/types";
+import { hydrateAbilitiesFromDb, hydrateMoveEffectsFromDb } from "@/lib/effects/hydrate";
+import { calcAllStats } from "@/lib/stats/calc";
+import { parseField } from "@/lib/battle/field";
+import { findItemByName, findMoveByName, findPokemonByName, findSpreadByName } from "@/lib/pokemon/lookup";
+import { convertSpreadToAp, MAX_AP, MAX_IVS, ZERO_EVS } from "@/lib/stats/calc";
+import { STAT_KEYS, type Stats } from "@/lib/battle/types";
+import { typeEffectiveness } from "@/lib/battle/type-chart";
+import type { BattlePokemon } from "@/lib/battle/types";
 import { NextResponse } from "next/server";
 
 function ownedAbility(requested: string | undefined, owned: string[], fallback: string) {
