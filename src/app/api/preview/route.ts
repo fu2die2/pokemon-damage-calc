@@ -3,7 +3,8 @@ import { getAbilityEffect } from "@/lib/effects/abilities";
 import { hydrateAbilitiesFromDb, hydrateMoveEffectsFromDb } from "@/lib/effects/hydrate";
 import { findPokemonByName, matchPokemonNames, relatedMegas } from "@/lib/pokemon/lookup";
 import { fetchBattleUsage, topAbilityJa } from "@/lib/usage/moves";
-import { buildIncomingPreview, buildPreview } from "@/lib/preview/build";
+import { parseClientParty } from "@/lib/party/local";
+import { buildIncomingPreview, buildPreview, type MemberWithPokemon } from "@/lib/preview/build";
 import { prisma } from "@/lib/db/client";
 import { toPublicPokemon } from "@/lib/pokemon/sprite";
 import { NextResponse } from "next/server";
@@ -18,14 +19,8 @@ export async function POST(request: Request) {
     attackerIds?: string[];
     moveFields?: unknown;
     defenderAbilities?: unknown;
+    party?: unknown;
   };
-  const party = await prisma.party.findFirst({
-    include: { members: { include: { pokemon: true }, orderBy: { slot: "asc" } } },
-  });
-  if (!party || party.members.length === 0) {
-    return NextResponse.json({ error: "パーティが未登録です" }, { status: 400 });
-  }
-
   const names = body.names ?? [];
   const resolved = [];
   for (const name of names) {
@@ -41,9 +36,50 @@ export async function POST(request: Request) {
   }
 
   const attackerIds = Array.isArray(body.attackerIds) ? body.attackerIds.filter((id) => typeof id === "string") : null;
-  const attackers = attackerIds ? party.members.filter((m) => attackerIds.includes(m.id)) : party.members;
+  const clientParty = parseClientParty(body.party);
+  let attackers: MemberWithPokemon[];
+  if (clientParty) {
+    const rows = await prisma.pokemon.findMany({ where: { id: { in: clientParty.map((member) => member.pokemonId) } } });
+    const byId = new Map(rows.map((poke) => [poke.id, poke]));
+    const chosen = attackerIds ? clientParty.filter((member) => attackerIds.includes(member.id)) : clientParty;
+    attackers = chosen.flatMap((member) => {
+      const poke = byId.get(member.pokemonId);
+      if (!poke) return [];
+      return [{
+        id: member.id,
+        partyId: "",
+        slot: member.slot,
+        pokemonId: poke.id,
+        nickname: "",
+        item: member.item,
+        ability: member.ability,
+        nature: member.nature,
+        teraType: member.teraType,
+        hpEv: member.hpEv,
+        atkEv: member.atkEv,
+        defEv: member.defEv,
+        spaEv: member.spaEv,
+        spdEv: member.spdEv,
+        speEv: member.speEv,
+        ivs: 31,
+        moves: member.moves,
+        pokemon: poke,
+      }];
+    });
+  } else {
+    const party = await prisma.party.findFirst({
+      include: { members: { include: { pokemon: true }, orderBy: { slot: "asc" } } },
+    });
+    if (!party || party.members.length === 0) {
+      return NextResponse.json({ error: "パーティが未登録です" }, { status: 400 });
+    }
+    attackers = attackerIds ? party.members.filter((member) => attackerIds.includes(member.id)) : party.members;
+  }
   if (attackers.length === 0) {
-    return NextResponse.json({ error: "計算する自分のポケモンを選んでください" }, { status: 400 });
+    return NextResponse.json(
+      { error: clientParty && clientParty.length === 0 ? "パーティが未登録です" : "計算する自分のポケモンを選んでください" },
+      { status: 400 },
+    );
   }
 
   const moves = await prisma.move.findMany();

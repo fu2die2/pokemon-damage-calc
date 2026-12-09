@@ -1,24 +1,33 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MoveSelect } from "@/components/ui/MoveSelect";
 import { PokemonSprite } from "@/components/ui/PokemonSprite";
 import { SearchSelect } from "@/components/ui/SearchSelect";
 import { useSpeciesUsage } from "@/components/ui/use-move-usage";
 import { sortByMoveUsage } from "@/lib/usage/sort";
 import { MAX_AP, MAX_IVS, STAT_JA, STAT_SHORT, TOTAL_AP, calcAllStats, natureLabel, natureSpec, sortedNatures } from "@/lib/stats/calc";
-import { type Poke, type Move, type Item, type Nature, type Member, STAT_FIELDS, membersFromParty, megaCounterparts, apTotal } from "./model";
+import { ensureLocalParty, writeStoredParty } from "@/lib/party/local";
+import { type Poke, type Move, type Item, type Nature, type Member, STAT_FIELDS, membersFromParty, megaCounterparts, apTotal, hydrateStored } from "./model";
 
 export function PartyScreen({
   catalog,
-  party,
 }: {
   catalog: { pokemon: Poke[]; moves: Move[]; items: Item[]; natures: Nature[] };
-  party: { members: Member[] } | null;
 }) {
   const { pokemon, moves, items } = catalog;
   const natures = sortedNatures();
-  const [members, setMembers] = useState<Member[]>(() => membersFromParty(party));
+  const [members, setMembers] = useState<Member[]>(() => membersFromParty(null));
   const [status, setStatus] = useState("");
+
+  useEffect(() => {
+    let cancel = false;
+    void ensureLocalParty().then((stored) => {
+      if (!cancel) setMembers(hydrateStored(stored, pokemon));
+    });
+    return () => {
+      cancel = true;
+    };
+  }, []);
 
   function update(slot: number, patch: Partial<Member>) {
     setMembers((prev) => prev.map((m) => (m.slot === slot ? { ...m, ...patch } : m)));
@@ -44,34 +53,14 @@ export function PartyScreen({
     });
   }
 
-  async function save() {
-    setStatus("保存中…");
+  function save() {
     try {
-      const res = await fetch("/api/party", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          members: members
-            .filter((m) => m.pokemonId)
-            .map((m) => ({
-              slot: m.slot,
-              pokemonId: m.pokemonId,
-              item: m.item,
-              ability: m.ability,
-              nature: m.nature,
-              teraType: m.teraType,
-              hpEv: m.hpEv,
-              atkEv: m.atkEv,
-              defEv: m.defEv,
-              spaEv: m.spaEv,
-              spdEv: m.spdEv,
-              speEv: m.speEv,
-              moves: m.moves.filter(Boolean),
-            })),
-        }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
-      setStatus(res.ok ? "保存しました" : (data.error ?? "保存に失敗しました"));
+      writeStoredParty(members.filter((m) => m.pokemonId).map((m) => ({
+        ...m,
+        moves: m.moves.filter(Boolean),
+        pokemon: pokemon.find((poke) => poke.id === m.pokemonId) ?? m.pokemon,
+      })));
+      setStatus("このブラウザに保存しました");
     } catch {
       setStatus("保存に失敗しました");
     }
@@ -85,10 +74,10 @@ export function PartyScreen({
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-slate-950">自分のパーティ</h1>
           <p className="mt-1 max-w-3xl text-sm leading-relaxed text-slate-600">
-            チャンピオンズの能力ポイントは1項目32・合計66。Lv.50・個体値31固定で実数値を出します。メガシンカできるポケモンは、同じ能力のままシンカ前か後を下に追加できます。
+            チャンピオンズの能力ポイントは1項目32・合計66。Lv.50・個体値31固定で実数値を出します。保存先はこのブラウザだけで、他の人の更新では上書きされません。メガシンカできるポケモンは、同じ能力のままシンカ前か後を下に追加できます。
           </p>
         </div>
-        <button type="button" onClick={() => void save()} className="shrink-0 whitespace-nowrap rounded-full bg-violet-600 px-5 py-2 text-sm font-medium text-white">
+        <button type="button" onClick={save} className="shrink-0 whitespace-nowrap rounded-full bg-violet-600 px-5 py-2 text-sm font-medium text-white">
           保存
         </button>
       </div>

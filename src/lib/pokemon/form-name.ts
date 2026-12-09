@@ -1,10 +1,21 @@
 /** PokeAPI の種族名にフォルムを付けて、計算・検索で一意にする。 */
 
+function formTag(slug: string) {
+  if (slug.includes("curly")) return "そったすがた";
+  if (slug.includes("droopy")) return "たれたすがた";
+  if (slug.includes("stretchy")) return "のびたすがた";
+  return "";
+}
+
 export function championsDisplayName(slug: string, speciesJa: string) {
   if (slug.endsWith("-mega-x")) return `メガ${speciesJa}X`;
   if (slug.endsWith("-mega-y")) return `メガ${speciesJa}Y`;
   if (slug.endsWith("-mega-z")) return `メガ${speciesJa}Z`;
-  if (slug.includes("-mega")) return `メガ${speciesJa}`;
+  if (slug.includes("-mega")) {
+    const tag = formTag(slug);
+    return tag ? `メガ${speciesJa}（${tag}）` : `メガ${speciesJa}`;
+  }
+  if (slug.includes("battle-bond")) return `${speciesJa}（きずなへんげ）`;
   if (slug.includes("-alola")) return `${speciesJa}（アローラ）`;
   if (slug.includes("-hisui")) return `${speciesJa}（ヒスイ）`;
   if (slug.includes("-galar")) return `${speciesJa}（ガラル）`;

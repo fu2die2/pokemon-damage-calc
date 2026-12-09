@@ -6,6 +6,7 @@ import { useSpeciesUsage } from "@/components/ui/use-move-usage";
 import { DEFAULT_FIELD, type FieldState } from "@/lib/battle/field";
 import { ATTACK_SHORTCUTS, BODY_PRESS_SHORTCUTS, DEFENSE_SHORTCUTS } from "@/lib/stats/shortcuts";
 import { sortByMoveUsage } from "@/lib/usage/sort";
+import { ensureLocalParty, readStoredParty, subscribeStoredParty, toCalcPicks } from "@/lib/party/local";
 import { naturesForSide } from "@/lib/stats/calc";
 import type { StatKey, Stats } from "@/lib/battle/types";
 import { type PokemonOption, type MoveOption, type PartyPick, type SpreadOption, type ItemOption, EMPTY_POINTS, ZERO_STAGES, CALC_FILL_KEY, type CalcFill, type CalcPayload } from "./model";
@@ -16,12 +17,16 @@ export type { CalcFill } from "./model";
 
 export function CalcScreen({
   catalog,
-  party,
 }: {
   catalog: { pokemon: PokemonOption[]; moves: MoveOption[]; spreads: SpreadOption[]; items: ItemOption[] };
-  party: PartyPick[];
 }) {
   const { pokemon, moves, items } = catalog;
+  const [party, setParty] = useState<PartyPick[]>([]);
+  useEffect(() => {
+    const apply = (members: Parameters<typeof toCalcPicks>[0]) => setParty(toCalcPicks(members, pokemon));
+    void ensureLocalParty().then(apply);
+    return subscribeStoredParty(() => apply(readStoredParty() ?? []));
+  }, [pokemon]);
   const defenderNatures = naturesForSide(["def", "spd"]);
   const [attacker, setAttacker] = useState("");
   const [defender, setDefender] = useState("");

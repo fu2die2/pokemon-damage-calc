@@ -72,6 +72,7 @@ export const FORM_SUFFIXES = [
   "-eternal",
   "-blade",
   "-shield",
+  "-battle-bond",
   "-curly",
   "-droopy",
   "-stretchy",
@@ -106,8 +107,9 @@ export function dexLabel(dexNo: number) {
 }
 
 export function familyKey(slug: string) {
-  const suffix = FORM_SUFFIXES.find((item) => slug.endsWith(item));
-  return suffix ? slug.slice(0, -suffix.length) : slug;
+  const rest = slug.replace(/-mega(?:-[xyz])?$/, "");
+  const suffix = FORM_SUFFIXES.find((item) => !item.startsWith("-mega") && rest.endsWith(item));
+  return suffix ? rest.slice(0, -suffix.length) : rest;
 }
 
 export function formRank(poke: Poke, family: string) {
@@ -121,13 +123,13 @@ export function formRank(poke: Poke, family: string) {
 }
 
 export function formLabel(poke: Poke, family: string) {
-  if (poke.slug === family) return "通常";
+  const paren = poke.nameJa.match(/（(.+)）$/)?.[1];
   if (poke.slug.endsWith("-mega-x")) return "メガX";
   if (poke.slug.endsWith("-mega-y")) return "メガY";
   if (poke.slug.endsWith("-mega-z")) return "メガZ";
-  if (poke.slug.endsWith("-mega")) return "メガ";
-  const paren = poke.nameJa.match(/（(.+)）$/);
-  if (paren) return paren[1];
+  if (poke.slug.endsWith("-mega")) return paren ? `メガ（${paren}）` : "メガ";
+  if (poke.slug === family) return "通常";
+  if (paren) return paren;
   if (family === "rotom") return poke.nameJa.replace(/ロトム$/, "");
   return poke.nameJa;
 }

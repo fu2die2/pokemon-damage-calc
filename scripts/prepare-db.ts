@@ -46,9 +46,12 @@ async function main() {
   const prisma = new PrismaClient({ datasources: { db: { url } } });
   try {
     const count = await prisma.pokemon.count();
-    if (count > 0) return;
-    console.log("図鑑が空なので初期データを投入します");
-    execSync("npx tsx prisma/seed.ts", { stdio: "inherit", env: process.env });
+    if (count === 0) {
+      console.log("図鑑が空なので初期データを投入します");
+      execSync("npx tsx prisma/seed.ts", { stdio: "inherit", env: process.env });
+      return;
+    }
+    execSync("npx tsx scripts/sync-pokemon.ts", { stdio: "inherit", env: process.env });
   } finally {
     await prisma.$disconnect();
   }

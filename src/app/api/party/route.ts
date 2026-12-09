@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/db/client";
 import { NextResponse } from "next/server";
 
+// 画面の保存先はブラウザのローカルストレージ。アカウント機能までこのAPIは残す。
+
 function clampAp(value: number) {
   if (!Number.isFinite(value) || value <= 0) return 0;
   if (value <= 32) return Math.floor(value);
