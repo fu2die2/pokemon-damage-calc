@@ -7,14 +7,12 @@ import { useSpeciesUsage } from "@/components/ui/use-move-usage";
 import { sortByMoveUsage } from "@/lib/usage/sort";
 import { MAX_AP, MAX_IVS, STAT_JA, STAT_SHORT, TOTAL_AP, calcAllStats, natureLabel, natureSpec, sortedNatures } from "@/lib/stats/calc";
 import { ensureLocalParty, writeStoredParty } from "@/lib/party/local";
+import { CatalogStatus, useCatalogData } from "@/lib/query/catalog";
 import { usePartySession } from "@/lib/session/context";
-import { type Poke, type Move, type Item, type Nature, type Member, STAT_FIELDS, megaCounterparts, apTotal, hydrateStored } from "./model";
+import { type Poke, type Member, STAT_FIELDS, megaCounterparts, apTotal, hydrateStored } from "./model";
 
-export function PartyScreen({
-  catalog,
-}: {
-  catalog: { pokemon: Poke[]; moves: Move[]; items: Item[]; natures: Nature[] };
-}) {
+export function PartyScreen() {
+  const catalog = useCatalogData();
   const { pokemon, moves, items } = catalog;
   const natures = sortedNatures();
   const { members, hydrated, setPartyMembers, updateParty } = usePartySession();
@@ -22,7 +20,7 @@ export function PartyScreen({
   const [status, setStatus] = useState("");
 
   useEffect(() => {
-    if (hydrated) return;
+    if (!catalog.data || hydrated) return;
     let cancel = false;
     void ensureLocalParty().then((stored) => {
       if (cancel) return;
@@ -31,7 +29,7 @@ export function PartyScreen({
     return () => {
       cancel = true;
     };
-  }, [hydrated, pokemon, updateParty]);
+  }, [catalog.data, hydrated, pokemon, updateParty]);
 
   function update(slot: number, patch: Partial<Member>) {
     setMembers((prev) => prev.map((m) => (m.slot === slot ? { ...m, ...patch } : m)));
@@ -71,6 +69,8 @@ export function PartyScreen({
   }
 
   const usageBySlug = useSpeciesUsage(members.map((member) => pokemon.find((entry) => entry.id === member.pokemonId)?.slug ?? ""));
+
+  if (!catalog.data) return <CatalogStatus pending={!catalog.isError} error={catalog.isError} />;
 
   return (
     <div className="mx-auto max-w-5xl space-y-4">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppShell } from "@/components/shell/AppShell";
+import { QueryProvider } from "@/lib/query/provider";
 import { SessionProvider } from "@/lib/session/context";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import "./globals.css";
@@ -50,9 +51,11 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full font-sans text-slate-900">
-        <SessionProvider>
-          <AppShell>{children}</AppShell>
-        </SessionProvider>
+        <QueryProvider>
+          <SessionProvider>
+            <AppShell>{children}</AppShell>
+          </SessionProvider>
+        </QueryProvider>
       </body>
     </html>
   );

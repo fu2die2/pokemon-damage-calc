@@ -7,28 +7,27 @@ import { DEFAULT_FIELD, type FieldState } from "@/lib/battle/field";
 import { ATTACK_SHORTCUTS, BODY_PRESS_SHORTCUTS, DEFENSE_SHORTCUTS } from "@/lib/stats/shortcuts";
 import { sortByMoveUsage } from "@/lib/usage/sort";
 import { ensureLocalParty, readStoredParty, subscribeStoredParty, toCalcPicks } from "@/lib/party/local";
+import { CatalogStatus, useCatalogData } from "@/lib/query/catalog";
 import { isCurrentCalc, nextCalcRequest } from "@/lib/session/calc";
 import { useCalcSession } from "@/lib/session/context";
 import { naturesForSide } from "@/lib/stats/calc";
 import type { StatKey, Stats } from "@/lib/battle/types";
-import { type PokemonOption, type MoveOption, type PartyPick, type SpreadOption, type ItemOption, EMPTY_POINTS, ZERO_STAGES, CALC_FILL_KEY, type CalcFill, type CalcPayload } from "./model";
+import { type PartyPick, EMPTY_POINTS, ZERO_STAGES, CALC_FILL_KEY, type CalcFill, type CalcPayload } from "./model";
 import { attackingMoves, itemsForSide, withItemUsage, slideStage, slidePoint, pointLabel } from "./helpers";
 import { ResultCard } from "./ResultPanel";
 import { SideCard, Field } from "./SideCard";
 export type { CalcFill } from "./model";
 
-export function CalcScreen({
-  catalog,
-}: {
-  catalog: { pokemon: PokemonOption[]; moves: MoveOption[]; spreads: SpreadOption[]; items: ItemOption[] };
-}) {
+export function CalcScreen() {
+  const catalog = useCatalogData();
   const { pokemon, moves, items } = catalog;
   const [party, setParty] = useState<PartyPick[]>([]);
   useEffect(() => {
+    if (!catalog.data) return;
     const apply = (members: Parameters<typeof toCalcPicks>[0]) => setParty(toCalcPicks(members, pokemon));
     void ensureLocalParty().then(apply);
     return subscribeStoredParty(() => apply(readStoredParty() ?? []));
-  }, [pokemon]);
+  }, [catalog.data, pokemon]);
   const defenderNatures = naturesForSide(["def", "spd"]);
   const {
     attacker,
@@ -248,6 +247,8 @@ export function CalcScreen({
   }
 
   const lines = payload?.lines?.length ? payload.lines : payload?.result ? [{ result: payload.result }] : [];
+
+  if (!catalog.data) return <CatalogStatus pending={!catalog.isError} error={catalog.isError} />;
 
   return (
     <div className="mx-auto max-w-5xl space-y-4">

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AdSlot } from "@/components/shell/AdSlot";
 import { MasterBall } from "@/components/shell/MasterBall";
 import { VoiceBar } from "@/components/voice/VoiceBar";
+import { useCatalog } from "@/lib/query/catalog";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
 const NAV = [
@@ -15,6 +16,7 @@ const NAV = [
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  useCatalog();
   const pathname = usePathname();
   return (
     <div className="flex h-full flex-col overflow-hidden">

@@ -2,15 +2,13 @@
 import { Fragment, useMemo } from "react";
 import { PokemonSprite } from "@/components/ui/PokemonSprite";
 import { TypeIcon } from "@/components/ui/TypeIcon";
+import { CatalogStatus, useCatalogData } from "@/lib/query/catalog";
 import { useDexSession } from "@/lib/session/context";
 import { hira } from "@/lib/voice/kana";
-import { type Poke, type Ability, type Move, STATS, CATEGORIES, type CategoryId, categoryLabel, categoryRank, dexLabel, familyKey, formRank, formLabel, barWidth, bestMatch, powerText, accuracyText } from "./model";
+import { type Poke, STATS, CATEGORIES, type CategoryId, categoryLabel, categoryRank, dexLabel, familyKey, formRank, formLabel, barWidth, bestMatch, powerText, accuracyText } from "./model";
 
-export function DexScreen({
-  catalog,
-}: {
-  catalog: { pokemon: Poke[]; abilities: Ability[]; moves: Move[] };
-}) {
+export function DexScreen() {
+  const catalog = useCatalogData();
   const { pokemon, abilities, moves } = catalog;
   const { q, pinned, moveQ, category, setDex, updateDex } = useDexSession();
   const setMoveQ = (value: string) => setDex("moveQ", value);
@@ -73,6 +71,8 @@ export function DexScreen({
   function switchForm(next: string) {
     setDex("pinned", next);
   }
+
+  if (!catalog.data) return <CatalogStatus pending={!catalog.isError} error={catalog.isError} />;
 
   return (
     <div className="mx-auto flex h-full min-h-0 max-w-6xl flex-col">
