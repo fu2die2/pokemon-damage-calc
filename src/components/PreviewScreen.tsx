@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PokemonSprite } from "@/components/PokemonSprite";
 import { TypeIcon } from "@/components/TypeIcon";
 import { DEFAULT_FIELD, type FieldState } from "@/lib/field";
-import { defensiveAbilityChoices } from "@/lib/ability-effects";
+import { defensiveAbilityChoices, getAbilityEffect } from "@/lib/ability-effects";
 import { getMoveEffect } from "@/lib/move-effects";
 import { clearSituation, moveFieldKey, moveSituations, situationActive, type MoveSituation } from "@/lib/move-situations";
 import { type AttackerBlock, type CompactResult, type DefenderBlock, type MoveSpreadRow, type PokeFace } from "@/lib/preview-types";
@@ -20,11 +20,25 @@ type PartyMember = {
 };
 
 const SPREADS = ["無振り", "H振り", "HB特化", "HD特化"] as const;
+
+function spreadLabels(side: "ours" | "foe", move?: { name?: string; category?: string }) {
+  if (side === "ours") return SPREADS;
+  if (move?.name && getMoveEffect(move.name).offensiveStat === "def") return ["無振り", "B特化"] as const;
+  return move?.category === "physical" ? (["無振り", "A特化"] as const) : (["無振り", "C特化"] as const);
+}
 const ATTACKER_PEEK = 72;
 
 function legacyLines(move: MoveSpreadRow): MoveSpreadRow["lines"] {
   const legacy = move as unknown as { bySpread?: MoveSpreadRow["lines"][number]["bySpread"] };
   return legacy.bySpread ? [{ bySpread: legacy.bySpread }] : [];
+}
+
+function splitStoredPreview(results: unknown): { summary: DefenderBlock[]; incoming: DefenderBlock[] } {
+  if (results && typeof results === "object" && !Array.isArray(results) && "summary" in results) {
+    const wrapped = results as { summary?: unknown; incoming?: unknown };
+    return { summary: asPreview(wrapped.summary), incoming: asPreview(wrapped.incoming) };
+  }
+  return { summary: asPreview(results), incoming: [] };
 }
 
 function asPreview(results: unknown): DefenderBlock[] {
@@ -81,6 +95,8 @@ export function PreviewScreen() {
   defenderAbilitiesRef.current = defenderAbilities;
   const [opponents, setOpponents] = useState<Opponent[]>([]);
   const [summary, setSummary] = useState<DefenderBlock[]>([]);
+  const [incoming, setIncoming] = useState<DefenderBlock[]>([]);
+  const [side, setSide] = useState<"ours" | "foe">("ours");
   const [party, setParty] = useState<PartyMember[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [activeOpponent, setActiveOpponent] = useState("");
@@ -99,9 +115,11 @@ export function PreviewScreen() {
       .then((r) => r.json())
       .then((job) => {
         if (!job || job.error) return;
-        const next = asPreview(job.results);
+        const stored = splitStoredPreview(job.results);
+        const next = stored.summary;
         if (next.length === 0) return;
         setSummary(next);
+        setIncoming(stored.incoming);
         setMoveFields(collectMoveFields(next));
         setDefenderAbilities(collectDefenderAbilities(next));
         const faces = asOpponents(job.opponents, next);
@@ -170,6 +188,7 @@ export function PreviewScreen() {
       const next = asPreview(data.summary);
       const faces = asOpponents(data.opponents, next);
       setSummary(next);
+      setIncoming(asPreview(data.incoming));
       setOpponents(faces);
       setActiveOpponent((current) => (faces.some((o) => o.nameJa === current) ? current : faces[0]?.nameJa || ""));
     } finally {
@@ -193,8 +212,8 @@ export function PreviewScreen() {
 
   function toggleDefenderAbility(opponentName: string, abilityName: string) {
     const prev = defenderAbilitiesRef.current;
-    const speciesDefault = summary.find((block) => block.nameJa === opponentName)?.abilities?.[0] ?? "";
-    const effective = prev[opponentName] ?? speciesDefault;
+    const block = [...summary, ...incoming].find((entry) => entry.nameJa === opponentName);
+    const effective = block ? selectedDefenderAbility(block, prev) : "";
     const next = { ...prev };
     next[opponentName] = effective === abilityName ? "" : abilityName;
     defenderAbilitiesRef.current = next;
@@ -207,7 +226,11 @@ export function PreviewScreen() {
   }
 
   const selectedNames = new Set(party.filter((m) => selectedIds.includes(m.id)).map((m) => m.pokemon.nameJa));
-  const activeBlock = summary.find((block) => block.nameJa === activeOpponent) ?? null;
+  const oursBlock = summary.find((block) => block.nameJa === activeOpponent) ?? null;
+  const foeBlock = incoming.find((block) => block.nameJa === activeOpponent) ?? null;
+  const headerBlock = oursBlock ?? foeBlock;
+  const abilityBlock = side === "foe" ? (foeBlock ?? headerBlock) : headerBlock;
+  const activeBlock = side === "foe" ? foeBlock : oursBlock;
   const visibleAttackers =
     selectedNames.size === 0 ? [] : (activeBlock?.attackers ?? []).filter((atk) => selectedNames.has(atk.nameJa));
   const attackerKey = visibleAttackers.map((atk) => `${atk.nameJa}:${atk.moves.length}`).join("|");
@@ -232,14 +255,14 @@ export function PreviewScreen() {
     const observer = new ResizeObserver(measure);
     observer.observe(root);
     return () => observer.disconnect();
-  }, [attackerKey, activeOpponent]);
+  }, [attackerKey, activeOpponent, side]);
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-950">選出プレ計算</h1>
         <p className="mt-1 text-sm text-slate-600">
-          自分のパーティから計算するポケモンを選び、相手をクリックするとその1体へのダメージだけ表示します。技の下のボタンで天候・やけど・壁などを、相手カードのボタンで防御特性を選ぶと再計算します。
+          自分のパーティから計算するポケモンを選び、相手をクリックするとその1体だけ表示します。「相手の攻撃」では、使用率トップ5の攻撃技を無振りとA特化・C特化（ボディプレスはB特化）で自分の登録ステータスに当てます。特性は採用率1位です。
         </p>
       </header>
 
@@ -344,61 +367,98 @@ export function PreviewScreen() {
         </div>
       ) : null}
 
-      {activeBlock ? (
-        <section key={activeBlock.nameJa} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      {headerBlock ? (
+        <section key={headerBlock.nameJa} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
           <div>
             <div>
               <header className="flex items-start gap-3 border-b border-slate-100 bg-slate-50 px-3 py-3 sm:gap-4 sm:px-4">
-                <PokemonSprite src={activeBlock.imageUrl} fallbackSrc={activeBlock.pokemonComUrl} dexNo={activeBlock.dexNo} name={activeBlock.nameJa} size={72} />
+                <PokemonSprite src={headerBlock.imageUrl} fallbackSrc={headerBlock.pokemonComUrl} dexNo={headerBlock.dexNo} name={headerBlock.nameJa} size={72} />
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs tracking-widest text-slate-400">VS</p>
-                  <h2 className="text-lg font-semibold">{activeBlock.nameJa}</h2>
+                  <p className="text-xs tracking-widest text-slate-400">{side === "foe" ? "攻撃" : "VS"}</p>
+                  <h2 className="text-lg font-semibold">{headerBlock.nameJa}</h2>
                   <div className="mt-1 flex gap-1">
-                    {(activeBlock.types ?? []).map((t) => (
+                    {(headerBlock.types ?? []).map((t) => (
                       <TypeIcon key={t} type={t} className="h-5" />
                     ))}
                   </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      aria-pressed={side === "ours"}
+                      onClick={() => setSide("ours")}
+                      className={`rounded-full px-3 py-1 text-xs font-medium ${side === "ours" ? "bg-violet-600 text-white" : "border border-slate-200 bg-white text-slate-700"}`}
+                    >
+                      自分の攻撃
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={side === "foe"}
+                      onClick={() => setSide("foe")}
+                      className={`rounded-full px-3 py-1 text-xs font-medium ${side === "foe" ? "bg-rose-600 text-white" : "border border-slate-200 bg-white text-slate-700"}`}
+                    >
+                      相手の攻撃
+                    </button>
+                  </div>
+                  <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+                    {side === "ours"
+                      ? "列は相手の無振り・H振り・HB特化・HD特化です。"
+                      : "使用率トップ5の攻撃技です。列は無振りと、物理ならA特化、特殊ならC特化、ボディプレスはB特化です。特性は採用率1位で、受ける側は自分の登録ステータスです。"}
+                  </p>
                   <DefenderAbilityBar
-                    owned={activeBlock.abilities ?? []}
-                    selected={selectedDefenderAbility(activeBlock, defenderAbilities)}
+                    label={side === "foe" ? "特性" : "防御特性"}
+                    owned={abilityBlock?.abilities ?? []}
+                    mode={side === "foe" ? "all" : "defense"}
+                    selected={abilityBlock ? selectedDefenderAbility(abilityBlock, defenderAbilities) : ""}
                     disabled={loading}
-                    onToggle={(name) => toggleDefenderAbility(activeBlock.nameJa, name)}
+                    onToggle={(name) => abilityBlock && toggleDefenderAbility(abilityBlock.nameJa, name)}
                   />
                 </div>
               </header>
             </div>
           </div>
           <div ref={bodyRef} className="overflow-x-hidden overflow-y-auto bg-white" style={bodyHeight ? { maxHeight: bodyHeight } : undefined}>
-            {visibleAttackers.length === 0 ? (
+            {side === "foe" && !foeBlock ? (
+              <p className="px-3 py-6 text-sm text-slate-400">相手からの攻撃は、プレ計算を実行すると表示されます。</p>
+            ) : null}
+            {activeBlock && visibleAttackers.length === 0 ? (
               <p className="px-3 py-6 text-sm text-slate-400">自分のポケモンを選んでプレ計算してください。</p>
             ) : null}
-            {visibleAttackers.map((atk) => (
+            {visibleAttackers.map((atk) => {
+              const situationAttacker = side === "foe" ? foeSituationAttacker(foeBlock ?? headerBlock) : atk;
+              const fieldOwner = side === "foe" ? headerBlock.nameJa : atk.nameJa;
+              return (
               <article key={atk.nameJa} data-attacker-start="" className="border-t border-slate-100">
                 <div className="px-3 py-3">
                   <AttackerCell poke={atk} item={atk.item} ability={atk.ability} />
                 </div>
                 {(atk.moves ?? []).length === 0 ? (
-                  <p className="px-3 pb-3 text-xs text-slate-400">攻撃技が登録されていません</p>
+                  <p className="px-3 pb-3 text-xs text-slate-400">
+                    {side === "foe" ? "攻撃技が見つかりません" : "攻撃技が登録されていません"}
+                  </p>
                 ) : (
                   (atk.moves ?? []).map((mv) => {
                     const lines = mv.lines?.length ? mv.lines : [];
+                    const labels = spreadLabels(side, mv);
                     return (
                       <div key={mv.name} className="border-t border-slate-100 px-3 py-3">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <TypeIcon type={mv.type} className="h-4" />
                           <span className="font-medium">{mv.name}</span>
+                          {typeof mv.usage === "number" ? (
+                            <span className="text-[11px] text-slate-400">{mv.usage.toFixed(1)}%</span>
+                          ) : null}
                           <TypeMultHint mult={mv.typeMult} />
                         </div>
                         <MoveSituationBar
                           move={mv}
-                          attacker={atk}
-                          field={{ ...DEFAULT_FIELD, ...moveFields[moveFieldKey(atk.nameJa, mv.name)] }}
+                          attacker={situationAttacker}
+                          field={{ ...DEFAULT_FIELD, ...moveFields[moveFieldKey(fieldOwner, mv.name)] }}
                           disabled={loading}
-                          onToggle={(choice) => toggleSituation(atk.nameJa, mv.name, choice)}
+                          onToggle={(choice) => toggleSituation(fieldOwner, mv.name, choice)}
                         />
                         {lines.map((line, li) => (
-                          <div key={line.label ?? li} className="mt-3 grid grid-cols-2 gap-2 xl:grid-cols-4">
-                            {SPREADS.map((s) => (
+                          <div key={line.label ?? li} className={`mt-3 grid gap-2 ${labels.length > 2 ? "grid-cols-2 xl:grid-cols-4" : "grid-cols-2"}`}>
+                            {labels.map((s) => (
                               <div key={s} className="min-w-0">
                                 <p className="mb-1 text-[11px] font-medium text-slate-400">{s}</p>
                                 <DamageCell result={line.bySpread?.[s]} typeMult={mv.typeMult} label={line.label} />
@@ -411,7 +471,8 @@ export function PreviewScreen() {
                   })
                 )}
               </article>
-            ))}
+              );
+            })}
           </div>
         </section>
       ) : null}
@@ -439,9 +500,12 @@ function AttackerCell({ poke, item, ability }: { poke: PokeFace; item: string; a
 
 function selectedDefenderAbility(block: DefenderBlock, picked: Record<string, string>) {
   const owned = block.abilities ?? [];
-  const choice = picked[block.nameJa];
-  if (choice === "") return "";
-  if (choice && owned.includes(choice)) return choice;
+  if (Object.prototype.hasOwnProperty.call(picked, block.nameJa)) {
+    const choice = picked[block.nameJa];
+    if (choice === "") return "";
+    if (owned.includes(choice)) return choice;
+  }
+  if (block.ability && owned.includes(block.ability)) return block.ability;
   return owned[0] ?? "";
 }
 
@@ -456,22 +520,42 @@ function collectDefenderAbilities(blocks: DefenderBlock[]) {
   return out;
 }
 
+function foeSituationAttacker(block: DefenderBlock): AttackerBlock {
+  return {
+    nameJa: block.nameJa,
+    types: block.types ?? [],
+    dexNo: block.dexNo,
+    imageUrl: block.imageUrl,
+    pokemonComUrl: block.pokemonComUrl,
+    item: "",
+    ability: block.ability,
+    moves: [],
+  };
+}
+
 function DefenderAbilityBar({
   owned,
   selected,
   disabled,
   onToggle,
+  label,
+  mode = "defense",
 }: {
   owned: string[];
   selected: string;
   disabled: boolean;
   onToggle: (name: string) => void;
+  label: string;
+  mode?: "defense" | "all";
 }) {
-  const choices = defensiveAbilityChoices(owned);
+  const choices =
+    mode === "all"
+      ? owned.map((name) => ({ name, effectJa: getAbilityEffect(name).effectJa }))
+      : defensiveAbilityChoices(owned);
   if (choices.length === 0) return null;
   return (
     <div className="mt-2 flex flex-wrap items-center gap-1">
-      <span className="mr-1 text-[10px] text-slate-400">防御特性</span>
+      <span className="mr-1 text-[10px] text-slate-400">{label}</span>
       {choices.map((choice) => {
         const on = selected === choice.name;
         return (

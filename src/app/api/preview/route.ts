@@ -2,7 +2,8 @@ import { parseField, parseMoveFields } from "@/lib/field";
 import { getAbilityEffect } from "@/lib/ability-effects";
 import { hydrateAbilitiesFromDb, hydrateMoveEffectsFromDb } from "@/lib/hydrate-moves";
 import { findPokemonByName, matchPokemonNames, relatedMegas } from "@/lib/lookup";
-import { buildPreview } from "@/lib/precalc";
+import { fetchBattleUsage, topAbilityJa } from "@/lib/move-usage";
+import { buildIncomingPreview, buildPreview } from "@/lib/precalc";
 import { prisma } from "@/lib/prisma";
 import { toPublicPokemon } from "@/lib/sprite";
 import { NextResponse } from "next/server";
@@ -45,16 +46,30 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "計算する自分のポケモンを選んでください" }, { status: 400 });
   }
 
-  const [spreads, moves] = await Promise.all([prisma.evSpread.findMany(), prisma.move.findMany()]);
+  const moves = await prisma.move.findMany();
   const moveIndex = new Map(moves.map((m) => [m.nameJa, m]));
-  const summary = buildPreview(
+  const field = parseField(body.field);
+  const moveFields = parseMoveFields(body.moveFields);
+  const defenderAbilities = parseDefenderAbilities(body.defenderAbilities);
+  const usageEntries = await Promise.all(
+    opponents.map(async (opp) => {
+      const usage = await fetchBattleUsage(opp.slug);
+      const ability = await topAbilityJa(opp.slug, opp.abilities, usage.abilities);
+      return [opp.nameJa, usage.moves, ability] as const;
+    }),
+  );
+  const usageByName = Object.fromEntries(usageEntries.map(([name, moves]) => [name, moves]));
+  const usageAbilities = Object.fromEntries(usageEntries.map(([name, , ability]) => [name, ability]));
+  const summary = buildPreview(attackers, opponents, moveIndex, field, moveFields, defenderAbilities);
+  const incoming = buildIncomingPreview(
     attackers,
     opponents,
-    spreads,
     moveIndex,
-    parseField(body.field),
-    parseMoveFields(body.moveFields),
-    parseDefenderAbilities(body.defenderAbilities),
+    usageByName,
+    field,
+    moveFields,
+    defenderAbilities,
+    usageAbilities,
   );
 
   const publicOpponents = opponents.map(toPublicPokemon);
@@ -62,7 +77,7 @@ export async function POST(request: Request) {
     data: {
       imageNote: body.text ?? names.join("、"),
       opponents: publicOpponents,
-      results: summary,
+      results: { summary, incoming },
     },
   });
 
@@ -70,6 +85,7 @@ export async function POST(request: Request) {
     jobId: job.id,
     opponents: publicOpponents,
     summary,
+    incoming,
   });
 }
 

@@ -39,6 +39,30 @@ export const DEFENSE_SHORTCUTS: PointShortcut[] = [
   { label: "無振り", stats: [], specialize: false, zero: ZERO_ALL },
 ];
 
+/** 単発計算の HB特化 / HD特化 と同じ。H32 と上げる方32、もう一方は0。 */
+export const HB_TOKKA: PointShortcut = {
+  label: "HB特化",
+  stats: ["hp", "def"],
+  specialize: true,
+  natureStat: "def",
+  zero: ["spd"],
+};
+export const HD_TOKKA: PointShortcut = {
+  label: "HD特化",
+  stats: ["hp", "spd"],
+  specialize: true,
+  natureStat: "spd",
+  zero: ["def"],
+};
+
+const ZERO_POINTS: Stats = { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 };
+
+/** 単発計算のボタンを、ポイント0から押したときの能力ポイントと性格。 */
+export function shortcutSpread(shortcut: PointShortcut) {
+  const points = pointsAfterShortcut(ZERO_POINTS, shortcut);
+  return { ...points, natureHint: natureAfterShortcut(shortcut) };
+}
+
 const byLabel = (list: PointShortcut[], label: string) => {
   const found = list.find((shortcut) => shortcut.label === label);
   if (!found) throw new Error(`shortcut ${label} is missing`);
@@ -53,8 +77,8 @@ const SPOKEN: { phrase: string; shortcut: PointShortcut }[] = [
   { phrase: "CSぶっぱ", shortcut: { label: "CSぶっぱ", stats: ["spa", "spe"], specialize: true, natureStat: "spa", zero: ["atk"] } },
   { phrase: "Aぶっぱ", shortcut: byLabel(ATTACK_SHORTCUTS, "A特化") },
   { phrase: "Cぶっぱ", shortcut: byLabel(ATTACK_SHORTCUTS, "C特化") },
-  { phrase: "HB特化", shortcut: { label: "HB特化", stats: ["hp", "def"], specialize: true, natureStat: "def", zero: ["spd"] } },
-  { phrase: "HD特化", shortcut: { label: "HD特化", stats: ["hp", "spd"], specialize: true, natureStat: "spd", zero: ["def"] } },
+  { phrase: "HB特化", shortcut: HB_TOKKA },
+  { phrase: "HD特化", shortcut: HD_TOKKA },
   { phrase: "HB32", shortcut: byLabel(DEFENSE_SHORTCUTS, "HB32") },
   { phrase: "HD32", shortcut: byLabel(DEFENSE_SHORTCUTS, "HD32") },
   { phrase: "H252", shortcut: byLabel(DEFENSE_SHORTCUTS, "H振り") },
@@ -75,8 +99,8 @@ const SPOKEN: { phrase: string; shortcut: PointShortcut }[] = [
   { phrase: "無振り", shortcut: byLabel(ATTACK_SHORTCUTS, "無振り") },
   { phrase: "AS", shortcut: { label: "ASぶっぱ", stats: ["atk", "spe"], specialize: true, natureStat: "atk", zero: ["spa"] } },
   { phrase: "CS", shortcut: { label: "CSぶっぱ", stats: ["spa", "spe"], specialize: true, natureStat: "spa", zero: ["atk"] } },
-  { phrase: "HB", shortcut: { label: "HB特化", stats: ["hp", "def"], specialize: true, natureStat: "def", zero: ["spd"] } },
-  { phrase: "HD", shortcut: { label: "HD特化", stats: ["hp", "spd"], specialize: true, natureStat: "spd", zero: ["def"] } },
+  { phrase: "HB", shortcut: HB_TOKKA },
+  { phrase: "HD", shortcut: HD_TOKKA },
   { phrase: "ぶっぱ", shortcut: byLabel(ATTACK_SHORTCUTS, "A特化") },
   { phrase: "最速", shortcut: { label: "最速", stats: ["spe"], specialize: true, nature: "ようき" } },
 ];

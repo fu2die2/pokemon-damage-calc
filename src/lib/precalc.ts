@@ -8,27 +8,21 @@ import {
   type PokeFace,
   type PreviewSpreadLabel,
 } from "@/lib/preview-types";
-import { MAX_IVS } from "@/lib/stats";
+import { ATTACK_SHORTCUTS, BODY_PRESS_SHORTCUTS, DEFENSE_SHORTCUTS, HB_TOKKA, HD_TOKKA, shortcutSpread } from "@/lib/point-shortcuts";
+import { MAX_IVS, ZERO_EVS, convertSpreadToAp } from "@/lib/stats";
 import { typeEffectiveness } from "@/lib/type-chart";
 import type { BattleMove, BattlePokemon, DamageResult } from "@/lib/types";
-import type { EvSpread, Move, PartyMember, Pokemon } from "@prisma/client";
+import type { Move, PartyMember, Pokemon } from "@prisma/client";
 
 export type MemberWithPokemon = PartyMember & { pokemon: Pokemon };
 export { PREVIEW_SPREAD_ORDER, type CompactResult, type DefenderBlock, type PokeFace, type PreviewSpreadLabel };
 
-const SPREAD_ALIASES: Record<PreviewSpreadLabel, string[]> = {
-  無振り: ["無振り"],
-  H振り: ["H32", "H振り", "H252"],
-  HB特化: ["HB特化"],
-  HD特化: ["HD特化"],
-};
-
-const SPREAD_FALLBACK: Record<PreviewSpreadLabel, { hp: number; atk: number; def: number; spa: number; spd: number; spe: number; natureHint: string }> = {
-  無振り: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, natureHint: "まじめ" },
-  H振り: { hp: 32, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, natureHint: "まじめ" },
-  HB特化: { hp: 32, atk: 0, def: 32, spa: 0, spd: 2, spe: 0, natureHint: "わんぱく" },
-  HD特化: { hp: 32, atk: 0, def: 2, spa: 0, spd: 32, spe: 0, natureHint: "しんちょう" },
-};
+const PREVIEW_DEFENDER_SHORTCUTS: { label: PreviewSpreadLabel; shortcut: (typeof DEFENSE_SHORTCUTS)[number] }[] = [
+  { label: "無振り", shortcut: DEFENSE_SHORTCUTS.find((shortcut) => shortcut.label === "無振り")! },
+  { label: "H振り", shortcut: DEFENSE_SHORTCUTS.find((shortcut) => shortcut.label === "H振り")! },
+  { label: "HB特化", shortcut: HB_TOKKA },
+  { label: "HD特化", shortcut: HD_TOKKA },
+];
 
 function compact(result: DamageResult): CompactResult {
   return {
@@ -50,21 +44,12 @@ function face(pokemon: Pokemon): PokeFace {
   };
 }
 
-export function resolvePreviewSpreads(spreads: EvSpread[]) {
-  return PREVIEW_SPREAD_ORDER.map((label) => {
-    const found = SPREAD_ALIASES[label].map((name) => spreads.find((s) => s.nameJa === name)).find(Boolean);
-    const fb = SPREAD_FALLBACK[label];
-    return {
-      label,
-      hp: found?.hp ?? fb.hp,
-      atk: found?.atk ?? fb.atk,
-      def: found?.def ?? fb.def,
-      spa: found?.spa ?? fb.spa,
-      spd: found?.spd ?? fb.spd,
-      spe: found?.spe ?? fb.spe,
-      natureHint: found?.natureHint || fb.natureHint,
-    };
-  });
+/** 単発計算の防御ショートカットを、ポイント0から押したときと同じ振りにする。 */
+export function resolvePreviewSpreads() {
+  return PREVIEW_DEFENDER_SHORTCUTS.map(({ label, shortcut }) => ({
+    label,
+    ...shortcutSpread(shortcut),
+  }));
 }
 
 export function toAttacker(member: MemberWithPokemon): BattlePokemon {
@@ -79,19 +64,20 @@ export function toAttacker(member: MemberWithPokemon): BattlePokemon {
       spd: member.pokemon.spd,
       spe: member.pokemon.spe,
     },
-    evs: {
+    evs: convertSpreadToAp({
       hp: member.hpEv,
       atk: member.atkEv,
       def: member.defEv,
       spa: member.spaEv,
       spd: member.spdEv,
       spe: member.speEv,
-    },
-    ivs: { ...MAX_IVS, atk: member.ivs, def: member.ivs, spa: member.ivs, spd: member.ivs, spe: member.ivs, hp: member.ivs },
-    nature: member.nature,
+    }),
+    ivs: MAX_IVS,
+    nature: member.nature || "まじめ",
     item: member.item,
     ability: member.ability || member.pokemon.abilities[0],
     teraType: member.teraType || undefined,
+    stages: { ...ZERO_EVS },
     level: 50,
   };
 }
@@ -116,6 +102,7 @@ export function toDefender(
     ivs: MAX_IVS,
     nature: spread.natureHint || "まじめ",
     ability,
+    stages: { ...ZERO_EVS },
     level: 50,
   };
 }
@@ -132,13 +119,12 @@ export function toMove(move: Move): BattleMove {
 export function buildPreview(
   party: MemberWithPokemon[],
   opponents: Pokemon[],
-  spreads: EvSpread[],
   moveIndex: Map<string, Move>,
   field: FieldState = DEFAULT_FIELD,
   moveFields: Record<string, Partial<FieldState>> = {},
   defenderAbilities: Record<string, string> = {},
 ): DefenderBlock[] {
-  const previewSpreads = resolvePreviewSpreads(spreads);
+  const previewSpreads = resolvePreviewSpreads();
   return opponents.map((opp) => {
     const requested = defenderAbilities[opp.nameJa];
     const ability =
@@ -193,5 +179,113 @@ export function buildPreview(
       };
     }),
   };
+  });
+}
+
+const TOP_INCOMING_MOVES = 5;
+
+function offenseShortcut(label: "無振り" | "A特化" | "B特化" | "C特化") {
+  if (label === "B特化") return BODY_PRESS_SHORTCUTS.find((shortcut) => shortcut.label === "B特化")!;
+  return ATTACK_SHORTCUTS.find((shortcut) => shortcut.label === label) ?? ATTACK_SHORTCUTS.find((shortcut) => shortcut.label === "無振り")!;
+}
+
+function offenseSpread(label: "無振り" | "A特化" | "B特化" | "C特化") {
+  return shortcutSpread(offenseShortcut(label));
+}
+
+function incomingSpread(category: string, offensiveStat?: string | null) {
+  if (offensiveStat === "def") return "B特化" as const;
+  if (category === "physical") return "A特化" as const;
+  return "C特化" as const;
+}
+
+function topAttackingMoves(pokemon: Pokemon, moveIndex: Map<string, Move>, usage: Record<string, number>) {
+  const names = pokemon.learnset ?? [];
+  const attacking = names
+    .map((name) => moveIndex.get(name))
+    .filter((move): move is Move => {
+      if (!move || move.category === "status") return false;
+      return move.power > 0 || Boolean(getMoveEffect(move.nameJa).powerRule);
+    });
+  return [...attacking]
+    .sort((a, b) => {
+      const byUsage = (usage[b.nameJa] ?? -1) - (usage[a.nameJa] ?? -1);
+      if (byUsage !== 0) return byUsage;
+      return names.indexOf(a.nameJa) - names.indexOf(b.nameJa);
+    })
+    .slice(0, TOP_INCOMING_MOVES);
+}
+
+/** 相手が自分の登録ステータスを攻撃する。技は使用率上位5つの攻撃技。振りは無振りと、物理ならA特化、特殊ならC特化、ボディプレスならB特化。特性は採用率1位。 */
+export function buildIncomingPreview(
+  party: MemberWithPokemon[],
+  opponents: Pokemon[],
+  moveIndex: Map<string, Move>,
+  usageByName: Record<string, Record<string, number>>,
+  field: FieldState = DEFAULT_FIELD,
+  moveFields: Record<string, Partial<FieldState>> = {},
+  defenderAbilities: Record<string, string> = {},
+  usageAbilities: Record<string, string> = {},
+): DefenderBlock[] {
+  return opponents.map((opp) => {
+    const requested = defenderAbilities[opp.nameJa];
+    const usageDefault = usageAbilities[opp.nameJa];
+    const ability =
+      requested === ""
+        ? ""
+        : requested && opp.abilities.includes(requested)
+          ? requested
+          : usageDefault && opp.abilities.includes(usageDefault)
+            ? usageDefault
+            : (opp.abilities[0] ?? "");
+    const usage = usageByName[opp.nameJa] ?? {};
+    const moves = topAttackingMoves(opp, moveIndex, usage);
+    return {
+      ...face(opp),
+      ability,
+      abilities: opp.abilities,
+      attackers: party.map((member) => {
+        const defender = toAttacker(member);
+        return {
+          ...face(member.pokemon),
+          item: member.item,
+          ability: member.ability || member.pokemon.abilities[0] || "",
+          moves: moves.map((move) => {
+            const battleMove = toMove(move);
+            const fx = getMoveEffect(move.nameJa);
+            const labels = ["無振り", incomingSpread(move.category, fx.offensiveStat)] as const;
+            const patch = moveFields[`${opp.nameJa}::${move.nameJa}`] ?? {};
+            const moveField = { ...field, ...patch };
+            const plain = toDefender(opp, offenseSpread("無振り"), ability);
+            const resolvedType = resolveMoveType(battleMove, plain, moveField);
+            const typeMult = typeEffectiveness(resolvedType, member.pokemon.types);
+            const lines = calcDamageLines(plain, defender, battleMove, moveField).map((line) => ({
+              label: line.label,
+              bySpread: {} as Record<string, CompactResult>,
+            }));
+            for (const label of labels) {
+              const attacker = toDefender(opp, offenseSpread(label), ability);
+              const hits = calcDamageLines(attacker, defender, battleMove, moveField);
+              hits.forEach((hit, i) => {
+                if (lines[i]) lines[i].bySpread[label] = compact(hit.result);
+              });
+            }
+            const rate = usage[move.nameJa];
+            return {
+              name: move.nameJa,
+              type: resolvedType,
+              baseType: move.type,
+              category: move.category,
+              powerRule: fx.powerRule,
+              hitsMax: fx.hitsMax,
+              ...(Object.keys(patch).length > 0 ? { fieldPatch: patch } : {}),
+              ...(typeof rate === "number" ? { usage: rate } : {}),
+              typeMult,
+              lines,
+            };
+          }),
+        };
+      }),
+    };
   });
 }

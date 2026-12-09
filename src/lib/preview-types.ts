@@ -2,6 +2,8 @@ import type { FieldState } from "@/lib/field";
 
 export const PREVIEW_SPREAD_ORDER = ["無振り", "H振り", "HB特化", "HD特化"] as const;
 export type PreviewSpreadLabel = (typeof PREVIEW_SPREAD_ORDER)[number];
+export type OffenseSpreadLabel = "A特化" | "B特化" | "C特化";
+export type SpreadLabel = PreviewSpreadLabel | OffenseSpreadLabel;
 
 export type CompactResult = {
   min: number;
@@ -21,7 +23,7 @@ export type PokeFace = {
 
 export type MoveSpreadLine = {
   label?: string;
-  bySpread: Record<PreviewSpreadLabel, CompactResult>;
+  bySpread: Partial<Record<SpreadLabel, CompactResult>>;
 };
 
 export type MoveSpreadRow = {
@@ -32,6 +34,7 @@ export type MoveSpreadRow = {
   powerRule?: string | null;
   hitsMax?: number;
   fieldPatch?: Partial<FieldState>;
+  usage?: number;
   typeMult: number;
   lines: MoveSpreadLine[];
 };
