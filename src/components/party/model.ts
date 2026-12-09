@@ -1,3 +1,4 @@
+import type { StoredMember } from "@/lib/party/local";
 import { convertSpreadToAp } from "@/lib/stats/calc";
 import type { StatKey } from "@/lib/battle/types";
 
@@ -99,6 +100,11 @@ export function membersFromParty(party: { members: Member[] } | null): Member[] 
 
 export const MEGA_SUFFIX = /-mega(?:-[xyz])?$/;
 
+/** きずなへんげは通常のゲッコウガと同じメガゲッコウガへ進む。 */
+const MEGA_BASE: Record<string, string> = {
+  "greninja-battle-bond": "greninja",
+};
+
 export function megaCounterparts(current: Poke | undefined, roster: Poke[]) {
   const slug = current?.slug;
   if (!slug) return [];
@@ -106,9 +112,20 @@ export function megaCounterparts(current: Poke | undefined, roster: Poke[]) {
     const base = roster.find((poke) => poke.slug === slug.replace(MEGA_SUFFIX, ""));
     return base ? [base] : [];
   }
+  const family = MEGA_BASE[slug] ?? slug;
   return roster
-    .filter((poke) => poke.slug && poke.slug.replace(MEGA_SUFFIX, "") === slug && MEGA_SUFFIX.test(poke.slug))
+    .filter((poke) => poke.slug && poke.slug.replace(MEGA_SUFFIX, "") === family && MEGA_SUFFIX.test(poke.slug))
     .sort((a, b) => (a.slug ?? "").localeCompare(b.slug ?? ""));
+}
+
+export function hydrateStored(stored: StoredMember[], roster: Poke[]): Member[] {
+  return membersFromParty({
+    members: stored.map((member) => ({
+      ...emptyMember(member.slot),
+      ...member,
+      pokemon: roster.find((poke) => poke.id === member.pokemonId) ?? (member.pokemon as Poke | undefined),
+    })),
+  });
 }
 
 export function apTotal(m: Member) {

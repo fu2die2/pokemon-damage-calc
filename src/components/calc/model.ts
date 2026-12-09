@@ -2,6 +2,7 @@ import type { FieldState } from "@/lib/battle/field";
 import type { StatKey, Stats } from "@/lib/battle/types";
 
 export type PokemonOption = {
+  id?: string;
   slug?: string;
   nameJa: string;
   dexNo?: number;

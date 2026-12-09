@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PokemonSprite } from "@/components/ui/PokemonSprite";
 import { TypeIcon } from "@/components/ui/TypeIcon";
 import { DEFAULT_FIELD, type FieldState } from "@/lib/battle/field";
+import { ensureLocalParty, readStoredParty, subscribeStoredParty, toClientParty, type StoredMember } from "@/lib/party/local";
 import { clearSituation, moveFieldKey, situationActive, type MoveSituation } from "@/lib/effects/situations";
 import { type DefenderBlock } from "@/lib/preview/types";
 import { type Opponent, type PartyMember, spreadLabels, ATTACKER_PEEK, splitStoredPreview, asPreview, asOpponents, selectedDefenderAbility, collectDefenderAbilities, foeSituationAttacker, collectMoveFields, fileToDataUrl } from "./model";
@@ -28,15 +29,33 @@ export function PreviewScreen() {
   const [activeOpponent, setActiveOpponent] = useState("");
   const [bodyHeight, setBodyHeight] = useState<number>();
   const bodyRef = useRef<HTMLDivElement>(null);
+  const storedRef = useRef<StoredMember[]>([]);
 
   useEffect(() => {
-    void fetch("/api/party")
-      .then((r) => r.json())
-      .then((data) => {
-        const members = Array.isArray(data?.members) ? (data.members as PartyMember[]) : [];
-        setParty(members.filter((m) => m.pokemon?.nameJa));
-      })
-      .catch(() => undefined);
+    const apply = (members: StoredMember[]) => {
+      storedRef.current = members;
+      setParty(members.flatMap((member) => {
+        if (!member.pokemon?.nameJa) return [];
+        return [{
+          id: `local-${member.slot}`,
+          slot: member.slot,
+          item: member.item,
+          ability: member.ability,
+          pokemon: {
+            nameJa: member.pokemon.nameJa,
+            types: member.pokemon.types,
+            dexNo: member.pokemon.dexNo ?? 0,
+            imageUrl: member.pokemon.imageUrl ?? "",
+            pokemonComUrl: member.pokemon.pokemonComUrl ?? "",
+          },
+        }];
+      }));
+    };
+    void ensureLocalParty().then(apply);
+    return subscribeStoredParty(() => apply(readStoredParty() ?? []));
+  }, []);
+
+  useEffect(() => {
     void fetch("/api/preview")
       .then((r) => r.json())
       .then((job) => {
@@ -101,6 +120,7 @@ export function PreviewScreen() {
           names: text.split(/[、,\s]+/).filter(Boolean),
           field: DEFAULT_FIELD,
           attackerIds,
+          party: toClientParty(storedRef.current),
           moveFields: fields,
           defenderAbilities: abilities,
         }),
