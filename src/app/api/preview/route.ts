@@ -1,11 +1,11 @@
-import { parseField, parseMoveFields } from "@/lib/field";
-import { getAbilityEffect } from "@/lib/ability-effects";
-import { hydrateAbilitiesFromDb, hydrateMoveEffectsFromDb } from "@/lib/hydrate-moves";
-import { findPokemonByName, matchPokemonNames, relatedMegas } from "@/lib/lookup";
-import { fetchBattleUsage, topAbilityJa } from "@/lib/move-usage";
-import { buildIncomingPreview, buildPreview } from "@/lib/precalc";
-import { prisma } from "@/lib/prisma";
-import { toPublicPokemon } from "@/lib/sprite";
+import { parseField, parseMoveFields } from "@/lib/battle/field";
+import { getAbilityEffect } from "@/lib/effects/abilities";
+import { hydrateAbilitiesFromDb, hydrateMoveEffectsFromDb } from "@/lib/effects/hydrate";
+import { findPokemonByName, matchPokemonNames, relatedMegas } from "@/lib/pokemon/lookup";
+import { fetchBattleUsage, topAbilityJa } from "@/lib/usage/moves";
+import { buildIncomingPreview, buildPreview } from "@/lib/preview/build";
+import { prisma } from "@/lib/db/client";
+import { toPublicPokemon } from "@/lib/pokemon/sprite";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {

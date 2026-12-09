@@ -22,6 +22,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit
+      - run: npx vitest run
       - name: データベースなしでビルドする
         run: npx next build
         env:

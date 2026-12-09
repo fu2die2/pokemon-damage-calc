@@ -1,10 +1,10 @@
-import { damageItemNames } from "@/lib/item-effects";
-import { findSpokenSpreads, natureAfterShortcut, pointsAfterShortcut } from "@/lib/point-shortcuts";
-import { prisma } from "@/lib/prisma";
-import { ABILITY_ALIASES, explicitSide, isSituationMove, ITEM_ALIASES, parseSpokenSituation } from "@/lib/spoken-situation";
-import { ensureVoiceFold, foldVoice } from "@/lib/voice-fold";
-import { NATURE_NAMES, ZERO_EVS } from "@/lib/stats";
-import type { Stats } from "@/lib/types";
+import { damageItemNames } from "@/lib/effects/items";
+import { findSpokenSpreads, natureAfterShortcut, pointsAfterShortcut } from "@/lib/stats/shortcuts";
+import { prisma } from "@/lib/db/client";
+import { ABILITY_ALIASES, explicitSide, isSituationMove, ITEM_ALIASES, parseSpokenSituation } from "@/lib/voice/spoken";
+import { ensureVoiceFold, foldVoice } from "@/lib/voice/fold";
+import { NATURE_NAMES, ZERO_EVS } from "@/lib/stats/calc";
+import type { Stats } from "@/lib/battle/types";
 import { NextResponse } from "next/server";
 
 type Hit = { index: number; canonical: string; length: number };

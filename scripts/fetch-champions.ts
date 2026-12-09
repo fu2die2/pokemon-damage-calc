@@ -4,7 +4,7 @@
  */
 import { writeFileSync } from "node:fs";
 import { CHAMPIONS_SLUGS } from "../src/data/champions-slugs";
-import { championsDisplayName } from "../src/lib/form-name";
+import { championsDisplayName } from "../src/lib/pokemon/form-name";
 
 const TYPE_JA: Record<string, string> = {
   normal: "ノーマル",

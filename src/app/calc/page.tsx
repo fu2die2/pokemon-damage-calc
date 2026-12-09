@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { CalcScreen } from "@/components/CalcScreen";
-import { prisma } from "@/lib/prisma";
-import { toPublicPokemon } from "@/lib/sprite";
-import { convertSpreadToAp } from "@/lib/stats";
+import { CalcScreen } from "@/components/calc/CalcScreen";
+import { prisma } from "@/lib/db/client";
+import { toPublicPokemon } from "@/lib/pokemon/sprite";
+import { convertSpreadToAp } from "@/lib/stats/calc";
 
 export const dynamic = "force-dynamic";
 

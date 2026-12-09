@@ -1,5 +1,5 @@
-import { extractPokemonFromImage, hasGeminiKey } from "@/lib/gemini-vision";
-import { findPokemonByName } from "@/lib/lookup";
+import { extractPokemonFromImage, hasGeminiKey } from "@/lib/ai/gemini";
+import { findPokemonByName } from "@/lib/pokemon/lookup";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {

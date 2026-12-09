@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { PartyScreen } from "@/components/PartyScreen";
-import { prisma } from "@/lib/prisma";
-import { toPublicPokemon } from "@/lib/sprite";
+import { PartyScreen } from "@/components/party/PartyScreen";
+import { prisma } from "@/lib/db/client";
+import { toPublicPokemon } from "@/lib/pokemon/sprite";
 
 export const dynamic = "force-dynamic";
 
