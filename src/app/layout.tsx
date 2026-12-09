@@ -41,6 +41,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4799879207665400"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-full font-sans text-slate-900">
         <AppShell>{children}</AppShell>
       </body>
