@@ -7,7 +7,8 @@ import { useSpeciesUsage } from "@/components/ui/use-move-usage";
 import { sortByMoveUsage } from "@/lib/usage/sort";
 import { MAX_AP, MAX_IVS, STAT_JA, STAT_SHORT, TOTAL_AP, calcAllStats, natureLabel, natureSpec, sortedNatures } from "@/lib/stats/calc";
 import { ensureLocalParty, writeStoredParty } from "@/lib/party/local";
-import { type Poke, type Move, type Item, type Nature, type Member, STAT_FIELDS, membersFromParty, megaCounterparts, apTotal, hydrateStored } from "./model";
+import { usePartySession } from "@/lib/session/context";
+import { type Poke, type Move, type Item, type Nature, type Member, STAT_FIELDS, megaCounterparts, apTotal, hydrateStored } from "./model";
 
 export function PartyScreen({
   catalog,
@@ -16,18 +17,21 @@ export function PartyScreen({
 }) {
   const { pokemon, moves, items } = catalog;
   const natures = sortedNatures();
-  const [members, setMembers] = useState<Member[]>(() => membersFromParty(null));
+  const { members, hydrated, setPartyMembers, updateParty } = usePartySession();
+  const setMembers = setPartyMembers;
   const [status, setStatus] = useState("");
 
   useEffect(() => {
+    if (hydrated) return;
     let cancel = false;
     void ensureLocalParty().then((stored) => {
-      if (!cancel) setMembers(hydrateStored(stored, pokemon));
+      if (cancel) return;
+      updateParty((current) => (current.hydrated ? current : { hydrated: true, members: hydrateStored(stored, pokemon) }));
     });
     return () => {
       cancel = true;
     };
-  }, []);
+  }, [hydrated, pokemon, updateParty]);
 
   function update(slot: number, patch: Partial<Member>) {
     setMembers((prev) => prev.map((m) => (m.slot === slot ? { ...m, ...patch } : m)));

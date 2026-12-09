@@ -1,7 +1,8 @@
 "use client";
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo } from "react";
 import { PokemonSprite } from "@/components/ui/PokemonSprite";
 import { TypeIcon } from "@/components/ui/TypeIcon";
+import { useDexSession } from "@/lib/session/context";
 import { hira } from "@/lib/voice/kana";
 import { type Poke, type Ability, type Move, STATS, CATEGORIES, type CategoryId, categoryLabel, categoryRank, dexLabel, familyKey, formRank, formLabel, barWidth, bestMatch, powerText, accuracyText } from "./model";
 
@@ -11,10 +12,9 @@ export function DexScreen({
   catalog: { pokemon: Poke[]; abilities: Ability[]; moves: Move[] };
 }) {
   const { pokemon, abilities, moves } = catalog;
-  const [q, setQ] = useState("");
-  const [pinned, setPinned] = useState("");
-  const [moveQ, setMoveQ] = useState("");
-  const [category, setCategory] = useState<CategoryId>("all");
+  const { q, pinned, moveQ, category, setDex, updateDex } = useDexSession();
+  const setMoveQ = (value: string) => setDex("moveQ", value);
+  const setCategory = (value: CategoryId) => setDex("category", value);
 
   const abilityText = useMemo(() => new Map(abilities.map((ability) => [ability.nameJa, ability.effectJa])), [abilities]);
   const moveByName = useMemo(() => new Map(moves.map((move) => [move.nameJa, move])), [moves]);
@@ -67,13 +67,11 @@ export function DexScreen({
   }, [shown, moveByName, moveQ, category]);
 
   function choose(next: string) {
-    setPinned(next);
-    setMoveQ("");
-    setCategory("all");
+    updateDex((prev) => ({ ...prev, pinned: next, moveQ: "", category: "all" }));
   }
 
   function switchForm(next: string) {
-    setPinned(next);
+    setDex("pinned", next);
   }
 
   return (
@@ -83,10 +81,7 @@ export function DexScreen({
         <p className="mt-1 text-sm text-slate-600">チャンピオンズ参戦ポケモンの種族値、特性、覚える技を引けます。</p>
         <input
           value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setPinned("");
-          }}
+          onChange={(e) => updateDex((prev) => ({ ...prev, q: e.target.value, pinned: "" }))}
           placeholder="名前、タイプ、特性、技"
           className="mt-3 w-full rounded-2xl border border-white bg-white px-4 py-2.5 text-sm shadow-sm outline-none focus:border-slate-300"
         />

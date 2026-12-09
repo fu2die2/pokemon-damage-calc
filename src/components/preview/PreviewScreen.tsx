@@ -4,29 +4,50 @@ import { PokemonSprite } from "@/components/ui/PokemonSprite";
 import { TypeIcon } from "@/components/ui/TypeIcon";
 import { DEFAULT_FIELD, type FieldState } from "@/lib/battle/field";
 import { ensureLocalParty, readStoredParty, subscribeStoredParty, toClientParty, type StoredMember } from "@/lib/party/local";
+import { isCurrentPreview, nextPreviewRequest } from "@/lib/session/preview";
+import { usePreviewSession } from "@/lib/session/context";
 import { clearSituation, moveFieldKey, situationActive, type MoveSituation } from "@/lib/effects/situations";
 import { type DefenderBlock } from "@/lib/preview/types";
 import { type Opponent, type PartyMember, spreadLabels, ATTACKER_PEEK, splitStoredPreview, asPreview, asOpponents, selectedDefenderAbility, collectDefenderAbilities, foeSituationAttacker, collectMoveFields, fileToDataUrl } from "./model";
 import { AttackerCell, DefenderAbilityBar, MoveSituationBar, TypeMultHint, DamageCell } from "./parts";
 
 export function PreviewScreen() {
-  const [fileLabel, setFileLabel] = useState("選出画面のスクショをドロップ");
-  const [names, setNames] = useState("");
-  const [warning, setWarning] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [moveFields, setMoveFields] = useState<Record<string, Partial<FieldState>>>({});
-  const [defenderAbilities, setDefenderAbilities] = useState<Record<string, string>>({});
+  const {
+    fileLabel,
+    names,
+    warning,
+    loading,
+    moveFields,
+    defenderAbilities,
+    opponents,
+    summary,
+    incoming,
+    side,
+    selectedIds,
+    activeOpponent,
+    loadedJob,
+    setPreview,
+    updatePreview,
+  } = usePreviewSession();
+  const setFileLabel = (value: string) => setPreview("fileLabel", value);
+  const setNames = (value: string) => setPreview("names", value);
+  const setWarning = (value: string) => setPreview("warning", value);
+  const setLoading = (value: boolean) => setPreview("loading", value);
+  const setMoveFields = (value: Record<string, Partial<FieldState>>) => setPreview("moveFields", value);
+  const setDefenderAbilities = (value: Record<string, string>) => setPreview("defenderAbilities", value);
+  const setOpponents = (value: Opponent[]) => setPreview("opponents", value);
+  const setSummary = (value: DefenderBlock[]) => setPreview("summary", value);
+  const setIncoming = (value: DefenderBlock[]) => setPreview("incoming", value);
+  const setSide = (value: "ours" | "foe") => setPreview("side", value);
+  const setSelectedIds = (value: string[] | ((prev: string[]) => string[])) => setPreview("selectedIds", value);
+  const setActiveOpponent = (value: string | ((prev: string) => string)) => setPreview("activeOpponent", value);
   const moveFieldsRef = useRef(moveFields);
   const defenderAbilitiesRef = useRef(defenderAbilities);
-  moveFieldsRef.current = moveFields;
-  defenderAbilitiesRef.current = defenderAbilities;
-  const [opponents, setOpponents] = useState<Opponent[]>([]);
-  const [summary, setSummary] = useState<DefenderBlock[]>([]);
-  const [incoming, setIncoming] = useState<DefenderBlock[]>([]);
-  const [side, setSide] = useState<"ours" | "foe">("ours");
+  useEffect(() => {
+    moveFieldsRef.current = moveFields;
+    defenderAbilitiesRef.current = defenderAbilities;
+  }, [moveFields, defenderAbilities]);
   const [party, setParty] = useState<PartyMember[]>([]);
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
-  const [activeOpponent, setActiveOpponent] = useState("");
   const [bodyHeight, setBodyHeight] = useState<number>();
   const bodyRef = useRef<HTMLDivElement>(null);
   const storedRef = useRef<StoredMember[]>([]);
@@ -56,23 +77,31 @@ export function PreviewScreen() {
   }, []);
 
   useEffect(() => {
+    if (loadedJob) return;
     void fetch("/api/preview")
       .then((r) => r.json())
       .then((job) => {
-        if (!job || job.error) return;
-        const stored = splitStoredPreview(job.results);
-        const next = stored.summary;
-        if (next.length === 0) return;
-        setSummary(next);
-        setIncoming(stored.incoming);
-        setMoveFields(collectMoveFields(next));
-        setDefenderAbilities(collectDefenderAbilities(next));
-        const faces = asOpponents(job.opponents, next);
-        setOpponents(faces);
-        setActiveOpponent((current) => current || faces[0]?.nameJa || next[0]?.nameJa || "");
+        updatePreview((current) => {
+          if (current.loadedJob || current.summary.length > 0 || current.names) return { ...current, loadedJob: true };
+          if (!job || job.error) return { ...current, loadedJob: true };
+          const stored = splitStoredPreview(job.results);
+          const next = stored.summary;
+          if (next.length === 0) return { ...current, loadedJob: true };
+          const faces = asOpponents(job.opponents, next);
+          return {
+            ...current,
+            loadedJob: true,
+            summary: next,
+            incoming: stored.incoming,
+            moveFields: collectMoveFields(next),
+            defenderAbilities: collectDefenderAbilities(next),
+            opponents: faces,
+            activeOpponent: current.activeOpponent || faces[0]?.nameJa || next[0]?.nameJa || "",
+          };
+        });
       })
-      .catch(() => undefined);
-  }, []);
+      .catch(() => updatePreview((current) => ({ ...current, loadedJob: true })));
+  }, [loadedJob, updatePreview]);
 
   async function onFile(file: File) {
     setFileLabel(file.name);
@@ -90,8 +119,6 @@ export function PreviewScreen() {
     setLoading(false);
   }
 
-  const requestId = useRef(0);
-
   function previewAttackerIds() {
     if (selectedIds.length > 0) return selectedIds;
     const shown = new Set(summary.flatMap((block) => block.attackers.map((atk) => atk.nameJa)));
@@ -105,7 +132,7 @@ export function PreviewScreen() {
       return;
     }
     if (selectedIds.length === 0) setSelectedIds(attackerIds);
-    const id = ++requestId.current;
+    const id = nextPreviewRequest();
     const fields = next?.moveFields ?? moveFieldsRef.current;
     const abilities = next?.defenderAbilities ?? defenderAbilitiesRef.current;
     const text = names.trim() || opponents.map((o) => o.nameJa).join("、");
@@ -126,7 +153,7 @@ export function PreviewScreen() {
         }),
       });
       const data = await res.json();
-      if (id !== requestId.current) return;
+      if (!isCurrentPreview(id)) return;
       if (!res.ok) {
         setWarning(data.error ?? "失敗しました");
         return;
@@ -138,7 +165,7 @@ export function PreviewScreen() {
       setOpponents(faces);
       setActiveOpponent((current) => (faces.some((o) => o.nameJa === current) ? current : faces[0]?.nameJa || ""));
     } finally {
-      if (id === requestId.current) setLoading(false);
+      if (isCurrentPreview(id)) setLoading(false);
     }
   }
 

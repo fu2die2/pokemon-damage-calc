@@ -7,6 +7,8 @@ import { DEFAULT_FIELD, type FieldState } from "@/lib/battle/field";
 import { ATTACK_SHORTCUTS, BODY_PRESS_SHORTCUTS, DEFENSE_SHORTCUTS } from "@/lib/stats/shortcuts";
 import { sortByMoveUsage } from "@/lib/usage/sort";
 import { ensureLocalParty, readStoredParty, subscribeStoredParty, toCalcPicks } from "@/lib/party/local";
+import { isCurrentCalc, nextCalcRequest } from "@/lib/session/calc";
+import { useCalcSession } from "@/lib/session/context";
 import { naturesForSide } from "@/lib/stats/calc";
 import type { StatKey, Stats } from "@/lib/battle/types";
 import { type PokemonOption, type MoveOption, type PartyPick, type SpreadOption, type ItemOption, EMPTY_POINTS, ZERO_STAGES, CALC_FILL_KEY, type CalcFill, type CalcPayload } from "./model";
@@ -28,19 +30,43 @@ export function CalcScreen({
     return subscribeStoredParty(() => apply(readStoredParty() ?? []));
   }, [pokemon]);
   const defenderNatures = naturesForSide(["def", "spd"]);
-  const [attacker, setAttacker] = useState("");
-  const [defender, setDefender] = useState("");
-  const [move, setMove] = useState("");
-  const [attackerPoints, setAttackerPoints] = useState<Stats>({ ...EMPTY_POINTS });
-  const [defenderPoints, setDefenderPoints] = useState<Stats>({ ...EMPTY_POINTS });
-  const [attackerNature, setAttackerNature] = useState("");
-  const [defenderNature, setDefenderNature] = useState("");
-  const [attackerAbility, setAttackerAbility] = useState("");
-  const [defenderAbility, setDefenderAbility] = useState("");
-  const [attackerItem, setAttackerItem] = useState("");
-  const [defenderItem, setDefenderItem] = useState("");
-  const [attackerStages, setAttackerStages] = useState<Stats>({ ...ZERO_STAGES });
-  const [defenderStages, setDefenderStages] = useState<Stats>({ ...ZERO_STAGES });
+  const {
+    attacker,
+    defender,
+    move,
+    attackerPoints,
+    defenderPoints,
+    attackerNature,
+    defenderNature,
+    attackerAbility,
+    defenderAbility,
+    attackerItem,
+    defenderItem,
+    attackerStages,
+    defenderStages,
+    field,
+    payload,
+    error,
+    loading,
+    setCalc,
+  } = useCalcSession();
+  const setAttacker = (value: string) => setCalc("attacker", value);
+  const setDefender = (value: string) => setCalc("defender", value);
+  const setMove = (value: string) => setCalc("move", value);
+  const setAttackerPoints = (value: Stats | ((prev: Stats) => Stats)) => setCalc("attackerPoints", value);
+  const setDefenderPoints = (value: Stats | ((prev: Stats) => Stats)) => setCalc("defenderPoints", value);
+  const setAttackerNature = (value: string) => setCalc("attackerNature", value);
+  const setDefenderNature = (value: string) => setCalc("defenderNature", value);
+  const setAttackerAbility = (value: string) => setCalc("attackerAbility", value);
+  const setDefenderAbility = (value: string) => setCalc("defenderAbility", value);
+  const setAttackerItem = (value: string) => setCalc("attackerItem", value);
+  const setDefenderItem = (value: string) => setCalc("defenderItem", value);
+  const setAttackerStages = (value: Stats | ((prev: Stats) => Stats)) => setCalc("attackerStages", value);
+  const setDefenderStages = (value: Stats | ((prev: Stats) => Stats)) => setCalc("defenderStages", value);
+  const setField = (value: FieldState) => setCalc("field", value);
+  const setPayload = (value: CalcPayload | null) => setCalc("payload", value);
+  const setError = (value: string) => setCalc("error", value);
+  const setLoading = (value: boolean) => setCalc("loading", value);
   const attackerPoke = pokemon.find((p) => p.nameJa === attacker);
   const defenderPoke = pokemon.find((p) => p.nameJa === defender);
   const speciesUsage = useSpeciesUsage([attackerPoke?.slug ?? "", defenderPoke?.slug ?? ""]);
@@ -49,11 +75,6 @@ export function CalcScreen({
   const defenderItemUsage = defenderPoke?.slug ? (speciesUsage[defenderPoke.slug]?.items ?? {}) : {};
   const attackerItems = withItemUsage(itemsForSide(items, "attack", attackerItem), attackerItemUsage);
   const defenderItems = withItemUsage(itemsForSide(items, "defense", defenderItem), defenderItemUsage);
-  const [field, setField] = useState<FieldState>(DEFAULT_FIELD);
-  const [payload, setPayload] = useState<CalcPayload | null>(null);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const requestId = useRef(0);
 
   const attackerLearnset = attackerPoke?.learnset ?? [];
   const attackerMoves = sortByMoveUsage(
@@ -75,7 +96,7 @@ export function CalcScreen({
       setLoading(false);
       return;
     }
-    const id = ++requestId.current;
+    const id = nextCalcRequest();
     const timer = window.setTimeout(() => {
       setLoading(true);
       void fetch("/api/calc", {
@@ -100,7 +121,7 @@ export function CalcScreen({
       })
         .then((res) => res.json().then((data: CalcPayload) => ({ ok: res.ok, data })))
         .then(({ ok, data }) => {
-          if (id !== requestId.current) return;
+          if (!isCurrentCalc(id)) return;
           if (!ok) {
             setError(data.error ?? "計算に失敗しました");
             return;
@@ -109,10 +130,10 @@ export function CalcScreen({
           setPayload(data);
         })
         .catch(() => {
-          if (id === requestId.current) setError("計算に失敗しました");
+          if (isCurrentCalc(id)) setError("計算に失敗しました");
         })
         .finally(() => {
-          if (id === requestId.current) setLoading(false);
+          if (isCurrentCalc(id)) setLoading(false);
         });
     }, 120);
     return () => window.clearTimeout(timer);
@@ -134,28 +155,30 @@ export function CalcScreen({
   ]);
 
   const applyFillRef = useRef<(fill: CalcFill) => void>(() => {});
-  applyFillRef.current = (fill) => {
-    const atk = fill.attacker ? pokemon.find((p) => p.nameJa === fill.attacker) : undefined;
-    const def = fill.defender ? pokemon.find((p) => p.nameJa === fill.defender) : undefined;
-    const atkAbilities = atk?.abilities ?? [];
-    const defAbilities = def?.abilities ?? [];
-    setAttacker(fill.attacker ?? "");
-    setDefender(fill.defender ?? "");
-    setMove(fill.move ?? "");
-    setAttackerAbility(fill.attackerAbility && atkAbilities.includes(fill.attackerAbility) ? fill.attackerAbility : (atkAbilities[0] ?? ""));
-    setDefenderAbility(fill.defenderAbility && defAbilities.includes(fill.defenderAbility) ? fill.defenderAbility : (defAbilities[0] ?? ""));
-    setAttackerPoints(fill.attackerPoints ?? { ...EMPTY_POINTS });
-    setDefenderPoints(fill.defenderPoints ?? { ...EMPTY_POINTS });
-    setAttackerNature(fill.attackerNature || "まじめ");
-    setDefenderNature(fill.defenderNature || "まじめ");
-    setAttackerItem(fill.attackerItem ?? "");
-    setDefenderItem(fill.defenderItem ?? "");
-    setAttackerStages(fill.attackerStages ?? { ...ZERO_STAGES });
-    setDefenderStages(fill.defenderStages ?? { ...ZERO_STAGES });
-    setField(fill.field ?? { ...DEFAULT_FIELD });
-    setPayload(null);
-    setError("");
-  };
+  useEffect(() => {
+    applyFillRef.current = (fill) => {
+      const atk = fill.attacker ? pokemon.find((p) => p.nameJa === fill.attacker) : undefined;
+      const def = fill.defender ? pokemon.find((p) => p.nameJa === fill.defender) : undefined;
+      const atkAbilities = atk?.abilities ?? [];
+      const defAbilities = def?.abilities ?? [];
+      setAttacker(fill.attacker ?? "");
+      setDefender(fill.defender ?? "");
+      setMove(fill.move ?? "");
+      setAttackerAbility(fill.attackerAbility && atkAbilities.includes(fill.attackerAbility) ? fill.attackerAbility : (atkAbilities[0] ?? ""));
+      setDefenderAbility(fill.defenderAbility && defAbilities.includes(fill.defenderAbility) ? fill.defenderAbility : (defAbilities[0] ?? ""));
+      setAttackerPoints(fill.attackerPoints ?? { ...EMPTY_POINTS });
+      setDefenderPoints(fill.defenderPoints ?? { ...EMPTY_POINTS });
+      setAttackerNature(fill.attackerNature || "まじめ");
+      setDefenderNature(fill.defenderNature || "まじめ");
+      setAttackerItem(fill.attackerItem ?? "");
+      setDefenderItem(fill.defenderItem ?? "");
+      setAttackerStages(fill.attackerStages ?? { ...ZERO_STAGES });
+      setDefenderStages(fill.defenderStages ?? { ...ZERO_STAGES });
+      setField(fill.field ?? { ...DEFAULT_FIELD });
+      setPayload(null);
+      setError("");
+    };
+  });
 
   useEffect(() => {
     function take(fill: CalcFill | null) {
