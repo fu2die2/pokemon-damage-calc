@@ -1,11 +1,19 @@
-/** Vercel Storage は接頭辞付きの DATABASE_URL になることがある。 */
+/** プレビューデプロイは PREVIEW_ のデータベースだけを使う。 */
+const PREVIEW_PREFIX = "PREVIEW_";
 
+export function isPreviewDeploy() {
+  return process.env.VERCEL_ENV === "preview";
+}
+
+/** Vercel Storage は接頭辞付きの DATABASE_URL になることがある。プレビュー用の変数は本番から読まない。 */
 export function envExactOrPrefixed(name: string) {
+  if (isPreviewDeploy()) return process.env[`${PREVIEW_PREFIX}${name}`] ?? "";
   const exact = process.env[name];
   if (exact) return exact;
   const suffix = `_${name}`;
   for (const [key, value] of Object.entries(process.env)) {
-    if (value && key.endsWith(suffix)) return value;
+    if (!value || key.startsWith(PREVIEW_PREFIX)) continue;
+    if (key.endsWith(suffix)) return value;
   }
   return "";
 }
@@ -38,7 +46,7 @@ function withServerlessPool(url: string) {
 
 export function resolveDatabaseUrl() {
   return withServerlessPool(
-    firstPostgresUrl(["DATABASE_URL_POOLED", "DATABASE_URL", "POSTGRES_URL", "PRISMA_DATABASE_URL"]),
+    firstPostgresUrl(["DATABASE_URL_POOLED", "DATABASE_URL", "POSTGRES_URL", "POSTGRES_PRISMA_URL", "PRISMA_DATABASE_URL"]),
   );
 }
 
